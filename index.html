@@ -715,6 +715,387 @@ table.clinical-table .code {
   font-size: 0.96rem;
 }
 
+/* Material file dropzone, attachments & preview modal */
+.materials-archive-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.materials-archive-head h3 {
+  margin: 0;
+}
+
+.file-dropzone {
+  border: 1px dashed var(--rule-strong);
+  background: var(--surface-subtle);
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.file-dropzone:hover,
+.file-dropzone.is-dragover {
+  background: #f0f0f0;
+  border-style: solid;
+}
+
+.file-dropzone-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.file-dropzone-title {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.file-dropzone-hint {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.pending-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.pending-file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  font-size: 0.88rem;
+}
+
+.pending-file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pending-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.att-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.55rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--rule-strong);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.att-size {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.attachment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+}
+
+.attachment-card {
+  border: 1px solid var(--rule);
+  background: var(--surface-subtle);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.attachment-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.att-thumb-wrap {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.att-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.att-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.att-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.att-name {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.att-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.entry-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.print-att-list {
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.print-att-chip {
+  font-size: 0.82rem;
+  border: 1px solid var(--rule);
+  padding: 0.12rem 0.45rem;
+  color: var(--ink-muted);
+}
+
+/* File Preview Modal */
+.file-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.file-modal-backdrop.hidden {
+  display: none;
+}
+
+.file-modal {
+  background: var(--bg);
+  border: 1.5px solid var(--rule-strong);
+  width: min(960px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.file-modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-subtle);
+}
+
+.file-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.file-modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-modal-body {
+  padding: 1.1rem;
+  overflow: auto;
+  flex: 1 1 auto;
+  background: var(--bg);
+}
+
+.preview-image {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 0 auto;
+  border: 1px solid var(--rule);
+}
+
+.preview-pdf-frame {
+  width: 100%;
+  height: 70vh;
+  border: 1px solid var(--rule);
+  background: var(--surface-subtle);
+}
+
+.preview-code {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--surface-subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.preview-md-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.preview-markdown {
+  border: 1px solid var(--rule);
+  padding: 1rem 1.2rem;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.preview-markdown h1,
+.preview-markdown h2,
+.preview-markdown h3,
+.preview-markdown h4 {
+  font-family: var(--font-display);
+  margin: 1rem 0 0.4rem;
+  line-height: 1.25;
+}
+
+.preview-markdown h1:first-child,
+.preview-markdown h2:first-child,
+.preview-markdown h3:first-child {
+  margin-top: 0;
+}
+
+.preview-markdown p {
+  margin: 0.5rem 0;
+}
+
+.preview-markdown ul,
+.preview-markdown ol {
+  margin: 0.45rem 0;
+  padding-left: 1.35rem;
+}
+
+.preview-markdown pre {
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--surface-subtle);
+  overflow-x: auto;
+  font-size: 0.82rem;
+}
+
+.preview-markdown code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--surface-subtle);
+  padding: 0.08rem 0.28rem;
+}
+
+.preview-markdown pre code {
+  background: none;
+  padding: 0;
+}
+
+.preview-markdown blockquote {
+  margin: 0.65rem 0;
+  padding: 0.2rem 0.9rem;
+  border-left: 2px solid var(--rule-strong);
+  color: var(--ink-muted);
+}
+
+.preview-markdown hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 1rem 0;
+}
+
+.preview-binary-box {
+  padding: 1.5rem 1.2rem;
+  border: 1px solid var(--rule);
+  background: var(--surface-subtle);
+  text-align: center;
+}
+
+.export-inline-opt {
+  margin-top: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
 /* Export cards (minimal border list) */
 .export-grid {
   display: grid;
@@ -1304,6 +1685,7 @@ details.clean-details.tracker-details > summary strong {
   .header-controls,
   .keys-drawer,
   .comp-filter-bar,
+  .file-modal-backdrop,
   .protocol-anchor-box.no-print {
     display: none !important;
   }
@@ -1737,7 +2119,7 @@ details.clean-details.tracker-details > summary strong {
     <section id="view-materiali" class="view">
       <div class="section-header">
         <h2>Materiali Clinici e Profili Esterni</h2>
-        <span class="meta-caption">Punteggi MMPI-2 / MCMI da referto esterno, diari, episodi, colloqui</span>
+        <span class="meta-caption">Punteggi MMPI-2 / MCMI, diari, note e file allegati (PDF, foto, Markdown, JSON, ZIP)</span>
       </div>
 
       <details class="clean-details">
@@ -1768,7 +2150,7 @@ details.clean-details.tracker-details > summary strong {
       </details>
 
       <details class="clean-details" open>
-        <summary><span>Aggiungi nota, diario o referto testuale</span></summary>
+        <summary><span>Aggiungi nota, diario o file allegati</span></summary>
         <form id="form-material" style="padding: 0.5rem 0 1rem;">
           <div class="two-col">
             <div class="field">
@@ -1778,6 +2160,7 @@ details.clean-details.tracker-details > summary strong {
             <div class="field">
               <label for="mat-type">Categoria</label>
               <select id="mat-type">
+                <option value="Documento / Allegato">Documento / Allegato</option>
                 <option value="Diario / Episodio">Diario / Episodio</option>
                 <option value="Referto / Diagnosi">Referto / Diagnosi</option>
                 <option value="Colloquio">Colloquio</option>
@@ -1786,19 +2169,35 @@ details.clean-details.tracker-details > summary strong {
             </div>
             <div class="field">
               <label for="mat-title">Titolo / Riferimento</label>
-              <input id="mat-title" type="text" required placeholder="es. Referto colloquio, Nota episodio">
+              <input id="mat-title" type="text" required placeholder="es. Referto colloquio, Foto appunti, Dossier ZIP">
             </div>
           </div>
           <div class="field" style="margin-bottom: 0.85rem;">
-            <label for="mat-content">Contenuto</label>
-            <textarea id="mat-content" required placeholder="Testo, sintesi diagnostica o annotazioni datate."></textarea>
+            <label for="mat-content">Contenuto / Note (opzionale se alleghi file)</label>
+            <textarea id="mat-content" placeholder="Testo, sintesi diagnostica o annotazioni datate."></textarea>
+          </div>
+          <div class="field" style="margin-bottom: 0.9rem;">
+            <label for="mat-files">Allegati locali (salvati nel dispositivo)</label>
+            <div id="mat-dropzone" class="file-dropzone" role="button" tabindex="0" aria-label="Seleziona o trascina file da allegare">
+              <div class="file-dropzone-copy">
+                <span class="file-dropzone-title">Trascina qui i file oppure clicca per selezionarli</span>
+                <span class="file-dropzone-hint">PDF, foto/immagini, Markdown (.md), JSON, archivi ZIP, testo e altri documenti · max 50 MB per file</span>
+              </div>
+              <span class="btn btn-quiet btn-xs">Scegli file</span>
+            </div>
+            <input id="mat-files" type="file" multiple class="hidden">
+            <div id="mat-pending-files" class="pending-files-list"></div>
           </div>
           <button class="btn btn-primary" type="submit">Aggiungi materiale</button>
         </form>
       </details>
 
-      <h3>Archivio materiali e profili esterni</h3>
+      <div class="materials-archive-head">
+        <h3>Archivio materiali e profili esterni</h3>
+        <span id="materials-storage-summary" class="meta-caption"></span>
+      </div>
       <div id="materials-list" class="entry-list"></div>
+      <input id="input-attach-existing" type="file" multiple class="hidden">
     </section>
 
     <!-- 5. ESPORTAZIONE -->
@@ -1812,7 +2211,11 @@ details.clean-details.tracker-details > summary strong {
         <div class="export-card">
           <div>
             <h4>Dati grezzi (JSON)</h4>
-            <p>Protocolli completi del soggetto attivo (o intero archivio), risposte item per item, latenze, ancoraggi, validità e materiali.</p>
+            <p>Protocolli completi del soggetto attivo (o intero archivio), risposte item per item, latenze, ancoraggi, validità, materiali e relativi allegati.</p>
+            <label class="inline-check export-inline-opt">
+              <input id="chk-export-include-files" type="checkbox" checked>
+              <span>Includi file allegati nel backup JSON</span>
+            </label>
           </div>
           <div class="btn-group">
             <button id="btn-export-json" class="btn" type="button">JSON soggetto</button>
@@ -1871,6 +2274,25 @@ details.clean-details.tracker-details > summary strong {
     <section id="view-report-print" class="view"></section>
   </main>
 
+  <!-- MODALE ANTEPRIMA ALLEGATI -->
+  <div id="file-preview-modal" class="file-modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="file-modal-title">
+    <div class="file-modal">
+      <div class="file-modal-header">
+        <div class="file-modal-title-group">
+          <span id="file-modal-badge" class="att-badge">FILE</span>
+          <h4 id="file-modal-title" class="file-modal-title">Anteprima</h4>
+          <span id="file-modal-size" class="att-size"></span>
+        </div>
+        <div class="btn-group">
+          <button id="btn-modal-open-tab" class="btn btn-quiet btn-xs hidden" type="button">Nuova scheda</button>
+          <button id="btn-modal-download" class="btn btn-quiet btn-xs" type="button">Scarica</button>
+          <button id="btn-modal-close" class="btn btn-xs" type="button">Chiudi</button>
+        </div>
+      </div>
+      <div id="file-modal-body" class="file-modal-body"></div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-head">
@@ -1890,7 +2312,7 @@ details.clean-details.tracker-details > summary strong {
         <div class="footer-block">
           <h5>Privacy, conservazione locale ed esclusione di responsabilità</h5>
           <p>
-            L'applicazione opera interamente in locale nel browser dell'utente (<code>localStorage</code>) senza trasmissione di dati verso server esterni, servizi cloud o terze parti. L'esportazione, la custodia e l'eventuale condivisione dei file generati ricadono sotto la responsabilità esclusiva dell'utente.
+            L'applicazione opera interamente in locale nel browser dell'utente (<code>localStorage</code> e <code>IndexedDB</code>) senza trasmissione di dati verso server esterni, servizi cloud o terze parti. L'esportazione, la custodia e l'eventuale condivisione dei file generati ricadono sotto la responsabilità esclusiva dell'utente.
           </p>
           <p>
             Il software è fornito «così com'è» (<em>as is</em>), a puro uso personale e non commerciale, senza garanzie esplicite o implicite di idoneità diagnostica, completezza normativa o assenza di errori.
@@ -1950,6 +2372,9 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   const STORAGE_KEY = "decospt_archive_v2_1";
   const DRAFT_KEY = "decospt_draft_v2_1";
   const DEFAULT_SUBJECT = "Profilo principale";
+  const FILES_DB_NAME = "decospt_files_v1";
+  const FILES_STORE_NAME = "attachments";
+  const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024;
 
   const HITOP_MAP = {
     "Funzionamento di personalità": "Funzionamento (Crit. A)",
@@ -2083,8 +2508,15 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     includeFacetsInComparison: false,
     rciMode: "first_last",
     compFilter: "all",
-    trackerOpen: true
+    trackerOpen: true,
+    pendingMaterialFiles: [],
+    attachTargetMaterialId: null
   };
+
+  let filesDbPromise = null;
+  const thumbUrlCache = new Map();
+  let activeModalPreviewUrl = null;
+  let activeModalRecord = null;
 
   /* -------------------- Utilities -------------------- */
   function todayISO() {
@@ -2108,14 +2540,326 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
   function downloadFile(filename, content, mimeType) {
     const blob = new Blob([content], { type: mimeType });
+    downloadBlob(filename, blob);
+  }
+
+  function downloadBlob(filename, blob) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = filename;
+    a.download = filename || "allegato";
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function formatFileSize(bytes) {
+    const n = Number(bytes) || 0;
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function getFileExtension(name) {
+    const clean = String(name || "").trim();
+    const idx = clean.lastIndexOf(".");
+    if (idx <= 0 || idx === clean.length - 1) return "";
+    return clean.slice(idx + 1).toLowerCase();
+  }
+
+  function classifyFile(name, mimeType) {
+    const ext = getFileExtension(name);
+    const mime = String(mimeType || "").toLowerCase();
+    if (ext === "pdf" || mime === "application/pdf") {
+      return { kind: "pdf", badge: "PDF", ext: ext || "pdf" };
+    }
+    if (
+      mime.startsWith("image/") ||
+      ["png", "jpg", "jpeg", "webp", "gif", "svg", "bmp", "avif", "heic", "heif"].includes(ext)
+    ) {
+      return { kind: "image", badge: "IMG", ext: ext || "img" };
+    }
+    if (["md", "markdown", "mdown"].includes(ext) || mime === "text/markdown" || mime === "text/x-markdown") {
+      return { kind: "markdown", badge: "MD", ext: ext || "md" };
+    }
+    if (["json", "jsonl"].includes(ext) || mime === "application/json" || mime.endsWith("+json")) {
+      return { kind: "json", badge: "JSON", ext: ext || "json" };
+    }
+    if (
+      ["zip", "7z", "rar", "tar", "gz", "tgz"].includes(ext) ||
+      mime.includes("zip") ||
+      mime.includes("compressed")
+    ) {
+      return { kind: "archive", badge: (ext || "ZIP").toUpperCase().slice(0, 4), ext: ext || "zip" };
+    }
+    if (
+      ["txt", "csv", "tsv", "xml", "log", "yaml", "yml", "rtf"].includes(ext) ||
+      mime.startsWith("text/")
+    ) {
+      return { kind: "text", badge: (ext || "TXT").toUpperCase().slice(0, 4), ext: ext || "txt" };
+    }
+    return { kind: "other", badge: (ext ? ext.toUpperCase().slice(0, 5) : "FILE"), ext: ext || "" };
+  }
+
+  function inferMimeType(name, mimeType) {
+    if (mimeType) return mimeType;
+    const ext = getFileExtension(name);
+    const map = {
+      pdf: "application/pdf",
+      png: "image/png",
+      jpg: "image/jpeg",
+      jpeg: "image/jpeg",
+      webp: "image/webp",
+      gif: "image/gif",
+      svg: "image/svg+xml",
+      md: "text/markdown",
+      markdown: "text/markdown",
+      json: "application/json",
+      zip: "application/zip",
+      txt: "text/plain",
+      csv: "text/csv",
+      xml: "application/xml"
+    };
+    return map[ext] || "application/octet-stream";
+  }
+
+  /* -------------------- IndexedDB Attachment Store -------------------- */
+  function openFilesDB() {
+    if (!("indexedDB" in window)) {
+      return Promise.reject(new Error("IndexedDB non supportato in questo browser."));
+    }
+    if (filesDbPromise) return filesDbPromise;
+    filesDbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(FILES_DB_NAME, 1);
+      req.onupgradeneeded = (ev) => {
+        const db = ev.target.result;
+        if (!db.objectStoreNames.contains(FILES_STORE_NAME)) {
+          db.createObjectStore(FILES_STORE_NAME, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => {
+        filesDbPromise = null;
+        reject(req.error || new Error("Errore apertura database allegati."));
+      };
+    });
+    return filesDbPromise;
+  }
+
+  async function putAttachmentBlob(id, blob, meta) {
+    const db = await openFilesDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(FILES_STORE_NAME, "readwrite");
+      tx.objectStore(FILES_STORE_NAME).put({
+        id,
+        blob,
+        name: meta.name,
+        mimeType: meta.mimeType,
+        size: meta.size,
+        updatedAt: new Date().toISOString()
+      });
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || new Error("Errore salvataggio allegato."));
+    });
+  }
+
+  async function getAttachmentRecord(id) {
+    const db = await openFilesDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(FILES_STORE_NAME, "readonly");
+      const req = tx.objectStore(FILES_STORE_NAME).get(id);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error || new Error("Errore lettura allegato."));
+    });
+  }
+
+  async function deleteAttachmentBlobs(ids) {
+    const list = (ids || []).filter(Boolean);
+    if (!list.length) return;
+    list.forEach((id) => {
+      const cached = thumbUrlCache.get(id);
+      if (cached) {
+        URL.revokeObjectURL(cached);
+        thumbUrlCache.delete(id);
+      }
+    });
+    try {
+      const db = await openFilesDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(FILES_STORE_NAME, "readwrite");
+        const store = tx.objectStore(FILES_STORE_NAME);
+        list.forEach((id) => store.delete(id));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (err) {
+      console.error("Errore rimozione allegati IndexedDB:", err);
+    }
+  }
+
+  async function clearAllAttachmentBlobs() {
+    thumbUrlCache.forEach((url) => URL.revokeObjectURL(url));
+    thumbUrlCache.clear();
+    try {
+      const db = await openFilesDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(FILES_STORE_NAME, "readwrite");
+        tx.objectStore(FILES_STORE_NAME).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (err) {
+      console.error("Errore svuotamento allegati IndexedDB:", err);
+    }
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        const comma = res.indexOf(",");
+        resolve(comma >= 0 ? res.slice(comma + 1) : res);
+      };
+      reader.onerror = () => reject(reader.error || new Error("Errore codifica allegato."));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function base64ToBlob(base64, mimeType) {
+    const bin = atob(base64);
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i += 1) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mimeType || "application/octet-stream" });
+  }
+
+  function parseZipDirectory(arrayBuffer) {
+    try {
+      const view = new DataView(arrayBuffer);
+      const len = arrayBuffer.byteLength;
+      if (len < 22) return null;
+      const minStart = Math.max(0, len - 65557);
+      let eocd = -1;
+      for (let pos = len - 22; pos >= minStart; pos -= 1) {
+        if (view.getUint32(pos, true) === 0x06054b50) {
+          eocd = pos;
+          break;
+        }
+      }
+      if (eocd < 0) return null;
+      const totalEntries = view.getUint16(eocd + 10, true);
+      const cdOffset = view.getUint32(eocd + 16, true);
+      if (cdOffset === 0xffffffff || totalEntries === 0xffff || cdOffset >= len) return null;
+      const decoder = new TextDecoder("utf-8", { fatal: false });
+      const entries = [];
+      let cursor = cdOffset;
+      for (let i = 0; i < totalEntries && cursor + 46 <= len; i += 1) {
+        if (view.getUint32(cursor, true) !== 0x02014b50) break;
+        const compSize = view.getUint32(cursor + 20, true);
+        const uncompSize = view.getUint32(cursor + 24, true);
+        const nameLen = view.getUint16(cursor + 28, true);
+        const extraLen = view.getUint16(cursor + 30, true);
+        const commentLen = view.getUint16(cursor + 32, true);
+        if (cursor + 46 + nameLen > len) break;
+        const nameBytes = new Uint8Array(arrayBuffer, cursor + 46, nameLen);
+        const name = decoder.decode(nameBytes);
+        entries.push({
+          name,
+          compressedSize: compSize,
+          size: uncompSize,
+          isDir: name.endsWith("/")
+        });
+        cursor += 46 + nameLen + extraLen + commentLen;
+      }
+      return entries;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function renderSimpleMarkdown(mdText) {
+    const escaped = escapeHtml(String(mdText || "").replace(/\r\n?/g, "\n"));
+    const codeBlocks = [];
+    const withPlaceholders = escaped.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, _lang, code) => {
+      const idx = codeBlocks.length;
+      codeBlocks.push(`<pre><code>${code}</code></pre>`);
+      return `@@CODEBLOCK_${idx}@@`;
+    });
+
+    const formatInline = (line) =>
+      line
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+    const lines = withPlaceholders.split("\n");
+    const out = [];
+    let listType = null;
+    const closeList = () => {
+      if (listType) {
+        out.push(`</${listType}>`);
+        listType = null;
+      }
+    };
+
+    lines.forEach((rawLine) => {
+      const line = rawLine.trimEnd();
+      const trimmed = line.trim();
+      if (!trimmed) {
+        closeList();
+        return;
+      }
+      const codeMatch = trimmed.match(/^@@CODEBLOCK_(\d+)@@$/);
+      if (codeMatch) {
+        closeList();
+        out.push(codeBlocks[Number(codeMatch[1])]);
+        return;
+      }
+      if (/^---+$|^\*\*\*+$/.test(trimmed)) {
+        closeList();
+        out.push("<hr>");
+        return;
+      }
+      const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+      if (hMatch) {
+        closeList();
+        const lvl = hMatch[1].length;
+        out.push(`<h${lvl}>${formatInline(hMatch[2])}</h${lvl}>`);
+        return;
+      }
+      const bqMatch = trimmed.match(/^&gt;\s?(.*)$/);
+      if (bqMatch) {
+        closeList();
+        out.push(`<blockquote>${formatInline(bqMatch[1])}</blockquote>`);
+        return;
+      }
+      const ulMatch = trimmed.match(/^[-*+]\s+(.+)$/);
+      if (ulMatch) {
+        if (listType !== "ul") {
+          closeList();
+          out.push("<ul>");
+          listType = "ul";
+        }
+        out.push(`<li>${formatInline(ulMatch[1])}</li>`);
+        return;
+      }
+      const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+      if (olMatch) {
+        if (listType !== "ol") {
+          closeList();
+          out.push("<ol>");
+          listType = "ol";
+        }
+        out.push(`<li>${formatInline(olMatch[1])}</li>`);
+        return;
+      }
+      closeList();
+      out.push(`<p>${formatInline(trimmed)}</p>`);
+    });
+    closeList();
+    return out.join("\n");
   }
 
   function showNotice(message) {
@@ -2333,7 +3077,11 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           state.externalProfiles.forEach((e) => ensureSubjectExists(e.subject));
         }
         if (Array.isArray(parsed.materials)) {
-          state.materials = parsed.materials.map((m) => ({ ...m, subject: m.subject || DEFAULT_SUBJECT }));
+          state.materials = parsed.materials.map((m) => ({
+            ...m,
+            subject: m.subject || DEFAULT_SUBJECT,
+            attachments: Array.isArray(m.attachments) ? m.attachments : []
+          }));
           state.materials.forEach((m) => ensureSubjectExists(m.subject));
         }
       }
@@ -4162,11 +4910,296 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       .join("");
   }
 
+  function renderPendingFilesList() {
+    const listEl = document.getElementById("mat-pending-files");
+    if (!listEl) return;
+    if (!state.pendingMaterialFiles.length) {
+      listEl.innerHTML = "";
+      return;
+    }
+    listEl.innerHTML = state.pendingMaterialFiles
+      .map((file, idx) => {
+        const info = classifyFile(file.name, file.type);
+        return `
+          <div class="pending-file-row">
+            <div class="pending-file-info">
+              <span class="att-badge">${escapeHtml(info.badge)}</span>
+              <span class="pending-file-name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</span>
+              <span class="att-size">${escapeHtml(formatFileSize(file.size))}</span>
+            </div>
+            <button class="btn btn-quiet btn-xs" type="button" data-remove-pending-file="${idx}">Rimuovi</button>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function stagePendingFiles(fileList) {
+    const incoming = Array.from(fileList || []);
+    if (!incoming.length) return;
+    let skippedOversize = 0;
+    incoming.forEach((f) => {
+      if (f.size > MAX_FILE_SIZE_BYTES) {
+        skippedOversize += 1;
+        return;
+      }
+      state.pendingMaterialFiles.push(f);
+    });
+    const titleInput = document.getElementById("mat-title");
+    if (titleInput && !titleInput.value.trim() && state.pendingMaterialFiles.length > 0) {
+      const first = state.pendingMaterialFiles[0].name.replace(/\.[^.]+$/, "");
+      titleInput.value =
+        state.pendingMaterialFiles.length === 1
+          ? first
+          : `${first} (+${state.pendingMaterialFiles.length - 1} allegati)`;
+    }
+    renderPendingFilesList();
+    if (skippedOversize > 0) {
+      showNotice(`${skippedOversize} file ignorati perché superiori a ${formatFileSize(MAX_FILE_SIZE_BYTES)}.`);
+    }
+  }
+
+  async function saveFilesToStore(files) {
+    const savedMeta = [];
+    const savedIds = [];
+    try {
+      for (let i = 0; i < files.length; i += 1) {
+        const f = files[i];
+        const mimeType = inferMimeType(f.name, f.type);
+        const info = classifyFile(f.name, mimeType);
+        const attId = `att_${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${i}`;
+        const meta = {
+          id: attId,
+          name: f.name,
+          mimeType,
+          size: f.size,
+          ext: info.ext,
+          kind: info.kind,
+          badge: info.badge,
+          addedAt: new Date().toISOString()
+        };
+        await putAttachmentBlob(attId, f, meta);
+        savedIds.push(attId);
+        savedMeta.push(meta);
+      }
+      return savedMeta;
+    } catch (err) {
+      await deleteAttachmentBlobs(savedIds);
+      throw err;
+    }
+  }
+
+  function hydrateMaterialThumbnails() {
+    const imgs = document.querySelectorAll("#materials-list img[data-thumb-id]");
+    imgs.forEach(async (img) => {
+      const attId = img.dataset.thumbId;
+      if (!attId) return;
+      if (thumbUrlCache.has(attId)) {
+        img.src = thumbUrlCache.get(attId);
+        return;
+      }
+      try {
+        const rec = await getAttachmentRecord(attId);
+        if (rec && rec.blob) {
+          const url = URL.createObjectURL(rec.blob);
+          thumbUrlCache.set(attId, url);
+          if (document.body.contains(img)) img.src = url;
+        }
+      } catch (err) {
+        // ignore thumbnail hydration errors
+      }
+    });
+  }
+
+  function closeFilePreviewModal() {
+    const modal = document.getElementById("file-preview-modal");
+    const body = document.getElementById("file-modal-body");
+    if (modal) modal.classList.add("hidden");
+    if (body) body.innerHTML = "";
+    if (activeModalPreviewUrl) {
+      URL.revokeObjectURL(activeModalPreviewUrl);
+      activeModalPreviewUrl = null;
+    }
+    activeModalRecord = null;
+  }
+
+  async function openAttachmentPreview(attMeta) {
+    try {
+      const rec = await getAttachmentRecord(attMeta.id);
+      if (!rec || !rec.blob) {
+        showNotice(`File "${attMeta.name}" non trovato nella memoria locale del browser.`);
+        return;
+      }
+      closeFilePreviewModal();
+      const mimeType = inferMimeType(attMeta.name, attMeta.mimeType || rec.mimeType || rec.blob.type);
+      const info = classifyFile(attMeta.name, mimeType);
+      const blob = rec.blob.type ? rec.blob : new Blob([rec.blob], { type: mimeType });
+      activeModalRecord = { meta: attMeta, blob, mimeType, info };
+
+      document.getElementById("file-modal-badge").textContent = info.badge;
+      document.getElementById("file-modal-title").textContent = attMeta.name;
+      document.getElementById("file-modal-size").textContent = formatFileSize(attMeta.size || blob.size);
+      const openTabBtn = document.getElementById("btn-modal-open-tab");
+      const body = document.getElementById("file-modal-body");
+
+      if (info.kind === "image") {
+        activeModalPreviewUrl = URL.createObjectURL(blob);
+        openTabBtn.classList.remove("hidden");
+        body.innerHTML = `<img class="preview-image" src="${activeModalPreviewUrl}" alt="${escapeHtml(attMeta.name)}">`;
+      } else if (info.kind === "pdf") {
+        activeModalPreviewUrl = URL.createObjectURL(blob);
+        openTabBtn.classList.remove("hidden");
+        body.innerHTML = `
+          <iframe class="preview-pdf-frame" src="${activeModalPreviewUrl}" title="${escapeHtml(attMeta.name)}"></iframe>
+          <p class="meta-caption" style="margin: 0.6rem 0 0;">Su alcuni dispositivi mobili (es. Safari su iPhone) usa «Nuova scheda» o «Scarica» per scorrere tutte le pagine del PDF.</p>
+        `;
+      } else if (info.kind === "markdown") {
+        openTabBtn.classList.add("hidden");
+        const text = await blob.text();
+        body.innerHTML = `
+          <div class="preview-md-toolbar">
+            <div class="btn-group">
+              <button id="btn-md-view-rendered" class="btn btn-xs" type="button">Formattato</button>
+              <button id="btn-md-view-raw" class="btn btn-quiet btn-xs" type="button">Sorgente</button>
+            </div>
+            <button id="btn-preview-copy" class="btn btn-quiet btn-xs" type="button">Copia testo</button>
+          </div>
+          <div id="preview-md-rendered" class="preview-markdown">${renderSimpleMarkdown(text)}</div>
+          <pre id="preview-md-raw" class="preview-code hidden">${escapeHtml(text)}</pre>
+        `;
+        body.querySelector("#btn-md-view-rendered").addEventListener("click", () => {
+          body.querySelector("#preview-md-rendered").classList.remove("hidden");
+          body.querySelector("#preview-md-raw").classList.add("hidden");
+          body.querySelector("#btn-md-view-rendered").classList.remove("btn-quiet");
+          body.querySelector("#btn-md-view-raw").classList.add("btn-quiet");
+        });
+        body.querySelector("#btn-md-view-raw").addEventListener("click", () => {
+          body.querySelector("#preview-md-raw").classList.remove("hidden");
+          body.querySelector("#preview-md-rendered").classList.add("hidden");
+          body.querySelector("#btn-md-view-raw").classList.remove("btn-quiet");
+          body.querySelector("#btn-md-view-rendered").classList.add("btn-quiet");
+        });
+        body.querySelector("#btn-preview-copy").addEventListener("click", () => {
+          navigator.clipboard?.writeText(text).then(
+            () => showNotice("Contenuto Markdown copiato negli appunti."),
+            () => showNotice("Impossibile copiare automaticamente negli appunti.")
+          );
+        });
+      } else if (info.kind === "json" || info.kind === "text") {
+        openTabBtn.classList.add("hidden");
+        const rawText = await blob.text();
+        let display = rawText;
+        if (info.kind === "json") {
+          try {
+            display = JSON.stringify(JSON.parse(rawText), null, 2);
+          } catch (err) {
+            display = rawText;
+          }
+        }
+        body.innerHTML = `
+          <div class="preview-md-toolbar">
+            <span class="meta-caption">${escapeHtml(mimeType)}</span>
+            <button id="btn-preview-copy" class="btn btn-quiet btn-xs" type="button">Copia testo</button>
+          </div>
+          <pre class="preview-code">${escapeHtml(display)}</pre>
+        `;
+        body.querySelector("#btn-preview-copy").addEventListener("click", () => {
+          navigator.clipboard?.writeText(display).then(
+            () => showNotice("Testo copiato negli appunti."),
+            () => showNotice("Impossibile copiare automaticamente negli appunti.")
+          );
+        });
+      } else if (info.kind === "archive" && info.ext === "zip") {
+        openTabBtn.classList.add("hidden");
+        const buf = await blob.arrayBuffer();
+        const entries = parseZipDirectory(buf);
+        if (entries && entries.length > 0) {
+          const fileCount = entries.filter((x) => !x.isDir).length;
+          body.innerHTML = `
+            <p class="meta-caption" style="margin: 0 0 0.7rem;">Archivio ZIP · ${fileCount} file rilevati</p>
+            <div class="table-wrap">
+              <table class="clinical-table">
+                <thead>
+                  <tr><th>Percorso nell'archivio</th><th class="num">Originale</th><th class="num">Compresso</th></tr>
+                </thead>
+                <tbody>
+                  ${entries
+                    .map(
+                      (en) => `
+                        <tr>
+                          <td>${escapeHtml(en.name)}</td>
+                          <td class="num">${en.isDir ? "—" : escapeHtml(formatFileSize(en.size))}</td>
+                          <td class="num">${en.isDir ? "—" : escapeHtml(formatFileSize(en.compressedSize))}</td>
+                        </tr>
+                      `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div class="preview-binary-box">
+              <p style="margin: 0 0 0.4rem;"><strong>${escapeHtml(attMeta.name)}</strong></p>
+              <p class="meta-caption" style="margin: 0;">Archivio compresso (${escapeHtml(formatFileSize(attMeta.size || blob.size))}). Usa «Scarica» per aprire il file sul dispositivo.</p>
+            </div>
+          `;
+        }
+      } else {
+        openTabBtn.classList.add("hidden");
+        body.innerHTML = `
+          <div class="preview-binary-box">
+            <p style="margin: 0 0 0.4rem;"><strong>${escapeHtml(attMeta.name)}</strong></p>
+            <p class="meta-caption" style="margin: 0;">Tipo: ${escapeHtml(mimeType)} · Dimensione: ${escapeHtml(formatFileSize(attMeta.size || blob.size))}. Usa «Scarica» per aprire il file con un'app locale.</p>
+          </div>
+        `;
+      }
+
+      document.getElementById("file-preview-modal").classList.remove("hidden");
+    } catch (err) {
+      console.error("Errore anteprima allegato:", err);
+      showNotice("Impossibile aprire l'anteprima dell'allegato.");
+    }
+  }
+
+  async function downloadAttachment(attMeta) {
+    try {
+      const rec = await getAttachmentRecord(attMeta.id);
+      if (!rec || !rec.blob) {
+        showNotice(`File "${attMeta.name}" non trovato nella memoria locale.`);
+        return;
+      }
+      downloadBlob(attMeta.name, rec.blob);
+    } catch (err) {
+      console.error("Errore download allegato:", err);
+      showNotice("Errore durante il download dell'allegato.");
+    }
+  }
+
+  function findAttachmentInMaterials(materialId, attId) {
+    const mat = state.materials.find((m) => m.id === materialId);
+    if (!mat || !Array.isArray(mat.attachments)) return null;
+    return mat.attachments.find((a) => a.id === attId) || null;
+  }
+
   function renderMaterialsView() {
     const container = document.getElementById("materials-list");
+    const summaryEl = document.getElementById("materials-storage-summary");
+    const activeMats = getActiveMaterials();
+    const totalFiles = activeMats.reduce((acc, m) => acc + (Array.isArray(m.attachments) ? m.attachments.length : 0), 0);
+    const totalBytes = activeMats.reduce(
+      (acc, m) => acc + (Array.isArray(m.attachments) ? m.attachments.reduce((s, a) => s + (Number(a.size) || 0), 0) : 0),
+      0
+    );
+    if (summaryEl) {
+      summaryEl.textContent =
+        totalFiles > 0 ? `${totalFiles} file allegati · ${formatFileSize(totalBytes)} in locale` : "";
+    }
+
     const combined = [
       ...getActiveExternalProfiles().map((e) => ({ kind: "external", date: e.date, data: e })),
-      ...getActiveMaterials().map((m) => ({ kind: "material", date: m.date, data: m }))
+      ...activeMats.map((m) => ({ kind: "material", date: m.date, data: m }))
     ].sort((a, b) => b.date.localeCompare(a.date));
 
     if (combined.length === 0) {
@@ -4191,18 +5224,66 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           `;
         }
         const m = item.data;
+        const atts = Array.isArray(m.attachments) ? m.attachments : [];
+        const attsHtml = atts.length
+          ? `
+            <div class="attachment-grid">
+              ${atts
+                .map((att) => {
+                  const info = classifyFile(att.name, att.mimeType);
+                  const badge = att.badge || info.badge;
+                  const kind = att.kind || info.kind;
+                  const canPreview = ["image", "pdf", "markdown", "json", "text", "archive"].includes(kind);
+                  return `
+                    <div class="attachment-card">
+                      <div class="attachment-top">
+                        ${
+                          kind === "image"
+                            ? `<div class="att-thumb-wrap" data-preview-mat="${escapeHtml(m.id)}" data-preview-att="${escapeHtml(att.id)}" title="Apri immagine"><img class="att-thumb" data-thumb-id="${escapeHtml(att.id)}" alt="${escapeHtml(att.name)}"></div>`
+                            : ""
+                        }
+                        <div class="att-meta">
+                          <div class="att-name-row">
+                            <span class="att-badge">${escapeHtml(badge)}</span>
+                            <span class="att-name" title="${escapeHtml(att.name)}">${escapeHtml(att.name)}</span>
+                          </div>
+                          <span class="att-size">${escapeHtml(formatFileSize(att.size))}</span>
+                        </div>
+                      </div>
+                      <div class="att-actions">
+                        ${
+                          canPreview
+                            ? `<button class="btn btn-xs" type="button" data-preview-mat="${escapeHtml(m.id)}" data-preview-att="${escapeHtml(att.id)}">Apri</button>`
+                            : ""
+                        }
+                        <button class="btn btn-quiet btn-xs" type="button" data-download-mat="${escapeHtml(m.id)}" data-download-att="${escapeHtml(att.id)}">Scarica</button>
+                        <button class="btn btn-quiet btn-xs" type="button" data-delete-att-mat="${escapeHtml(m.id)}" data-delete-att="${escapeHtml(att.id)}" title="Rimuovi allegato">×</button>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          `
+          : "";
         return `
           <article class="entry-item">
             <div class="entry-head">
-              <span>${escapeHtml(m.date)} · ${escapeHtml(m.type)}</span>
-              <button class="btn btn-quiet btn-xs" data-delete-material="${escapeHtml(m.id)}" type="button">Rimuovi</button>
+              <span>${escapeHtml(m.date)} · ${escapeHtml(m.type)}${atts.length ? ` · ${atts.length} ${atts.length === 1 ? "allegato" : "allegati"}` : ""}</span>
+              <div class="entry-head-actions">
+                <button class="btn btn-quiet btn-xs" data-attach-existing="${escapeHtml(m.id)}" type="button">+ Allega file</button>
+                <button class="btn btn-quiet btn-xs" data-delete-material="${escapeHtml(m.id)}" type="button">Rimuovi</button>
+              </div>
             </div>
             <div class="entry-title">${escapeHtml(m.title)}</div>
-            <p class="entry-text">${escapeHtml(m.content)}</p>
+            ${m.content ? `<p class="entry-text">${escapeHtml(m.content)}</p>` : ""}
+            ${attsHtml}
           </article>
         `;
       })
       .join("");
+
+    hydrateMaterialThumbnails();
   }
 
   /* -------------------- Esportazione (Markdown & Print PDF) -------------------- */
@@ -4210,8 +5291,10 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const s = getActiveSessions();
     const e = getActiveExternalProfiles();
     const m = getActiveMaterials();
+    const attCount = m.reduce((acc, item) => acc + (Array.isArray(item.attachments) ? item.attachments.length : 0), 0);
+    const attPart = attCount > 0 ? ` · ${attCount} allegati` : "";
     document.getElementById("export-summary").textContent =
-      `Soggetto: ${state.activeSubject} · ${s.length} protocolli · ${e.length} profili esterni · ${m.length} materiali`;
+      `Soggetto: ${state.activeSubject} · ${s.length} protocolli · ${e.length} profili esterni · ${m.length} materiali${attPart}`;
   }
 
   function buildMarkdownDossier() {
@@ -4378,8 +5461,17 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         .forEach((m) => {
           lines.push(`### ${m.date} — ${m.title} (${m.type})`);
           lines.push("");
-          lines.push(m.content);
-          lines.push("");
+          if (m.content) {
+            lines.push(m.content);
+            lines.push("");
+          }
+          if (Array.isArray(m.attachments) && m.attachments.length > 0) {
+            const attDesc = m.attachments
+              .map((a) => `\`${a.name}\` (${(a.badge || classifyFile(a.name, a.mimeType).badge)}, ${formatFileSize(a.size)})`)
+              .join(", ");
+            lines.push(`- **Allegati:** ${attDesc}`);
+            lines.push("");
+          }
         });
     }
 
@@ -4559,7 +5651,17 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
               <div class="entry-item">
                 <div class="entry-head"><span>${escapeHtml(m.date)} · ${escapeHtml(m.type)}</span></div>
                 <div class="entry-title">${escapeHtml(m.title)}</div>
-                <p class="entry-text">${escapeHtml(m.content)}</p>
+                ${m.content ? `<p class="entry-text">${escapeHtml(m.content)}</p>` : ""}
+                ${
+                  Array.isArray(m.attachments) && m.attachments.length > 0
+                    ? `<ul class="print-att-list">${m.attachments
+                        .map(
+                          (a) =>
+                            `<li class="print-att-chip">[${escapeHtml(a.badge || classifyFile(a.name, a.mimeType).badge)}] ${escapeHtml(a.name)} (${escapeHtml(formatFileSize(a.size))})</li>`
+                        )
+                        .join("")}</ul>`
+                    : ""
+                }
               </div>
             `
             )
@@ -4926,30 +6028,166 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       showNotice(`Profilo esterno ${preset.code} registrato per "${state.activeSubject}".`);
     });
 
-    document.getElementById("form-material").addEventListener("submit", (e) => {
+    const matDropzone = document.getElementById("mat-dropzone");
+    const matFilesInput = document.getElementById("mat-files");
+    if (matDropzone && matFilesInput) {
+      matDropzone.addEventListener("click", () => matFilesInput.click());
+      matDropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          matFilesInput.click();
+        }
+      });
+      ["dragenter", "dragover"].forEach((evt) => {
+        matDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          matDropzone.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "dragend"].forEach((evt) => {
+        matDropzone.addEventListener(evt, () => matDropzone.classList.remove("is-dragover"));
+      });
+      matDropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        matDropzone.classList.remove("is-dragover");
+        if (e.dataTransfer && e.dataTransfer.files) {
+          stagePendingFiles(e.dataTransfer.files);
+        }
+      });
+      matFilesInput.addEventListener("change", (e) => {
+        stagePendingFiles(e.target.files);
+        e.target.value = "";
+      });
+    }
+
+    document.getElementById("mat-pending-files").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-pending-file]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.removePendingFile);
+      if (Number.isInteger(idx) && idx >= 0 && idx < state.pendingMaterialFiles.length) {
+        state.pendingMaterialFiles.splice(idx, 1);
+        renderPendingFilesList();
+      }
+    });
+
+    document.getElementById("form-material").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const title = document.getElementById("mat-title").value.trim();
+      const content = document.getElementById("mat-content").value.trim();
+      const filesToSave = [...state.pendingMaterialFiles];
+      if (!title) {
+        showNotice("Inserisci un titolo per il materiale.");
+        return;
+      }
+      if (!content && filesToSave.length === 0) {
+        showNotice("Inserisci un testo oppure allega almeno un file.");
+        return;
+      }
+      let attachments = [];
+      if (filesToSave.length > 0) {
+        try {
+          attachments = await saveFilesToStore(filesToSave);
+        } catch (err) {
+          console.error("Errore salvataggio file:", err);
+          showNotice("Impossibile salvare i file nella memoria locale del browser.");
+          return;
+        }
+      }
       const entry = {
         id: "mat_" + Date.now(),
         subject: state.activeSubject || DEFAULT_SUBJECT,
         date: document.getElementById("mat-date").value || todayISO(),
         type: document.getElementById("mat-type").value,
-        title: document.getElementById("mat-title").value.trim(),
-        content: document.getElementById("mat-content").value.trim()
+        title,
+        content,
+        attachments
       };
-      if (!entry.title || !entry.content) return;
       state.materials.push(entry);
+      state.pendingMaterialFiles = [];
       saveArchive();
       e.target.reset();
       document.getElementById("mat-date").value = todayISO();
+      renderPendingFilesList();
       renderMaterialsView();
+      renderExportSummary();
+      showNotice(
+        attachments.length > 0
+          ? `Materiale registrato con ${attachments.length} ${attachments.length === 1 ? "file allegato" : "file allegati"}.`
+          : "Materiale registrato."
+      );
     });
 
-    document.getElementById("materials-list").addEventListener("click", (e) => {
-      const delMat = e.target.closest("[data-delete-material]");
-      if (delMat) {
-        state.materials = state.materials.filter((m) => m.id !== delMat.dataset.deleteMaterial);
+    document.getElementById("input-attach-existing").addEventListener("change", async (e) => {
+      const targetId = state.attachTargetMaterialId;
+      state.attachTargetMaterialId = null;
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (!targetId || !files.length) return;
+      const mat = state.materials.find((m) => m.id === targetId);
+      if (!mat) return;
+      const validFiles = files.filter((f) => f.size <= MAX_FILE_SIZE_BYTES);
+      if (validFiles.length < files.length) {
+        showNotice(`Alcuni file superano ${formatFileSize(MAX_FILE_SIZE_BYTES)} e sono stati ignorati.`);
+      }
+      if (!validFiles.length) return;
+      try {
+        const saved = await saveFilesToStore(validFiles);
+        if (!Array.isArray(mat.attachments)) mat.attachments = [];
+        mat.attachments.push(...saved);
         saveArchive();
         renderMaterialsView();
+        renderExportSummary();
+        showNotice(`Aggiunti ${saved.length} ${saved.length === 1 ? "allegato" : "allegati"} a "${mat.title}".`);
+      } catch (err) {
+        console.error("Errore allegati su materiale esistente:", err);
+        showNotice("Errore durante il salvataggio degli allegati.");
+      }
+    });
+
+    document.getElementById("materials-list").addEventListener("click", async (e) => {
+      const previewEl = e.target.closest("[data-preview-att]");
+      if (previewEl) {
+        const att = findAttachmentInMaterials(previewEl.dataset.previewMat, previewEl.dataset.previewAtt);
+        if (att) openAttachmentPreview(att);
+        return;
+      }
+      const dlEl = e.target.closest("[data-download-att]");
+      if (dlEl) {
+        const att = findAttachmentInMaterials(dlEl.dataset.downloadMat, dlEl.dataset.downloadAtt);
+        if (att) downloadAttachment(att);
+        return;
+      }
+      const attachExisting = e.target.closest("[data-attach-existing]");
+      if (attachExisting) {
+        state.attachTargetMaterialId = attachExisting.dataset.attachExisting;
+        document.getElementById("input-attach-existing").click();
+        return;
+      }
+      const delAtt = e.target.closest("[data-delete-att]");
+      if (delAtt) {
+        const matId = delAtt.dataset.deleteAttMat;
+        const attId = delAtt.dataset.deleteAtt;
+        const mat = state.materials.find((m) => m.id === matId);
+        if (!mat || !Array.isArray(mat.attachments)) return;
+        const target = mat.attachments.find((a) => a.id === attId);
+        if (target && !confirm(`Rimuovere l'allegato "${target.name}"?`)) return;
+        mat.attachments = mat.attachments.filter((a) => a.id !== attId);
+        await deleteAttachmentBlobs([attId]);
+        saveArchive();
+        renderMaterialsView();
+        renderExportSummary();
+        return;
+      }
+      const delMat = e.target.closest("[data-delete-material]");
+      if (delMat) {
+        const mat = state.materials.find((m) => m.id === delMat.dataset.deleteMaterial);
+        const attIds = mat && Array.isArray(mat.attachments) ? mat.attachments.map((a) => a.id) : [];
+        if (attIds.length > 0 && !confirm(`Eliminare "${mat.title}" e i ${attIds.length} allegati associati?`)) return;
+        state.materials = state.materials.filter((m) => m.id !== delMat.dataset.deleteMaterial);
+        await deleteAttachmentBlobs(attIds);
+        saveArchive();
+        renderMaterialsView();
+        renderExportSummary();
         return;
       }
       const delExt = e.target.closest("[data-delete-external]");
@@ -4957,7 +6195,24 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         state.externalProfiles = state.externalProfiles.filter((x) => x.id !== delExt.dataset.deleteExternal);
         saveArchive();
         renderMaterialsView();
+        renderExportSummary();
       }
+    });
+
+    document.getElementById("btn-modal-close").addEventListener("click", closeFilePreviewModal);
+    document.getElementById("file-preview-modal").addEventListener("click", (e) => {
+      if (e.target.id === "file-preview-modal") closeFilePreviewModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("file-preview-modal").classList.contains("hidden")) {
+        closeFilePreviewModal();
+      }
+    });
+    document.getElementById("btn-modal-download").addEventListener("click", () => {
+      if (activeModalRecord) downloadBlob(activeModalRecord.meta.name, activeModalRecord.blob);
+    });
+    document.getElementById("btn-modal-open-tab").addEventListener("click", () => {
+      if (activeModalPreviewUrl) window.open(activeModalPreviewUrl, "_blank", "noopener");
     });
 
     document.getElementById("input-import-instrument").addEventListener("change", (e) => {
@@ -4998,7 +6253,41 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     const slugSubject = () => state.activeSubject.toLowerCase().replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "profilo";
 
-    document.getElementById("btn-export-json").addEventListener("click", () => {
+    async function collectAttachmentsData(materialsList) {
+      const includeEl = document.getElementById("chk-export-include-files");
+      if (includeEl && !includeEl.checked) return undefined;
+      const attIds = [];
+      (materialsList || []).forEach((m) => {
+        if (Array.isArray(m.attachments)) {
+          m.attachments.forEach((a) => {
+            if (a && a.id) attIds.push(a);
+          });
+        }
+      });
+      if (!attIds.length) return undefined;
+      const map = {};
+      for (let i = 0; i < attIds.length; i += 1) {
+        const meta = attIds[i];
+        try {
+          const rec = await getAttachmentRecord(meta.id);
+          if (rec && rec.blob) {
+            map[meta.id] = {
+              name: meta.name,
+              mimeType: meta.mimeType || rec.mimeType || rec.blob.type || "application/octet-stream",
+              size: meta.size || rec.blob.size,
+              dataBase64: await blobToBase64(rec.blob)
+            };
+          }
+        } catch (err) {
+          console.error("Errore esportazione allegato:", meta.name, err);
+        }
+      }
+      return Object.keys(map).length > 0 ? map : undefined;
+    }
+
+    document.getElementById("btn-export-json").addEventListener("click", async () => {
+      const mats = getActiveMaterials();
+      const attachmentsData = await collectAttachmentsData(mats);
       const payload = {
         application: "DeCOSPT",
         version: "2.1",
@@ -5006,12 +6295,17 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         exportedAt: new Date().toISOString(),
         sessions: getActiveSessions(),
         externalProfiles: getActiveExternalProfiles(),
-        materials: getActiveMaterials()
+        materials: mats
       };
+      if (attachmentsData) payload.attachmentsData = attachmentsData;
       downloadFile(`DeCOSPT_${slugSubject()}_${todayISO()}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+      if (attachmentsData) {
+        showNotice(`Backup JSON esportato con ${Object.keys(attachmentsData).length} allegati inclusi.`);
+      }
     });
 
-    document.getElementById("btn-export-json-all").addEventListener("click", () => {
+    document.getElementById("btn-export-json-all").addEventListener("click", async () => {
+      const attachmentsData = await collectAttachmentsData(state.materials);
       const payload = {
         application: "DeCOSPT",
         version: "2.1",
@@ -5022,7 +6316,11 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         externalProfiles: state.externalProfiles,
         materials: state.materials
       };
+      if (attachmentsData) payload.attachmentsData = attachmentsData;
       downloadFile(`DeCOSPT_archivio_completo_${todayISO()}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+      if (attachmentsData) {
+        showNotice(`Backup completo esportato con ${Object.keys(attachmentsData).length} allegati inclusi.`);
+      }
     });
 
     document.getElementById("btn-export-raw-csv").addEventListener("click", () => {
@@ -5096,7 +6394,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const parsed = JSON.parse(reader.result);
           const mergeById = (existing, incoming) => {
@@ -5107,6 +6405,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
             return Array.from(map.values());
           };
           let added = 0;
+          let restoredFiles = 0;
           const fallbackSubj = parsed.subject || state.activeSubject || DEFAULT_SUBJECT;
           if (Array.isArray(parsed.subjects)) parsed.subjects.forEach(ensureSubjectExists);
           if (parsed.pid5CustomKeys && typeof parsed.pid5CustomKeys === "object") {
@@ -5135,16 +6434,40 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           }
           if (Array.isArray(parsed.materials)) {
             const normalizedMat = parsed.materials.map((m) => {
-              const copy = { ...m, subject: m.subject || fallbackSubj };
+              const copy = {
+                ...m,
+                subject: m.subject || fallbackSubj,
+                attachments: Array.isArray(m.attachments) ? m.attachments : []
+              };
               ensureSubjectExists(copy.subject);
               return copy;
             });
             state.materials = mergeById(state.materials, normalizedMat);
             added += normalizedMat.length;
           }
+          if (parsed.attachmentsData && typeof parsed.attachmentsData === "object") {
+            const entries = Object.entries(parsed.attachmentsData);
+            for (let i = 0; i < entries.length; i += 1) {
+              const [attId, data] = entries[i];
+              if (data && typeof data.dataBase64 === "string") {
+                try {
+                  const blob = base64ToBlob(data.dataBase64, data.mimeType);
+                  await putAttachmentBlob(attId, blob, {
+                    name: data.name || "allegato",
+                    mimeType: data.mimeType || "application/octet-stream",
+                    size: data.size || blob.size
+                  });
+                  restoredFiles += 1;
+                } catch (err) {
+                  console.error("Errore ripristino allegato:", attId, err);
+                }
+              }
+            }
+          }
           saveArchive();
           refreshAllViews();
-          showNotice(`Archivio unito (${added} elementi importati; compatibile v1.x, v2.0 e v2.1).`);
+          const filesMsg = restoredFiles > 0 ? `, ${restoredFiles} allegati ripristinati` : "";
+          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x, v2.0 e v2.1).`);
         } catch (err) {
           showNotice("File archivio non valido.");
         }
@@ -5153,18 +6476,25 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       e.target.value = "";
     });
 
-    document.getElementById("btn-reset-subject").addEventListener("click", () => {
+    document.getElementById("btn-reset-subject").addEventListener("click", async () => {
       if (!confirm(`Eliminare tutti i dati salvati localmente per "${state.activeSubject}"?`)) return;
+      const removedAttIds = [];
+      state.materials
+        .filter((m) => (m.subject || DEFAULT_SUBJECT) === state.activeSubject)
+        .forEach((m) => {
+          if (Array.isArray(m.attachments)) m.attachments.forEach((a) => removedAttIds.push(a.id));
+        });
       state.sessions = state.sessions.filter((s) => (s.subject || DEFAULT_SUBJECT) !== state.activeSubject);
       state.externalProfiles = state.externalProfiles.filter((x) => (x.subject || DEFAULT_SUBJECT) !== state.activeSubject);
       state.materials = state.materials.filter((m) => (m.subject || DEFAULT_SUBJECT) !== state.activeSubject);
       state.selectedSessionId = null;
+      await deleteAttachmentBlobs(removedAttIds);
       saveArchive();
       refreshAllViews();
       showNotice(`Dati di "${state.activeSubject}" rimossi.`);
     });
 
-    document.getElementById("btn-reset-all").addEventListener("click", () => {
+    document.getElementById("btn-reset-all").addEventListener("click", async () => {
       if (!confirm("Eliminare tutti i soggetti, i protocolli, i profili esterni e i materiali salvati localmente?")) return;
       state.subjects = [DEFAULT_SUBJECT];
       state.activeSubject = DEFAULT_SUBJECT;
@@ -5172,6 +6502,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       state.externalProfiles = [];
       state.materials = [];
       state.selectedSessionId = null;
+      await clearAllAttachmentBlobs();
       saveArchive();
       refreshAllViews();
     });
