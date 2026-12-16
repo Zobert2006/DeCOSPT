@@ -1,0 +1,25 @@
+{
+  "name": "DeCOSPT — Protocollo di Valutazione Locale",
+  "short_name": "DeCOSPT",
+  "description": "Derivated and Complete Open Source Personality Test — applicazione locale nel browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
