@@ -65,7 +65,7 @@ L'applicazione è divisa in **5 sezioni** semplici da seguire:
 3. **Comparazione**  
    Riunisce tutti i test completati in un unico quadro d'insieme, separando chiaramente **stato recente**, **struttura di personalità** e **screening mirati** (secondo l'impostazione dimensionale HiTOP e del DSM-5). Quando ripeti lo stesso questionario nel tempo, evidenzia anche se la variazione osservata è statisticamente rilevante oppure rientra nelle normali oscillazioni.
 4. **Materiali**  
-   Consente di conservare nello stesso spazio note personali, diari, appunti di colloqui e, se già possiedi referti clinici esterni (come **MMPI-2** o **MCMI-III/IV**), di trascriverne manualmente i punteggi per affiancarli al resto del profilo.
+   Consente di conservare nello stesso spazio note personali, diari, appunti di colloqui, **file allegati** (PDF, foto/immagini, Markdown, JSON, archivi ZIP e altri documenti, salvati localmente nel browser con anteprima integrata e inclusi nei backup JSON) e, se già possiedi referti clinici esterni (come **MMPI-2** o **MCMI-III/IV**), di trascriverne manualmente i punteggi per affiancarli al resto del profilo.
 5. **Esportazione**  
    Permette di stampare o salvare un **report in PDF** ben impaginato da consegnare a un professionista, scaricare un documento riepilogativo o fare una copia di backup completa dei propri dati (e ripristinarla in qualsiasi momento).
 
