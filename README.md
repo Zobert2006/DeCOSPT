@@ -59,7 +59,7 @@ Questionari brevi ad alta sensibilità utili per raccogliere segnali preliminari
 L'applicazione è divisa in **5 sezioni** semplici da seguire:
 
 1. **Somministrazione**  
-   Scegli un questionario, imposti la data e, se vuoi, una breve nota sul momento che stai vivendo (es. *"fase tranquilla"*, *"periodo di forte stress"*). Puoi attivare la **Modalità Blind**, che nasconde temporaneamente i nomi dei test mentre rispondi per evitare di farti influenzare dal titolo. È anche possibile gestire più profili separati sullo stesso dispositivo.
+   Di default si apre in **Somministrazione semplificata** (stile MMPI / MCMI): rispondi alle domande in un flusso continuo senza vedere nomi o sigle dei singoli questionari, con salvataggio automatico ad ogni risposta per mettere in pausa e riprendere quando vuoi. Con la spunta **Visualizzazione dettagliata (singoli test)** puoi tornare in qualsiasi momento alla vista classica per scegliere un singolo modulo alla volta. Puoi inoltre attivare la **Modalità Blind** e gestire più profili separati sullo stesso dispositivo.
 2. **Profili**  
    Appena completi un questionario, DeCOSPT calcola automaticamente i punteggi, li mostra con grafici puliti e affianca alcuni indicatori di qualità della compilazione (come coerenza interna, controlli attentivi e tempi di risposta).
 3. **Comparazione**  

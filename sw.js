@@ -1,4 +1,4 @@
-const CACHE_NAME = "decospt-v2.2-cache-1";
+const CACHE_NAME = "decospt-v2.3-cache-1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -11,7 +11,9 @@ const PRECACHE_URLS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(PRECACHE_URLS.map((url) => new Request(url, { cache: "reload" })))
+    )
   );
   self.skipWaiting();
 });
@@ -32,11 +34,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML/documents so updates apply immediately when online,
-  // with full offline fallback from cache.
+  // Network-first with HTTP cache revalidation for HTML/documents so GitHub Pages
+  // deploys apply immediately even before Cache-Control: max-age=600 expires.
   if (event.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request.url, { cache: "no-cache", credentials: "same-origin" })
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
