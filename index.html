@@ -1096,6 +1096,73 @@ table.clinical-table .code {
   color: var(--ink-muted);
 }
 
+/* Somministrazione Semplificata (stile MMPI / MCMI) */
+.somm-mode-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.simplified-intro-card {
+  border: 1px solid var(--rule);
+  background: var(--surface-subtle);
+  padding: 1.5rem 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.simplified-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  padding: 0.14rem 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.simplified-intro-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.simplified-intro-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+
+.simplified-resume-box {
+  margin: 0 0 1.15rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.simplified-resume-box .progress-row {
+  margin-bottom: 0;
+}
+
+.simplified-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.simplified-meta-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-subtle);
+}
+
 /* Export cards (minimal border list) */
 .export-grid {
   display: grid;
@@ -1768,64 +1835,138 @@ details.clean-details.tracker-details > summary strong {
     <section id="view-somministrazione" class="view is-active">
       <div class="section-header">
         <h2>Somministrazione</h2>
-        <div class="btn-group no-print">
-          <button id="btn-fill-demo" class="btn btn-quiet btn-xs" type="button">Compila esempio</button>
-          <label class="btn btn-quiet btn-xs" for="input-import-instrument">Carica JSON</label>
+        <div class="somm-mode-controls no-print">
+          <label class="inline-check">
+            <input id="toggle-detailed-view" type="checkbox">
+            <span>Visualizzazione dettagliata (singoli test)</span>
+          </label>
+          <button id="btn-enter-simplified" class="btn btn-primary btn-xs hidden" type="button">Somministrazione semplificata</button>
+          <button id="btn-fill-demo" class="btn btn-quiet btn-xs detailed-only" type="button">Compila esempio</button>
+          <label class="btn btn-quiet btn-xs detailed-only" for="input-import-instrument">Carica JSON</label>
           <input id="input-import-instrument" type="file" accept=".json" class="hidden">
         </div>
       </div>
 
-      <div class="category-tabs no-print" role="tablist" aria-label="Categoria strumenti">
-        <button class="cat-tab is-active" data-category="strutturali" type="button">
-          <span class="cat-tab-title">Strutturali · Tratto</span>
-          <span class="cat-tab-sub">Personalità e validità</span>
-        </button>
-        <button class="cat-tab" data-category="qui_e_ora" type="button">
-          <span class="cat-tab-title">Qui e Ora · Stato</span>
-          <span class="cat-tab-sub">Umore, ansia, sintomi fisici</span>
-        </button>
-        <button class="cat-tab" data-category="screening" type="button">
-          <span class="cat-tab-title">Screening Mirati</span>
-          <span class="cat-tab-sub">Aree cliniche specifiche</span>
-        </button>
+      <!-- MODALITÀ SEMPLIFICATA (DEFAULT, STILE MMPI / MCMI) -->
+      <div id="simplified-shell">
+        <div id="simplified-intro" class="simplified-intro-card">
+          <span class="simplified-eyebrow">Somministrazione semplificata · Flusso unificato</span>
+          <h3 class="simplified-intro-title">Compilazione continua senza dettagli dei singoli test</h3>
+          <p class="simplified-intro-desc">
+            Rispondi alle domande tutte di seguito in un unico percorso lineare (simile alla somministrazione MMPI / MCMI), senza visualizzare nomi o sigle dei singoli questionari. Ogni risposta viene salvata automaticamente: puoi mettere in pausa e riprendere in qualsiasi momento.
+          </p>
+
+          <div class="toolbar" style="margin-bottom: 1.15rem;">
+            <div class="field field-grow">
+              <label for="simp-scope">Ampiezza batteria</label>
+              <select id="simp-scope"></select>
+            </div>
+            <div class="field">
+              <label for="simp-date">Data</label>
+              <input id="simp-date" type="date">
+            </div>
+            <div class="field field-grow">
+              <label for="simp-context">Contesto / Stato (opzionale)</label>
+              <input id="simp-context" type="text" placeholder="es. Fase stabile, periodo di stress, post-colloquio">
+            </div>
+          </div>
+
+          <div id="simplified-resume-box" class="simplified-resume-box hidden">
+            <div class="progress-row">
+              <span id="simp-resume-label">0 / 0 domande</span>
+              <div class="progress-track"><div id="simp-resume-fill" class="progress-fill"></div></div>
+              <span id="simp-resume-pct">0%</span>
+            </div>
+          </div>
+
+          <div class="simplified-actions">
+            <button id="btn-start-simplified" class="btn btn-primary" type="button">Avvia somministrazione semplificata</button>
+            <button id="btn-save-simplified-intro" class="btn hidden" type="button">Registra risposte finora</button>
+            <button id="btn-reset-simplified-intro" class="btn btn-quiet hidden" type="button">Ricomincia da capo</button>
+          </div>
+
+          <p class="simplified-meta-note">
+            Preferisci scegliere e compilare un singolo questionario alla volta? Attiva la spunta «Visualizzazione dettagliata (singoli test)» in alto a destra.
+          </p>
+        </div>
+
+        <div id="simplified-runner" class="hidden">
+          <div class="progress-row">
+            <span id="simp-progress-label">0 / 0 domande (0%)</span>
+            <div class="progress-track"><div id="simp-progress-fill" class="progress-fill"></div></div>
+            <span id="simp-scope-caption">Flusso unificato</span>
+          </div>
+
+          <div id="simp-item-stage" class="item-stage"></div>
+
+          <div class="test-footer">
+            <div class="btn-group">
+              <button id="btn-simp-prev" class="btn btn-quiet" type="button">Precedente</button>
+              <button id="btn-simp-skip" class="btn btn-quiet" type="button">Ometti</button>
+              <button id="btn-simp-pause" class="btn btn-quiet" type="button">Pausa</button>
+              <button id="btn-simp-clear" class="btn btn-quiet" type="button">Azzera</button>
+            </div>
+            <div class="btn-group">
+              <button id="btn-simp-submit" class="btn btn-primary" type="button">Concludi e registra</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div id="session-tracker" class="no-print"></div>
-
-      <div class="toolbar">
-        <div class="field field-grow">
-          <label for="select-instrument">Strumento</label>
-          <select id="select-instrument"></select>
+      <!-- MODALITÀ DETTAGLIATA (SINGOLI TEST) -->
+      <div id="detailed-shell" class="hidden">
+        <div class="category-tabs no-print" role="tablist" aria-label="Categoria strumenti">
+          <button class="cat-tab is-active" data-category="strutturali" type="button">
+            <span class="cat-tab-title">Strutturali · Tratto</span>
+            <span class="cat-tab-sub">Personalità e validità</span>
+          </button>
+          <button class="cat-tab" data-category="qui_e_ora" type="button">
+            <span class="cat-tab-title">Qui e Ora · Stato</span>
+            <span class="cat-tab-sub">Umore, ansia, sintomi fisici</span>
+          </button>
+          <button class="cat-tab" data-category="screening" type="button">
+            <span class="cat-tab-title">Screening Mirati</span>
+            <span class="cat-tab-sub">Aree cliniche specifiche</span>
+          </button>
         </div>
-        <div class="field">
-          <label for="input-session-date">Data</label>
-          <input id="input-session-date" type="date">
+
+        <div id="session-tracker" class="no-print"></div>
+
+        <div class="toolbar">
+          <div class="field field-grow">
+            <label for="select-instrument">Strumento</label>
+            <select id="select-instrument"></select>
+          </div>
+          <div class="field">
+            <label for="input-session-date">Data</label>
+            <input id="input-session-date" type="date">
+          </div>
+          <div class="field field-grow">
+            <label for="input-session-context">Contesto / Stato (opzionale)</label>
+            <input id="input-session-context" type="text" placeholder="es. Fase stabile, episodio acuto, post-colloquio">
+          </div>
         </div>
-        <div class="field field-grow">
-          <label for="input-session-context">Contesto / Stato (opzionale)</label>
-          <input id="input-session-context" type="text" placeholder="es. Fase stabile, episodio acuto, post-colloquio">
+
+        <!-- Ancoraggio metodologico contestuale (PCL-5 Criterio A / MDQ criteri temporali) -->
+        <div id="protocol-anchor-container" class="hidden"></div>
+
+        <div class="progress-row">
+          <span id="progress-label">0 / 0 item</span>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <span id="instrument-layer-label"></span>
         </div>
-      </div>
 
-      <!-- Ancoraggio metodologico contestuale (PCL-5 Criterio A / MDQ criteri temporali) -->
-      <div id="protocol-anchor-container" class="hidden"></div>
+        <div id="item-stage" class="item-stage"></div>
 
-      <div class="progress-row">
-        <span id="progress-label">0 / 0 item</span>
-        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
-        <span id="instrument-layer-label"></span>
-      </div>
-
-      <div id="item-stage" class="item-stage"></div>
-
-      <div class="test-footer">
-        <div class="btn-group">
-          <button id="btn-prev-item" class="btn btn-quiet" type="button">Precedente</button>
-          <button id="btn-skip-item" class="btn btn-quiet" type="button">Ometti</button>
-          <button id="btn-clear-responses" class="btn btn-quiet" type="button">Azzera</button>
-        </div>
-        <div class="btn-group">
-          <button id="btn-submit-session" class="btn btn-primary" type="button">Registra protocollo</button>
+        <div class="test-footer">
+          <div class="btn-group">
+            <button id="btn-prev-item" class="btn btn-quiet" type="button">Precedente</button>
+            <button id="btn-skip-item" class="btn btn-quiet" type="button">Ometti</button>
+            <button id="btn-clear-responses" class="btn btn-quiet" type="button">Azzera</button>
+          </div>
+          <div class="btn-group">
+            <button id="btn-submit-session" class="btn btn-primary" type="button">Registra protocollo</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2373,6 +2514,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
   const STORAGE_KEY = "decospt_archive_v2_1";
   const DRAFT_KEY = "decospt_draft_v2_1";
+  const SIMPLIFIED_DRAFT_KEY = "decospt_simplified_draft_v2_3";
   const DEFAULT_SUBJECT = "Profilo principale";
   const FILES_DB_NAME = "decospt_files_v1";
   const FILES_STORE_NAME = "attachments";
@@ -2511,6 +2653,14 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     rciMode: "first_last",
     compFilter: "all",
     trackerOpen: true,
+    detailedView: false,
+    simplified: {
+      active: false,
+      scope: "all",
+      currentIndex: 0,
+      responsesByInst: {},
+      itemShownAt: null
+    },
     pendingMaterialFiles: [],
     attachTargetMaterialId: null
   };
@@ -3058,6 +3208,9 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           state.blindMode = parsed.blindMode;
           state.resultsUnlocked = !parsed.blindMode;
         }
+        if (typeof parsed.detailedView === "boolean") {
+          state.detailedView = parsed.detailedView;
+        }
         if (parsed.pid5CustomKeys && typeof parsed.pid5CustomKeys === "object") {
           state.pid5CustomKeys = {
             orsItems: Array.isArray(parsed.pid5CustomKeys.orsItems) ? parsed.pid5CustomKeys.orsItems : [],
@@ -3100,6 +3253,17 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           state.currentItemIndex = Number.isInteger(d.currentItemIndex) ? d.currentItemIndex : 0;
         }
       }
+
+      const simpRaw = localStorage.getItem(SIMPLIFIED_DRAFT_KEY);
+      if (simpRaw) {
+        const sd = JSON.parse(simpRaw);
+        if (sd && (!sd.subject || sd.subject === state.activeSubject)) {
+          state.simplified.scope = sd.scope || "all";
+          state.simplified.currentIndex = Number.isInteger(sd.currentIndex) ? Math.max(0, sd.currentIndex) : 0;
+          state.simplified.responsesByInst = sd.responsesByInst && typeof sd.responsesByInst === "object" ? sd.responsesByInst : {};
+          state.simplified.active = Boolean(sd.active);
+        }
+      }
     } catch (err) {
       console.error("Errore lettura archivio:", err);
     }
@@ -3139,6 +3303,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         subjects: state.subjects,
         activeSubject: state.activeSubject,
         blindMode: state.blindMode,
+        detailedView: state.detailedView,
         pid5CustomKeys: state.pid5CustomKeys,
         customInstruments,
         sessions: state.sessions,
@@ -3171,6 +3336,35 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     state.currentItemIndex = 0;
     try {
       localStorage.removeItem(DRAFT_KEY);
+    } catch (err) {
+      // ignore
+    }
+  }
+
+  function saveSimplifiedDraft() {
+    try {
+      localStorage.setItem(
+        SIMPLIFIED_DRAFT_KEY,
+        JSON.stringify({
+          subject: state.activeSubject,
+          scope: state.simplified.scope,
+          currentIndex: state.simplified.currentIndex,
+          active: state.simplified.active,
+          responsesByInst: state.simplified.responsesByInst
+        })
+      );
+    } catch (err) {
+      // ignore quota error
+    }
+  }
+
+  function clearSimplifiedDraft() {
+    state.simplified.active = false;
+    state.simplified.currentIndex = 0;
+    state.simplified.responsesByInst = {};
+    state.simplified.itemShownAt = null;
+    try {
+      localStorage.removeItem(SIMPLIFIED_DRAFT_KEY);
     } catch (err) {
       // ignore
     }
@@ -3930,10 +4124,19 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   }
 
   function applyBlindChrome() {
+    const detailed = Boolean(state.detailedView);
     const demoBtn = document.getElementById("btn-fill-demo");
-    if (demoBtn) demoBtn.classList.toggle("hidden", state.blindMode);
+    if (demoBtn) demoBtn.classList.toggle("hidden", !detailed || state.blindMode);
     const impLbl = document.querySelector('label[for="input-import-instrument"]');
-    if (impLbl) impLbl.classList.toggle("hidden", state.blindMode);
+    if (impLbl) impLbl.classList.toggle("hidden", !detailed || state.blindMode);
+    const enterSimpBtn = document.getElementById("btn-enter-simplified");
+    if (enterSimpBtn) enterSimpBtn.classList.toggle("hidden", !detailed);
+    const detChk = document.getElementById("toggle-detailed-view");
+    if (detChk) detChk.checked = detailed;
+    const simpShell = document.getElementById("simplified-shell");
+    const detShell = document.getElementById("detailed-shell");
+    if (simpShell) simpShell.classList.toggle("hidden", detailed);
+    if (detShell) detShell.classList.toggle("hidden", !detailed);
     const keysBtn = document.getElementById("btn-toggle-keys-drawer");
     if (keysBtn) keysBtn.classList.toggle("hidden", state.blindMode);
     if (state.blindMode) {
@@ -4209,6 +4412,298 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
     document.getElementById("progress-label").textContent = `${answered} / ${total} item (${pct}%)`;
     document.getElementById("progress-fill").style.width = `${pct}%`;
+  }
+
+  /* -------------------- Rendering: Somministrazione Semplificata -------------------- */
+  function getSimplifiedInstruments(scope) {
+    const sc = scope || state.simplified.scope || "all";
+    if (sc === "all") return state.instruments;
+    const filtered = state.instruments.filter((i) => (i.category || "strutturali") === sc);
+    return filtered.length > 0 ? filtered : state.instruments;
+  }
+
+  function getSimplifiedQueue(scope) {
+    const insts = getSimplifiedInstruments(scope);
+    const queue = [];
+    insts.forEach((inst) => {
+      (inst.items || []).forEach((item) => {
+        queue.push({ inst, item });
+      });
+    });
+    return queue;
+  }
+
+  function getSimplifiedResponse(instId, itemId) {
+    const bucket = state.simplified.responsesByInst[instId];
+    return bucket ? bucket[itemId] : undefined;
+  }
+
+  function countSimplifiedAnswered(queue) {
+    let count = 0;
+    queue.forEach(({ inst, item }) => {
+      if (getSimplifiedResponse(inst.id, item.id) !== undefined) count += 1;
+    });
+    return count;
+  }
+
+  function getSimplifiedInstruction(inst, item) {
+    if (inst.scoringRule === "ctrl_inf") {
+      return "Legga con attenzione la seguente affermazione prima di rispondere.";
+    }
+    if (inst.scoringRule === "cssrs") {
+      return Number(item.id) === 6
+        ? "Nel corso della Sua vita o negli ultimi 3 mesi, risponda con sincerità alla seguente domanda."
+        : "Nell'ultimo mese, risponda con sincerità alla seguente domanda.";
+    }
+    if (inst.code === "PHQ-15") {
+      return Number(item.id) === 4
+        ? "Nelle ultime 4 settimane, quanto è stato/a disturbato/a dal seguente problema? (Se non applicabile, selezioni 0 o ometta)."
+        : "Nelle ultime 4 settimane, quanto è stato/a disturbato/a dal seguente problema?";
+    }
+    return inst.instructions || "";
+  }
+
+  function getSimplifiedScopeLabel(scope) {
+    const labels = {
+      all: "Protocollo completo",
+      strutturali: "Profilo generale · Tratto",
+      qui_e_ora: "Periodo recente · Ultime settimane",
+      screening: "Approfondimenti mirati"
+    };
+    return labels[scope] || "Flusso unificato";
+  }
+
+  function renderSimplifiedScopeOptions() {
+    const sel = document.getElementById("simp-scope");
+    if (!sel) return;
+    const scopes = ["all", "strutturali", "qui_e_ora", "screening"];
+    sel.innerHTML = scopes
+      .map((sc) => {
+        const count = getSimplifiedQueue(sc).length;
+        return `<option value="${sc}">${escapeHtml(getSimplifiedScopeLabel(sc))} (${count} domande)</option>`;
+      })
+      .join("");
+    sel.value = state.simplified.scope || "all";
+  }
+
+  function updateSimplifiedProgress(queue) {
+    const total = queue.length;
+    const answered = countSimplifiedAnswered(queue);
+    const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+    const lbl = document.getElementById("simp-progress-label");
+    const fill = document.getElementById("simp-progress-fill");
+    const cap = document.getElementById("simp-scope-caption");
+    if (lbl) lbl.textContent = `${answered} / ${total} domande (${pct}%)`;
+    if (fill) fill.style.width = `${pct}%`;
+    if (cap) cap.textContent = getSimplifiedScopeLabel(state.simplified.scope);
+  }
+
+  function renderSimplifiedMode() {
+    renderSimplifiedScopeOptions();
+    const introEl = document.getElementById("simplified-intro");
+    const runnerEl = document.getElementById("simplified-runner");
+    if (!introEl || !runnerEl) return;
+
+    const queue = getSimplifiedQueue(state.simplified.scope);
+    const total = queue.length;
+    const answered = countSimplifiedAnswered(queue);
+    const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+    if (!state.simplified.active) {
+      introEl.classList.remove("hidden");
+      runnerEl.classList.add("hidden");
+
+      const resumeBox = document.getElementById("simplified-resume-box");
+      const startBtn = document.getElementById("btn-start-simplified");
+      const saveIntroBtn = document.getElementById("btn-save-simplified-intro");
+      const resetIntroBtn = document.getElementById("btn-reset-simplified-intro");
+
+      if (answered > 0) {
+        resumeBox.classList.remove("hidden");
+        document.getElementById("simp-resume-label").textContent = `Progresso salvato: ${answered} / ${total} domande`;
+        document.getElementById("simp-resume-fill").style.width = `${pct}%`;
+        document.getElementById("simp-resume-pct").textContent = `${pct}%`;
+        startBtn.textContent = `Riprendi somministrazione (${answered} / ${total})`;
+        saveIntroBtn.classList.remove("hidden");
+        resetIntroBtn.classList.remove("hidden");
+      } else {
+        resumeBox.classList.add("hidden");
+        startBtn.textContent = "Avvia somministrazione semplificata";
+        saveIntroBtn.classList.add("hidden");
+        resetIntroBtn.classList.add("hidden");
+      }
+      return;
+    }
+
+    introEl.classList.add("hidden");
+    runnerEl.classList.remove("hidden");
+
+    const stage = document.getElementById("simp-item-stage");
+    const prevBtn = document.getElementById("btn-simp-prev");
+    const skipBtn = document.getElementById("btn-simp-skip");
+    const idx = state.simplified.currentIndex;
+
+    if (idx >= total) {
+      const omittedIndices = [];
+      queue.forEach(({ inst, item }, qIdx) => {
+        if (getSimplifiedResponse(inst.id, item.id) === undefined) omittedIndices.push(qIdx);
+      });
+      stage.innerHTML = `
+        <div class="completion-panel">
+          <h3 class="completion-title">Somministrazione completata</h3>
+          <p class="completion-stats">
+            ${escapeHtml(getSimplifiedScopeLabel(state.simplified.scope))} · Soggetto: ${escapeHtml(state.activeSubject)} · Risposte: ${answered} / ${total} · Omissioni: ${omittedIndices.length}
+          </p>
+          <div class="btn-group">
+            <button id="btn-simp-stage-submit" class="btn btn-primary" type="button">Registra protocollo completo</button>
+            ${
+              omittedIndices.length > 0
+                ? `<button id="btn-simp-review-omissions" class="btn btn-quiet" type="button">Compila omissioni (${omittedIndices.length})</button>`
+                : ""
+            }
+          </div>
+        </div>
+      `;
+      const stageSubmit = document.getElementById("btn-simp-stage-submit");
+      if (stageSubmit) stageSubmit.addEventListener("click", () => submitSimplifiedBattery(true));
+      const revBtn = document.getElementById("btn-simp-review-omissions");
+      if (revBtn) {
+        revBtn.addEventListener("click", () => {
+          state.simplified.currentIndex = omittedIndices[0];
+          saveSimplifiedDraft();
+          renderSimplifiedMode();
+        });
+      }
+      prevBtn.disabled = total === 0;
+      skipBtn.disabled = true;
+      updateSimplifiedProgress(queue);
+      return;
+    }
+
+    const { inst, item } = queue[idx];
+    const current = getSimplifiedResponse(inst.id, item.id);
+    const itemOpts = getItemOptions(inst, item);
+    const respType = getItemResponseType(inst, item);
+    const isDichotomous = respType === "dichotomous";
+    const isPercent = respType === "percent_scale";
+    state.simplified.itemShownAt = Date.now();
+
+    const optionsHtml = itemOpts
+      .map((opt, optIdx) => {
+        const selected = current && current.value === opt.value;
+        const shortcut = isDichotomous
+          ? opt.label.charAt(0).toUpperCase()
+          : isPercent
+            ? ""
+            : Number.isInteger(opt.value) && opt.value >= 0 && opt.value <= 9
+              ? String(opt.value)
+              : String(optIdx + 1);
+        return `
+          <button
+            type="button"
+            class="single-option-btn ${selected ? "is-selected" : ""}"
+            data-simp-value="${opt.value}"
+          >
+            <span>${escapeHtml(opt.label)}</span>
+            ${shortcut ? `<span class="option-key">[${shortcut}]</span>` : ""}
+          </button>
+        `;
+      })
+      .join("");
+
+    const layoutClass = isDichotomous ? "is-dichotomous" : isPercent ? "is-percent" : "";
+    const instruction = getSimplifiedInstruction(inst, item);
+    const instructionHtml = instruction ? `<p class="single-item-instruction">${escapeHtml(instruction)}</p>` : "";
+
+    stage.innerHTML = `
+      <div class="single-item-card">
+        <div class="single-item-meta">
+          <span>Domanda ${idx + 1} di ${total}</span>
+          <span>Soggetto: ${escapeHtml(state.activeSubject)}</span>
+        </div>
+        ${instructionHtml}
+        <p class="single-item-text">${escapeHtml(item.text)}</p>
+        <div class="single-options ${layoutClass}">
+          ${optionsHtml}
+        </div>
+      </div>
+    `;
+
+    prevBtn.disabled = idx === 0;
+    skipBtn.disabled = false;
+    updateSimplifiedProgress(queue);
+  }
+
+  function selectSimplifiedOption(value) {
+    const queue = getSimplifiedQueue(state.simplified.scope);
+    const idx = state.simplified.currentIndex;
+    if (idx >= queue.length) return;
+    const { inst, item } = queue[idx];
+    const now = Date.now();
+    const latencyMs = state.simplified.itemShownAt ? Math.max(0, now - state.simplified.itemShownAt) : null;
+
+    if (!state.simplified.responsesByInst[inst.id]) {
+      state.simplified.responsesByInst[inst.id] = {};
+    }
+    state.simplified.responsesByInst[inst.id][item.id] = { value, timestamp: now, latencyMs };
+
+    const stage = document.getElementById("simp-item-stage");
+    stage.querySelectorAll(".single-option-btn").forEach((btn) => {
+      btn.classList.toggle("is-selected", Number(btn.dataset.simpValue) === value);
+    });
+    updateSimplifiedProgress(queue);
+
+    clearTimeout(state.advanceTimer);
+    state.advanceTimer = setTimeout(() => {
+      if (state.simplified.currentIndex < queue.length) {
+        state.simplified.currentIndex += 1;
+        saveSimplifiedDraft();
+        renderSimplifiedMode();
+      }
+    }, 140);
+  }
+
+  function submitSimplifiedBattery(skipConfirm) {
+    clearTimeout(state.advanceTimer);
+    const insts = getSimplifiedInstruments(state.simplified.scope);
+    const queue = getSimplifiedQueue(state.simplified.scope);
+    const totalAnswered = countSimplifiedAnswered(queue);
+    if (totalAnswered === 0) {
+      showNotice("Nessuna risposta selezionata.");
+      return;
+    }
+    if (!skipConfirm && totalAnswered < queue.length) {
+      const ok = confirm(
+        `Hai risposto a ${totalAnswered} domande su ${queue.length}. Registrare ora tutti i moduli con almeno una risposta?`
+      );
+      if (!ok) return;
+    }
+
+    const simpDateEl = document.getElementById("simp-date");
+    const simpCtxEl = document.getElementById("simp-context");
+    const date = (simpDateEl && simpDateEl.value) || getSelectedSessionDate();
+    const context = (simpCtxEl && simpCtxEl.value) || "";
+    let savedCount = 0;
+
+    insts.forEach((inst) => {
+      const respMap = state.simplified.responsesByInst[inst.id];
+      if (!respMap || Object.keys(respMap).length === 0) return;
+      const session = scoreSession(inst, respMap, { date, context, anchor: null });
+      state.sessions.push(session);
+      state.selectedSessionId = session.id;
+      savedCount += 1;
+    });
+
+    if (savedCount === 0) {
+      showNotice("Nessuna risposta valida da registrare.");
+      return;
+    }
+
+    clearSimplifiedDraft();
+    saveArchive();
+    refreshAllViews();
+    showNotice(`Somministrazione semplificata registrata: ${savedCount} moduli salvati (${totalAnswered} risposte).`);
+    switchView(state.blindMode ? "esportazione" : "comparazione");
   }
 
   /* -------------------- Rendering: Profili -------------------- */
@@ -5694,6 +6189,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     renderHeaderControls();
     renderInstrumentSelector();
     renderQuestionnaire();
+    renderSimplifiedMode();
     renderProfilesView();
     renderComparisonView();
     renderMaterialsView();
@@ -5725,6 +6221,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       state.activeSubject = e.target.value;
       state.selectedSessionId = null;
       clearDraft();
+      clearSimplifiedDraft();
       saveArchive();
       refreshAllViews();
       showNotice(`Soggetto attivo: ${state.activeSubject}`);
@@ -5738,9 +6235,119 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       state.activeSubject = clean;
       state.selectedSessionId = null;
       clearDraft();
+      clearSimplifiedDraft();
       saveArchive();
       refreshAllViews();
       showNotice(`Creato e selezionato "${clean}". I dati restano separati dagli altri soggetti.`);
+    });
+
+    document.getElementById("toggle-detailed-view").addEventListener("change", (e) => {
+      clearTimeout(state.advanceTimer);
+      state.detailedView = e.target.checked;
+      saveArchive();
+      applyBlindChrome();
+      if (state.detailedView) {
+        renderInstrumentSelector();
+        renderQuestionnaire();
+        showNotice("Visualizzazione dettagliata per singolo test attiva.");
+      } else {
+        renderSimplifiedMode();
+        showNotice("Modalità somministrazione semplificata attiva.");
+      }
+    });
+
+    document.getElementById("btn-enter-simplified").addEventListener("click", () => {
+      clearTimeout(state.advanceTimer);
+      state.detailedView = false;
+      saveArchive();
+      applyBlindChrome();
+      renderSimplifiedMode();
+      showNotice("Modalità somministrazione semplificata attiva.");
+    });
+
+    document.getElementById("simp-scope").addEventListener("change", (e) => {
+      state.simplified.scope = e.target.value;
+      state.simplified.currentIndex = 0;
+      saveSimplifiedDraft();
+      renderSimplifiedMode();
+    });
+
+    document.getElementById("simp-date").addEventListener("change", (e) => {
+      const detDate = document.getElementById("input-session-date");
+      if (detDate) detDate.value = e.target.value;
+    });
+
+    document.getElementById("simp-context").addEventListener("input", (e) => {
+      const detCtx = document.getElementById("input-session-context");
+      if (detCtx) detCtx.value = e.target.value;
+    });
+
+    document.getElementById("btn-start-simplified").addEventListener("click", () => {
+      const queue = getSimplifiedQueue(state.simplified.scope);
+      const answered = countSimplifiedAnswered(queue);
+      if (answered > 0 && state.simplified.currentIndex === 0) {
+        const firstUnanswered = queue.findIndex(({ inst, item }) => getSimplifiedResponse(inst.id, item.id) === undefined);
+        state.simplified.currentIndex = firstUnanswered >= 0 ? firstUnanswered : queue.length;
+      }
+      state.simplified.active = true;
+      saveSimplifiedDraft();
+      renderSimplifiedMode();
+    });
+
+    document.getElementById("btn-save-simplified-intro").addEventListener("click", () => {
+      submitSimplifiedBattery(false);
+    });
+
+    document.getElementById("btn-reset-simplified-intro").addEventListener("click", () => {
+      if (!confirm("Azzerare tutte le risposte in corso della somministrazione semplificata?")) return;
+      clearSimplifiedDraft();
+      renderSimplifiedMode();
+      showNotice("Bozza della somministrazione semplificata azzerata.");
+    });
+
+    document.getElementById("simp-item-stage").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-simp-value]");
+      if (!btn) return;
+      selectSimplifiedOption(Number(btn.dataset.simpValue));
+    });
+
+    document.getElementById("btn-simp-prev").addEventListener("click", () => {
+      clearTimeout(state.advanceTimer);
+      if (state.simplified.currentIndex > 0) {
+        state.simplified.currentIndex -= 1;
+        saveSimplifiedDraft();
+        renderSimplifiedMode();
+      }
+    });
+
+    document.getElementById("btn-simp-skip").addEventListener("click", () => {
+      clearTimeout(state.advanceTimer);
+      const queue = getSimplifiedQueue(state.simplified.scope);
+      if (state.simplified.currentIndex < queue.length) {
+        state.simplified.currentIndex += 1;
+        saveSimplifiedDraft();
+        renderSimplifiedMode();
+      }
+    });
+
+    document.getElementById("btn-simp-pause").addEventListener("click", () => {
+      clearTimeout(state.advanceTimer);
+      state.simplified.active = false;
+      saveSimplifiedDraft();
+      renderSimplifiedMode();
+      showNotice("Somministrazione messa in pausa. I progressi restano salvati in locale.");
+    });
+
+    document.getElementById("btn-simp-clear").addEventListener("click", () => {
+      if (!confirm("Azzerare tutte le risposte della somministrazione in corso?")) return;
+      clearTimeout(state.advanceTimer);
+      clearSimplifiedDraft();
+      renderSimplifiedMode();
+      showNotice("Risposte azzerate.");
+    });
+
+    document.getElementById("btn-simp-submit").addEventListener("click", () => {
+      submitSimplifiedBattery(false);
     });
 
     document.getElementById("toggle-blind-mode").addEventListener("change", (e) => {
@@ -5807,8 +6414,15 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       renderQuestionnaire();
     });
 
-    document.getElementById("input-session-date").addEventListener("change", () => {
+    document.getElementById("input-session-date").addEventListener("change", (e) => {
+      const simpDate = document.getElementById("simp-date");
+      if (simpDate) simpDate.value = e.target.value;
       renderInstrumentSelector();
+    });
+
+    document.getElementById("input-session-context").addEventListener("input", (e) => {
+      const simpCtx = document.getElementById("simp-context");
+      if (simpCtx) simpCtx.value = e.target.value;
     });
 
     document.getElementById("session-tracker").addEventListener("click", (e) => {
@@ -5832,6 +6446,44 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       if (!somView.classList.contains("is-active")) return;
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (!state.detailedView) {
+        if (!state.simplified.active) return;
+        const queue = getSimplifiedQueue(state.simplified.scope);
+        const idx = state.simplified.currentIndex;
+        if (idx >= queue.length) return;
+        if (e.key === "ArrowLeft" && idx > 0) {
+          clearTimeout(state.advanceTimer);
+          state.simplified.currentIndex -= 1;
+          saveSimplifiedDraft();
+          renderSimplifiedMode();
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          clearTimeout(state.advanceTimer);
+          state.simplified.currentIndex = Math.min(queue.length, idx + 1);
+          saveSimplifiedDraft();
+          renderSimplifiedMode();
+          return;
+        }
+        const { inst: curInst, item: curItem } = queue[idx];
+        const curOpts = getItemOptions(curInst, curItem);
+        const curType = getItemResponseType(curInst, curItem);
+        if (curType === "dichotomous") {
+          const k = e.key.toLowerCase();
+          const match = curOpts.find((o) => o.label.toLowerCase().startsWith(k));
+          if (match) selectSimplifiedOption(match.value);
+        } else if (curType !== "percent_scale" && /^[0-9]$/.test(e.key)) {
+          const num = Number(e.key);
+          const byValue = curOpts.find((o) => o.value === num);
+          if (byValue) selectSimplifiedOption(byValue.value);
+          else {
+            const optIdx = num - 1;
+            if (optIdx >= 0 && optIdx < curOpts.length) selectSimplifiedOption(curOpts[optIdx].value);
+          }
+        }
+        return;
+      }
 
       const inst = getActiveInstrument();
       if (!inst || state.currentItemIndex >= inst.items.length) return;
@@ -6513,12 +7165,15 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   /* -------------------- Init -------------------- */
   function init() {
     loadArchive();
-    document.getElementById("input-session-date").value = todayISO();
-    document.getElementById("ext-date").value = todayISO();
-    document.getElementById("mat-date").value = todayISO();
+    const today = todayISO();
+    document.getElementById("input-session-date").value = today;
+    document.getElementById("simp-date").value = today;
+    document.getElementById("ext-date").value = today;
+    document.getElementById("mat-date").value = today;
     renderHeaderControls();
     renderInstrumentSelector();
     renderQuestionnaire();
+    renderSimplifiedMode();
     renderExternalPresetGrid();
     renderExportSummary();
     updateNavCounters();
