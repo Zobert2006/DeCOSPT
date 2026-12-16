@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>DeCOSPT v2.1 — Protocollo di Valutazione Locale</title>
+  <title>DeCOSPT v2.2 — Protocollo di Valutazione Locale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -1710,7 +1710,7 @@ details.clean-details.tracker-details > summary strong {
     <div class="header-inner">
       <div class="brand">
         <h1 class="brand-title">DeCOSPT</h1>
-        <p class="brand-subtitle">Derivated and Complete Open Source Personality Test · v2.1</p>
+        <p class="brand-subtitle">Derivated and Complete Open Source Personality Test · v2.2</p>
       </div>
       <nav class="primary-nav" aria-label="Sezioni">
         <button class="nav-btn is-active" data-view="somministrazione">Somministrazione</button>
@@ -2258,7 +2258,7 @@ details.clean-details.tracker-details > summary strong {
         <div class="export-card">
           <div>
             <h4>Ripristino archivio (JSON)</h4>
-            <p>Importa archivi JSON (compatibile con v1.x, v2.0 e v2.1) o svuota i dati del soggetto attivo.</p>
+            <p>Importa archivi JSON (compatibile con v1.x, v2.0, v2.1 e v2.2) o svuota i dati del soggetto attivo.</p>
           </div>
           <div class="btn-group">
             <label class="btn btn-quiet" for="input-import-archive">Importa JSON</label>
@@ -2296,7 +2296,7 @@ details.clean-details.tracker-details > summary strong {
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-head">
-        <span class="footer-brand">DeCOSPT · v2.1</span>
+        <span class="footer-brand">DeCOSPT · v2.2</span>
         <span>Strumento locale di documentazione psicometrica e monitoraggio longitudinale</span>
       </div>
       <div class="footer-grid">
@@ -2358,7 +2358,9 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   </script>
   <script>
 /**
- * DeCOSPT v2.1 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * DeCOSPT v2.2 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * Novità v2.2:
+ *  - Sezione Materiali potenziata: caricamento file locali (PDF, foto, Markdown, JSON, ZIP e altri documenti) su IndexedDB, anteprima modale, download e backup/ripristino JSON completo
  * Novità v2.1:
  *  - Interfaccia alleggerita (sezioni collassabili, filtri rapidi in Comparazione, layout largo 1240px anti-taglio)
  *  - 5 nuovi moduli aperti: PHQ-15 (Somatoforme), AUDIT (OMS), DAST-10, C-SSRS Screener (con banner supporto), CTRL-INF (Attenzione/Infrequenza)
@@ -3132,7 +3134,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
-        version: "2.1",
+        version: "2.2",
         updatedAt: new Date().toISOString(),
         subjects: state.subjects,
         activeSubject: state.activeSubject,
@@ -5303,7 +5305,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const activeMaterials = getActiveMaterials();
     const lines = [];
 
-    lines.push("# DeCOSPT v2.1 — Dossier di Valutazione Strutturato");
+    lines.push("# DeCOSPT v2.2 — Dossier di Valutazione Strutturato");
     lines.push("");
     lines.push(`- **Soggetto:** ${state.activeSubject}`);
     lines.push(`- **Data esportazione:** ${todayISO()}`);
@@ -5477,7 +5479,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     lines.push("");
     lines.push("---");
-    lines.push("_Documento generato localmente con DeCOSPT v2.1. Non costituisce diagnosi clinica né sostituisce la valutazione di uno psicologo abilitato o medico psichiatra._");
+    lines.push("_Documento generato localmente con DeCOSPT v2.2. Non costituisce diagnosi clinica né sostituisce la valutazione di uno psicologo abilitato o medico psichiatra._");
     return lines.join("\n");
   }
 
@@ -5672,7 +5674,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     target.innerHTML = `
       <div class="section-header">
-        <h2>Rapporto Psicometrico — DeCOSPT v2.1</h2>
+        <h2>Rapporto Psicometrico — DeCOSPT v2.2</h2>
         <span class="meta-caption">Soggetto: ${escapeHtml(state.activeSubject)} · Generato il ${todayISO()} · Uso documentale non diagnostico</span>
       </div>
       ${emSession ? renderEmergencyBannerHtml(`${emSession.date} · ${emSession.clinicalSummary}`) : ""}
@@ -6290,7 +6292,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const attachmentsData = await collectAttachmentsData(mats);
       const payload = {
         application: "DeCOSPT",
-        version: "2.1",
+        version: "2.2",
         subject: state.activeSubject,
         exportedAt: new Date().toISOString(),
         sessions: getActiveSessions(),
@@ -6308,7 +6310,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const attachmentsData = await collectAttachmentsData(state.materials);
       const payload = {
         application: "DeCOSPT",
-        version: "2.1",
+        version: "2.2",
         subjects: state.subjects,
         pid5CustomKeys: state.pid5CustomKeys,
         exportedAt: new Date().toISOString(),
@@ -6467,7 +6469,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           saveArchive();
           refreshAllViews();
           const filesMsg = restoredFiles > 0 ? `, ${restoredFiles} allegati ripristinati` : "";
-          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x, v2.0 e v2.1).`);
+          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x, v2.0, v2.1 e v2.2).`);
         } catch (err) {
           showNotice("File archivio non valido.");
         }
