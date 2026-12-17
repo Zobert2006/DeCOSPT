@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>DeCOSPT v2.6.2 — Protocollo di Valutazione Locale</title>
+  <title>DeCOSPT v2.7.0 — Protocollo di Valutazione Locale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -2057,6 +2057,114 @@ details.clean-details.tracker-details > summary strong {
   margin-bottom: 0;
 }
 
+/* 4-Level Psychometric Validity Dashboard (v2.7) */
+.validity-dashboard {
+  border: 1px solid var(--rule-strong);
+  background: #ffffff;
+  padding: 0.95rem 1.05rem;
+  margin: 0.65rem 0 1.15rem;
+}
+
+.validity-dash-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.45rem 1rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.validity-dash-head h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.validity-badge {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.validity-badge.is-critical {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.validity-badge.is-caution {
+  border-style: dashed;
+  border-color: var(--ink);
+  background: #f5f5f5;
+  color: var(--ink);
+}
+
+.validity-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.validity-card {
+  border: 1px solid var(--rule);
+  border-left: 2.5px solid var(--rule-strong);
+  background: var(--surface-subtle);
+  padding: 0.65rem 0.78rem;
+  font-size: 0.84rem;
+  line-height: 1.44;
+}
+
+.validity-card.is-critical {
+  border-left: 3px solid var(--ink);
+  background: #fafafa;
+}
+
+.validity-card.is-caution {
+  border-left: 3px dashed var(--ink);
+  background: #fafafa;
+}
+
+.validity-card-kicker {
+  font-size: 0.71rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  margin-bottom: 0.2rem;
+}
+
+.validity-card-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.validity-card-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.05rem;
+  color: var(--ink);
+}
+
+.validity-card-list li {
+  margin-bottom: 0.2rem;
+}
+
+.validity-card-meta {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  margin: 0.2rem 0 0;
+}
+
 .hitop-section-title {
   margin: 1.65rem 0 0.25rem;
   padding-bottom: 0.3rem;
@@ -2184,6 +2292,26 @@ details.clean-details.tracker-details > summary strong {
     margin-bottom: 10pt;
   }
 
+  .validity-dashboard {
+    border: 0.85pt solid #555555;
+    padding: 8pt 10pt;
+    margin: 8pt 0 12pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .validity-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6pt;
+  }
+
+  .validity-card {
+    background: #ffffff;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
   .auto-report-day-head {
     page-break-after: avoid;
   }
@@ -2234,7 +2362,7 @@ details.clean-details.tracker-details > summary strong {
     <div class="header-inner">
       <div class="brand">
         <h1 class="brand-title">DeCOSPT</h1>
-        <p class="brand-subtitle">Derivated and Complete Open Source Personality Test · v2.6.2</p>
+        <p class="brand-subtitle">Derivated and Complete Open Source Personality Test · v2.7.0</p>
       </div>
       <nav class="primary-nav" aria-label="Sezioni">
         <button class="nav-btn is-active" data-view="somministrazione">Somministrazione</button>
@@ -2263,16 +2391,16 @@ details.clean-details.tracker-details > summary strong {
     </div>
     <div id="pid5-keys-drawer" class="keys-drawer hidden no-print">
       <div class="keys-drawer-head">
-        <h4>Chiavi empiriche opzionali PID-5 (Keeley 2016 · Sellbom 2018)</h4>
-        <span id="keys-status-badge" class="meta-caption">Nessuna chiave ufficiale caricata</span>
+        <h4>Chiavi empiriche PID-5 (Keeley 2016 · Sellbom 2018)</h4>
+        <span id="keys-status-badge" class="meta-caption">Attive di default</span>
       </div>
       <p>
-        Se disponi dei numeri di item ufficiali dagli articoli originali (<strong>PID-5-ORS</strong>: 10 item di Sellbom et al., 2018; <strong>PID-5-INC</strong>: 20 coppie di Keeley et al., 2016), inseriscili qui una sola volta. Vengono salvati solo nel browser e applicati subito a tutte le sessioni PID-5. In assenza di chiavi proprietarie, DeCOSPT calcola comunque la coerenza psicometrica intra-scala (diretti vs. reverse) e la coerenza even-odd (<em>r</em><sub>EO</sub>).
+        Le chiavi accademiche verificate (<strong>PID-5-ORS</strong>: 10 item di Sellbom et al., 2018 · analogo <em>F</em> con split 1ª/2ª metà analogo <em>Fb</em>; <strong>PID-5-INC</strong>: 20 coppie di Keeley et al., 2016 · analogo <em>VRIN</em>) sono <strong>attive di default</strong> e applicate automaticamente a tutte le sessioni PID-5. Puoi personalizzarle o disattivarle qui (restano comunque attivi estremizzazione trasversale, tenuta 1ª/2ª metà, polarità/acquiescenza e <em>r</em><sub>EO</sub>).
       </p>
       <div class="two-col">
         <div class="field">
-          <label for="input-pid5-ors-keys">PID-5-ORS · 10 numeri item separati da virgola (cut-off ≥ 3)</label>
-          <textarea id="input-pid5-ors-keys" placeholder="Esempio formato: 12, 34, 56, ... (10 numeri da Sellbom et al., 2018)"></textarea>
+          <label for="input-pid5-ors-keys">PID-5-ORS · 10 numeri item separati da virgola (cut-off ≥ 3; alto ≥ 5)</label>
+          <textarea id="input-pid5-ors-keys" placeholder="Esempio formato: 2, 8, 39, 40, 44, 150, 166, 170, 171, 178"></textarea>
         </div>
         <div class="field">
           <label for="input-pid5-inc-keys">PID-5-INC · 20 coppie formato a-b separate da virgola (cut-off ≥ 17)</label>
@@ -2281,8 +2409,8 @@ details.clean-details.tracker-details > summary strong {
       </div>
       <div class="btn-group">
         <button id="btn-save-pid5-keys" class="btn btn-primary btn-xs" type="button">Salva e ricalcola</button>
-        <button id="btn-load-academic-pid5-keys" class="btn btn-xs" type="button" title="Precompila le 10 voci PID-5-ORS (Sellbom et al., 2018) e le 20 coppie PID-5-INC (Keeley et al., 2016) verificate 1:1 sul PDF ufficiale APA DSM-5-TR">Carica chiavi verificate (Keeley 2016 · Sellbom 2018)</button>
-        <button id="btn-clear-pid5-keys" class="btn btn-quiet btn-xs" type="button">Ripristina predefiniti</button>
+        <button id="btn-load-academic-pid5-keys" class="btn btn-xs" type="button" title="Ripristina le 10 voci PID-5-ORS (Sellbom et al., 2018) e le 20 coppie PID-5-INC (Keeley et al., 2016) verificate 1:1 sul PDF ufficiale APA DSM-5-TR">Ripristina verificate (Keeley 2016 · Sellbom 2018)</button>
+        <button id="btn-clear-pid5-keys" class="btn btn-quiet btn-xs" type="button">Disattiva chiavi</button>
         <button id="btn-close-keys-drawer" class="btn btn-quiet btn-xs" type="button">Chiudi</button>
       </div>
     </div>
@@ -2570,10 +2698,12 @@ details.clean-details.tracker-details > summary strong {
 
         <div id="comparison-emergency-alert"></div>
         <div id="comparison-distress-alert"></div>
+        <div id="comparison-validity-alert"></div>
 
         <div id="comparison-autoreport-block" data-comp-block="autoreport"></div>
 
         <div id="comparison-validity-block" data-comp-block="validity">
+          <div id="comparison-validity-dashboard"></div>
           <details class="clean-details" open>
             <summary><span>Riepilogo somministrazioni, latenze e validità</span></summary>
             <div class="table-wrap">
@@ -2880,7 +3010,7 @@ details.clean-details.tracker-details > summary strong {
         <div class="export-card">
           <div>
             <h4>Ripristino archivio (JSON)</h4>
-            <p>Importa archivi JSON (compatibile con v1.x, v2.0–v2.6.2) o svuota i dati del soggetto attivo.</p>
+            <p>Importa archivi JSON (compatibile con v1.x, v2.0–v2.7.0) o svuota i dati del soggetto attivo.</p>
           </div>
           <div class="btn-group">
             <label class="btn btn-quiet" for="input-import-archive">Importa JSON</label>
@@ -2918,7 +3048,7 @@ details.clean-details.tracker-details > summary strong {
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-head">
-        <span class="footer-brand">DeCOSPT · v2.6.2</span>
+        <span class="footer-brand">DeCOSPT · v2.7.0</span>
         <span>Protocollo locale di somministrazione fedele, documentazione psicometrica e monitoraggio longitudinale</span>
       </div>
       <div class="footer-grid">
@@ -2982,7 +3112,9 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   </script>
   <script>
 /**
- * DeCOSPT v2.6.2 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * DeCOSPT v2.7.0 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * Novità v2.7.0:
+ *   - Pipeline Psicometrica di Validità a 4 Livelli (VRIN/TRIN → F/Fb/Cross-test → L/K → Sintesi Decisionale): chiavi verificate PID-5-ORS (Sellbom 2018) e PID-5-INC (Keeley 2016) attive di default, indice di estremizzazione trasversale PID-5, tenuta 1ª vs. 2ª metà (analogo Fb su PID-5, IPIP-NEO-120, AQ-50 e CTRL-INF), acquiescenza/contro-acquiescenza (analogo TRIN), elevazione pervasiva multi-screening e incongruenze cross-strumento (≤14 gg), incrocio stile F−K con BIDR-16, analisi automatica validità MMPI-2 esterni (L, F, Fb, Fp, K, VRIN, TRIN), Cruscotto Sinottico di Validità a 4 livelli e sospensione AMPD per rumore/marcata sovra-segnalazione
  * Novità v2.6.2:
  *   - Validazione su benchmark di 100 profili simulati (100/100 superati, 1.348/1.348 asserzioni): corretti i controlli di coerenza/Even-Odd nei report automatici, il fallback dell'ancoraggio MDQ e la convergenza HiTOP su polarità inverse e faccette con referti esterni
  * Novità v2.6.1:
@@ -3246,10 +3378,13 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       max: 120,
       threshold: 65,
       scales: [
-        { code: "L", name: "Menzogna (L)", macroDomain: "Validità / Controllo" },
-        { code: "F", name: "Frequenza (F)", macroDomain: "Validità / Controllo" },
-        { code: "Fb", name: "Frequenza 2ª metà (Fb)", macroDomain: "Validità / Controllo" },
-        { code: "K", name: "Correzione (K)", macroDomain: "Validità / Controllo" },
+        { code: "L", name: "Menzogna (L)", macroDomain: "Validità / Controllo", threshold: 65 },
+        { code: "F", name: "Frequenza (F)", macroDomain: "Validità / Controllo", threshold: 65 },
+        { code: "Fb", name: "Frequenza 2ª metà (Fb)", macroDomain: "Validità / Controllo", threshold: 75 },
+        { code: "Fp", name: "Frequenza Psicopatologia (Fp)", macroDomain: "Validità / Controllo", threshold: 70 },
+        { code: "K", name: "Correzione / Difensività (K)", macroDomain: "Validità / Controllo", threshold: 65 },
+        { code: "VRIN", name: "Incoerenza Risposte (VRIN)", macroDomain: "Validità / Controllo", threshold: 80 },
+        { code: "TRIN", name: "Incoerenza Risposte Vero (TRIN)", macroDomain: "Validità / Controllo", threshold: 80 },
         { code: "Hs", name: "1 · Ipocondria (Hs)", macroDomain: "Somatoforme" },
         { code: "D", name: "2 · Depressione (D)", macroDomain: "Affettività negativa" },
         { code: "Hy", name: "3 · Isteria (Hy)", macroDomain: "Somatoforme" },
@@ -3302,6 +3437,13 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     }
   };
 
+  function getDefaultPid5Keys() {
+    return {
+      orsItems: [...VERIFIED_ACADEMIC_PID5_KEYS.orsItems],
+      incPairs: VERIFIED_ACADEMIC_PID5_KEYS.incPairs.map((p) => ({ a: p.a, b: p.b }))
+    };
+  }
+
   const state = {
     instruments: [...(window.DECOSPT_INSTRUMENTS || [])],
     subjects: [DEFAULT_SUBJECT],
@@ -3310,7 +3452,8 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     blindMode: Boolean(window.DECOSPT_BLIND_MODE),
     resultsUnlocked: !Boolean(window.DECOSPT_BLIND_MODE),
     ampdOverrideUnlocked: false,
-    pid5CustomKeys: { orsItems: [], incPairs: [] },
+    pid5CustomKeys: getDefaultPid5Keys(),
+    pid5KeysDisabledByUser: false,
     sessions: [],
     externalProfiles: [],
     materials: [],
@@ -3885,12 +4028,14 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const span = optionValues.length >= 2 ? (Math.max(...optionValues) - Math.min(...optionValues)) : 1;
     const effSpan = instrument.binaryScoring ? 1 : (span || 1);
 
-    // 1. Coerenza di polarità intra-scala (esente da paradosso di Simpson):
+    // 1. Coerenza di polarità intra-scala (esente da paradosso di Simpson) + Acquiescenza/Contro-acquiescenza (analogo TRIN):
     //    Il confronto tra item diretti e reverse avviene SEMPRE all'interno della medesima faccetta/scala.
     //    - Scale bilanciate (≥2 dir. + ≥2 rev., es. IPIP-NEO-120, AQ-50, BIDR-16): media sulle scale bilanciate.
     //    - Inventari asimmetrici (es. PID-5): media pesata intra-faccetta con peso a varianza inversa w_k = 2*n_d*n_r / (n_d + n_r).
+    //    - Segno di (mDir − mRev): positivo = assenso fisso («Sempre Vero» · TRIN↑); negativo = dissenso fisso («Sempre Falso» · TRIN↓).
     const targetScales = (instrument.scales && instrument.scales.length > 0) ? instrument.scales : (instrument.domains || []);
     const balancedDiffs = [];
+    const balancedSigned = [];
     const weightedWithin = [];
     const oddMeans = [];
     const evenMeans = [];
@@ -3903,11 +4048,13 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       if (dir.length >= 1 && rev.length >= 1) {
         const mDir = dir.reduce((a, r) => a + r.scoredValue, 0) / dir.length;
         const mRev = rev.reduce((a, r) => a + r.scoredValue, 0) / rev.length;
-        const diff = Math.abs(mDir - mRev) / effSpan;
+        const signedDiff = (mDir - mRev) / effSpan;
+        const diff = Math.abs(signedDiff);
         const weight = (2 * dir.length * rev.length) / (dir.length + rev.length);
-        weightedWithin.push({ diff, weight, nRev: rev.length });
+        weightedWithin.push({ diff, signedDiff, weight, nRev: rev.length });
         if (dir.length >= 2 && rev.length >= 2) {
           balancedDiffs.push(diff);
+          balancedSigned.push(signedDiff);
         }
       }
       // 2. Even-Odd Consistency (Jackson 1976 / Curran 2016) su scale con >= 4 item
@@ -3923,13 +4070,17 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     let polarityMode = "none";
     let polarityScales = 0;
     let polarityMeanNormDiff = null;
+    let polaritySignedDiff = null;
     let polarityFlagged = false;
+    let acquiescenceStyle = "balanced";
+    let acquiescenceFlagged = false;
     let polarityDetail = "";
 
     if (balancedDiffs.length >= 2 && instrument.code !== "PID-5") {
       polarityMode = "balanced_per_scale";
       polarityScales = balancedDiffs.length;
       polarityMeanNormDiff = Number((balancedDiffs.reduce((a, b) => a + b, 0) / balancedDiffs.length).toFixed(3));
+      polaritySignedDiff = Number((balancedSigned.reduce((a, b) => a + b, 0) / balancedSigned.length).toFixed(3));
       polarityFlagged = polarityMeanNormDiff >= 0.45;
       polarityDetail = `Su ${balancedDiffs.length} scale bilanciate (≥2 dir. + ≥2 rev.)`;
     } else if (weightedWithin.length >= 2 && totalRevCount >= 4) {
@@ -3937,9 +4088,21 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       polarityScales = weightedWithin.length;
       const sumW = weightedWithin.reduce((a, x) => a + x.weight, 0);
       const wMean = sumW > 0 ? weightedWithin.reduce((a, x) => a + x.diff * x.weight, 0) / sumW : 0;
+      const wSigned = sumW > 0 ? weightedWithin.reduce((a, x) => a + x.signedDiff * x.weight, 0) / sumW : 0;
       polarityMeanNormDiff = Number(wMean.toFixed(3));
+      polaritySignedDiff = Number(wSigned.toFixed(3));
       polarityFlagged = polarityMeanNormDiff >= 0.45;
       polarityDetail = `Media pesata intra-faccetta (varianza inversa) su ${weightedWithin.length} faccette miste (${totalRevCount} item reverse · nessun mescolamento tra tratti diversi)`;
+    }
+
+    if (polaritySignedDiff !== null) {
+      if (polaritySignedDiff >= 0.35) {
+        acquiescenceStyle = "acquiescence";
+        acquiescenceFlagged = true;
+      } else if (polaritySignedDiff <= -0.35) {
+        acquiescenceStyle = "counter_acquiescence";
+        acquiescenceFlagged = true;
+      }
     }
 
     let evenOddR = null;
@@ -3955,12 +4118,15 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     if (polarityMode === "none" && evenOddR === null) return null;
     return {
-      version: 2,
+      version: 3,
       polarityMode,
       polarityScales,
       polarityRevCount: totalRevCount,
       polarityMeanNormDiff,
+      polaritySignedDiff,
       polarityFlagged,
+      acquiescenceStyle,
+      acquiescenceFlagged,
       polarityDetail,
       evenOddScales: oddMeans.length,
       evenOddR,
@@ -3983,8 +4149,8 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         s.validity.longstringThreshold = lsCfg.threshold || null;
         if (!lsCfg.applicable) s.validity.longstringFlagged = false;
       }
-      // Ricalcola coerenza su archivi precedenti alla v2.5 (elimina eventuale pooled_asymmetric / paradosso di Simpson)
-      if (Array.isArray(s.rawItems) && (!s.validity.coherence || s.validity.coherence.version !== 2)) {
+      // Ricalcola coerenza su archivi precedenti alla v2.7 (aggiunge segno di acquiescenza TRIN-analogo)
+      if (Array.isArray(s.rawItems) && (!s.validity.coherence || s.validity.coherence.version !== 3)) {
         s.validity.coherence = computePsychometricCoherence(inst, s.rawItems);
       }
       if (!s.licenseStatus && inst.licenseStatus) {
@@ -4030,34 +4196,66 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     if (!state.subjects.includes(clean)) state.subjects.push(clean);
   }
 
-  /* -------------------- PID-5 Official Keys (ORS / INC) -------------------- */
+  function daysBetweenISO(dateA, dateB) {
+    if (!dateA || !dateB) return Infinity;
+    const pa = String(dateA).split("-").map(Number);
+    const pb = String(dateB).split("-").map(Number);
+    if (pa.length !== 3 || pb.length !== 3 || pa.some(Number.isNaN) || pb.some(Number.isNaN)) return Infinity;
+    const tA = Date.UTC(pa[0], pa[1] - 1, pa[2]);
+    const tB = Date.UTC(pb[0], pb[1] - 1, pb[2]);
+    return Math.abs(tA - tB) / 86400000;
+  }
+
+  /* -------------------- PID-5 Official Keys (ORS / INC) & Extremization -------------------- */
   function computePid5ValidityExtras(session) {
     if (!session || session.instrumentCode !== "PID-5" || !Array.isArray(session.rawItems)) return null;
     const byId = Object.fromEntries(session.rawItems.map((r) => [Number(r.itemId), r]));
 
-    // Optional official PID-5-ORS (Sellbom et al., 2018): 10 items, binary 1 if rawValue === 3, cutoff >= 3
+    // Official PID-5-ORS (Sellbom et al., 2018): 10 items, binary 1 if rawValue === 3, cutoff >= 3
+    // Split 1ª metà (item 1–110: 2, 8, 39, 40, 44) vs 2ª metà (item 111–220: 150, 166, 170, 171, 178) -> analogo F / Fb
     let officialORS = null;
     const orsIds = (state.pid5CustomKeys && state.pid5CustomKeys.orsItems) || [];
     if (orsIds.length > 0) {
       let score = 0;
       let evaluated = 0;
+      let firstHalfScore = 0;
+      let firstHalfTotal = 0;
+      let secondHalfScore = 0;
+      let secondHalfTotal = 0;
       orsIds.forEach((id) => {
-        const it = byId[Number(id)];
+        const numId = Number(id);
+        const it = byId[numId];
         if (it && it.rawValue !== null && it.rawValue !== undefined) {
           evaluated += 1;
-          if (it.rawValue === 3) score += 1;
+          const hit = it.rawValue === 3 ? 1 : 0;
+          score += hit;
+          if (numId <= 110) {
+            firstHalfTotal += 1;
+            firstHalfScore += hit;
+          } else {
+            secondHalfTotal += 1;
+            secondHalfScore += hit;
+          }
         }
       });
+      const tier = evaluated === 0 ? "none" : score >= 5 ? "high" : score >= 3 ? "moderate" : "none";
       officialORS = {
         score,
         evaluated,
         total: orsIds.length,
         cutoff: 3,
-        flagged: evaluated > 0 && score >= 3
+        highCutoff: 5,
+        tier,
+        flagged: evaluated > 0 && score >= 3,
+        firstHalfScore,
+        firstHalfTotal,
+        secondHalfScore,
+        secondHalfTotal,
+        deltaH2MinusH1: secondHalfScore - firstHalfScore
       };
     }
 
-    // Optional official PID-5-INC (Keeley et al., 2016): 20 pairs, sum(|rawA - rawB|), cutoff >= 17
+    // Official PID-5-INC (Keeley et al., 2016): 20 pairs, sum(|rawA - rawB|), cutoff >= 17 (analogo VRIN)
     let officialINC = null;
     const incPairs = (state.pid5CustomKeys && state.pid5CustomKeys.incPairs) || [];
     if (incPairs.length > 0) {
@@ -4081,8 +4279,838 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       };
     }
 
-    if (!officialORS && !officialINC) return null;
-    return { officialORS, officialINC };
+    // Indice trasversale di estremizzazione PID-5 (risposte al massimo patologico = 3 + pervasività su domini e faccette)
+    const validItems = session.rawItems.filter((r) => !r.skippedByBranch && r.scoredValue !== null && r.scoredValue !== undefined);
+    const answeredCount = validItems.length;
+    const maxScoreCount = validItems.filter((r) => r.scoredValue === 3).length;
+    const minScoreCount = validItems.filter((r) => r.scoredValue === 0).length;
+    const maxScorePct = answeredCount > 0 ? Number(((maxScoreCount / answeredCount) * 100).toFixed(1)) : 0;
+    const minScorePct = answeredCount > 0 ? Number(((minScoreCount / answeredCount) * 100).toFixed(1)) : 0;
+
+    const domains = session.domains || [];
+    const facets = session.facets || [];
+    const isElev = (sc) => sc && sc.indexValue !== null && (typeof sc.tScore === "number" ? sc.tScore >= 65 : sc.indexValue >= 1.5);
+    const isSev = (sc) => sc && sc.indexValue !== null && (typeof sc.tScore === "number" ? sc.tScore >= 70 : sc.indexValue >= 2.0);
+    const elevatedDomainsCount = domains.filter(isElev).length;
+    const severeDomainsCount = domains.filter(isSev).length;
+    const elevatedFacetsCount = facets.filter(isElev).length;
+    const severeFacetsCount = facets.filter(isSev).length;
+
+    const extFlagged =
+      answeredCount >= 100 &&
+      ((elevatedDomainsCount >= 5 && elevatedFacetsCount >= 18) || maxScorePct >= 40 || severeDomainsCount >= 4);
+    const extLevel = !extFlagged
+      ? "none"
+      : (maxScorePct >= 50 || (severeDomainsCount >= 4 && elevatedFacetsCount >= 20))
+        ? "high"
+        : "moderate";
+
+    const extremization = answeredCount > 0
+      ? {
+          answeredCount,
+          maxScoreCount,
+          maxScorePct,
+          minScoreCount,
+          minScorePct,
+          elevatedDomainsCount,
+          severeDomainsCount,
+          totalDomains: domains.length || 5,
+          elevatedFacetsCount,
+          severeFacetsCount,
+          totalFacets: facets.length || 25,
+          flagged: extFlagged,
+          level: extLevel
+        }
+      : null;
+
+    if (!officialORS && !officialINC && !extremization) return null;
+    return { officialORS, officialINC, extremization };
+  }
+
+  /* -------------------- Analogo Fb: Tenuta 1ª vs. 2ª metà -------------------- */
+  function computeRunStatsForItems(items) {
+    let curVal = null;
+    let curRun = 0;
+    let maxRun = 0;
+    let maxNonZeroRun = 0;
+    let maxZeroRun = 0;
+    (items || []).forEach((r) => {
+      if (r.rawValue === null || r.rawValue === undefined) {
+        curVal = null;
+        curRun = 0;
+        return;
+      }
+      if (r.rawValue === curVal) {
+        curRun += 1;
+      } else {
+        curVal = r.rawValue;
+        curRun = 1;
+      }
+      if (curRun > maxRun) maxRun = curRun;
+      if (curVal === 0 && curRun > maxZeroRun) maxZeroRun = curRun;
+      if (curVal !== 0 && curRun > maxNonZeroRun) maxNonZeroRun = curRun;
+    });
+    return { maxRun, maxNonZeroRun, maxZeroRun };
+  }
+
+  function computeHalfSplitValidity(session) {
+    if (!session || !Array.isArray(session.rawItems)) return null;
+
+    // Caso dedicato CTRL-INF (6 item: 1–3 nella 1ª metà PID-5, 4–6 nella 2ª metà PID-5)
+    if (session.instrumentCode === "CTRL-INF") {
+      const answered = session.rawItems.filter((r) => r.scoredValue !== null && r.scoredValue !== undefined);
+      if (answered.length < 4) return null;
+      const h1 = answered.filter((r) => Number(r.itemId) <= 3);
+      const h2 = answered.filter((r) => Number(r.itemId) >= 4);
+      const errH1 = h1.reduce((acc, r) => acc + (r.scoredValue > 0 ? 1 : 0), 0);
+      const errH2 = h2.reduce((acc, r) => acc + (r.scoredValue > 0 ? 1 : 0), 0);
+      const lateBreakdownFlagged = errH1 === 0 && errH2 >= 2;
+      return {
+        kind: "ctrl_inf",
+        errH1,
+        totalH1: h1.length,
+        errH2,
+        totalH2: h2.length,
+        lateBreakdownFlagged,
+        flagged: lateBreakdownFlagged,
+        status: lateBreakdownFlagged ? "deterioration_late" : (errH1 + errH2 >= 2 ? "uniform_elevated" : "stable"),
+        label: lateBreakdownFlagged
+          ? "Calo attentivo / amplificazione nella 2ª metà (analogo Fb)"
+          : errH1 + errH2 >= 2
+            ? "Errori presenti già dalla 1ª metà"
+            : "Tenuta regolare tra 1ª e 2ª metà",
+        detail: `1ª metà (item 1–3): ${errH1}/${h1.length} errori · 2ª metà (item 4–6): ${errH2}/${h2.length} errori`
+      };
+    }
+
+    const answered = session.rawItems.filter((r) => !r.skippedByBranch && r.rawValue !== null && r.rawValue !== undefined);
+    if (answered.length < 40) return null;
+
+    const inst = state.instruments.find((i) => i.id === session.instrumentId || i.code === session.instrumentCode);
+    const optVals = inst && Array.isArray(inst.options) ? inst.options.map((o) => o.value) : answered.map((r) => r.rawValue);
+    const minOpt = Math.min(...optVals);
+    const maxOpt = Math.max(...optVals);
+    const maxScored = inst && inst.binaryScoring ? 1 : maxOpt;
+    const isPathologyScale = session.instrumentCode === "PID-5";
+
+    const mid = Math.floor(answered.length / 2);
+    const h1 = answered.slice(0, mid);
+    const h2 = answered.slice(mid);
+
+    const lat1 = computeLatencyStats(h1);
+    const lat2 = computeLatencyStats(h2);
+    const run1 = computeRunStatsForItems(h1);
+    const run2 = computeRunStatsForItems(h2);
+
+    const extFn = isPathologyScale
+      ? (r) => r.scoredValue === maxScored
+      : (r) => r.rawValue === minOpt || r.rawValue === maxOpt;
+    const extremePct1 = Number(((h1.filter(extFn).length / h1.length) * 100).toFixed(1));
+    const extremePct2 = Number(((h2.filter(extFn).length / h2.length) * 100).toFixed(1));
+    const deltaExtremePct = Number((extremePct2 - extremePct1).toFixed(1));
+
+    const deltaRapidPct =
+      lat1.rapidPct !== null && lat2.rapidPct !== null ? Number((lat2.rapidPct - lat1.rapidPct).toFixed(1)) : null;
+    const lateRushFlagged = deltaRapidPct !== null && lat2.rapidPct >= 20 && deltaRapidPct >= 12;
+
+    const lsCfg = (inst && inst.longstringConfig) || { applicable: Boolean(session.validity && session.validity.longstringApplicable), threshold: session.validity && session.validity.longstringThreshold };
+    let lateLongstringFlagged = false;
+    if (lsCfg && lsCfg.applicable && lsCfg.threshold) {
+      const h1Bad = lsCfg.zeroThreshold
+        ? (run1.maxNonZeroRun >= lsCfg.threshold || run1.maxZeroRun >= lsCfg.zeroThreshold)
+        : run1.maxRun >= lsCfg.threshold;
+      const h2Bad = lsCfg.zeroThreshold
+        ? (run2.maxNonZeroRun >= lsCfg.threshold || run2.maxZeroRun >= lsCfg.zeroThreshold)
+        : run2.maxRun >= lsCfg.threshold;
+      lateLongstringFlagged = h2Bad && !h1Bad;
+    }
+
+    let orsH1 = null;
+    let orsH1Total = 0;
+    let orsH2 = null;
+    let orsH2Total = 0;
+    let orsDelta = null;
+    if (session.instrumentCode === "PID-5") {
+      const ex = computePid5ValidityExtras(session);
+      if (ex && ex.officialORS && ex.officialORS.evaluated > 0) {
+        orsH1 = ex.officialORS.firstHalfScore;
+        orsH1Total = ex.officialORS.firstHalfTotal;
+        orsH2 = ex.officialORS.secondHalfScore;
+        orsH2Total = ex.officialORS.secondHalfTotal;
+        orsDelta = ex.officialORS.deltaH2MinusH1;
+      }
+    }
+
+    const lateOverReportingFlagged =
+      (orsH2 !== null && orsH1 !== null && orsH2 >= 2 && orsDelta >= 2) ||
+      (isPathologyScale && extremePct2 >= 35 && deltaExtremePct >= 18);
+    const uniformElevated =
+      isPathologyScale &&
+      !lateOverReportingFlagged &&
+      ((orsH1 !== null && orsH2 !== null && orsH1 >= 2 && orsH2 >= 2) || (extremePct1 >= 35 && extremePct2 >= 35));
+
+    let status = "stable";
+    let label = "Tenuta stabile tra 1ª e 2ª metà";
+    if (lateOverReportingFlagged) {
+      status = "overreporting_late";
+      label = "Impennata di sovra-segnalazione nella 2ª metà (analogo Fb ≫ F)";
+    } else if (lateRushFlagged || lateLongstringFlagged) {
+      status = "deterioration_late";
+      label = "Deterioramento / affaticamento nella 2ª metà (analogo Fb)";
+    } else if (uniformElevated) {
+      status = "uniform_elevated";
+      label = "Estremizzazione elevata già dalla 1ª metà e costante nella 2ª (analogo F + Fb alti)";
+    }
+
+    const parts = [];
+    if (orsH1 !== null && orsH2 !== null) {
+      parts.push(`ORS 1ª metà ${orsH1}/${orsH1Total} → 2ª metà ${orsH2}/${orsH2Total}`);
+    }
+    parts.push(`${isPathologyScale ? "Estremi (=3)" : "Poli estremi"} ${extremePct1}% → ${extremePct2}%`);
+    if (lat1.rapidPct !== null && lat2.rapidPct !== null) {
+      parts.push(`Rapide ${lat1.rapidPct}% → ${lat2.rapidPct}%`);
+    }
+    if (lat1.medianLatencySec !== null && lat2.medianLatencySec !== null) {
+      parts.push(`Mediana ${lat1.medianLatencySec}s → ${lat2.medianLatencySec}s`);
+    }
+
+    return {
+      kind: "long_inventory",
+      halfSize1: h1.length,
+      halfSize2: h2.length,
+      extremeLabel: isPathologyScale ? "Risposte al massimo (=3)" : "Risposte ai poli estremi",
+      extremePct1,
+      extremePct2,
+      deltaExtremePct,
+      rapidPct1: lat1.rapidPct,
+      rapidPct2: lat2.rapidPct,
+      deltaRapidPct,
+      medianSec1: lat1.medianLatencySec,
+      medianSec2: lat2.medianLatencySec,
+      maxRunH1: run1.maxRun,
+      maxRunH2: run2.maxRun,
+      orsH1,
+      orsH1Total,
+      orsH2,
+      orsH2Total,
+      orsDelta,
+      lateRushFlagged,
+      lateLongstringFlagged,
+      lateOverReportingFlagged,
+      uniformElevated,
+      flagged: lateOverReportingFlagged || lateRushFlagged || lateLongstringFlagged,
+      status,
+      label,
+      detail: parts.join(" · ")
+    };
+  }
+
+  /* -------------------- Analisi Automatica Validità Referti Esterni MMPI-2 -------------------- */
+  function evaluateExternalMmpiValidity(extProfile) {
+    if (!extProfile) return null;
+    const isMmpi = extProfile.presetKey === "mmpi2" || extProfile.code === "MMPI-2";
+    if (!isMmpi) return null;
+
+    const byCode = {};
+    (extProfile.scales || []).forEach((sc) => {
+      if (sc && sc.code && typeof sc.value === "number" && !Number.isNaN(sc.value)) {
+        byCode[sc.code] = sc.value;
+      }
+    });
+
+    const L = byCode.L ?? null;
+    const F = byCode.F ?? null;
+    const Fb = byCode.Fb ?? null;
+    const Fp = byCode.Fp ?? null;
+    const K = byCode.K ?? null;
+    const VRIN = byCode.VRIN ?? null;
+    const TRIN = byCode.TRIN ?? null;
+
+    const hasAnyValidity = [L, F, Fb, Fp, K, VRIN, TRIN].some((v) => v !== null);
+    if (!hasAnyValidity) {
+      return {
+        applicable: false,
+        values: { L, F, Fb, Fp, K, VRIN, TRIN },
+        summaryShort: "Referto MMPI-2 (scale validità non trascritte)",
+        flags: [],
+        notes: []
+      };
+    }
+
+    const fbMinusF = F !== null && Fb !== null ? Number((Fb - F).toFixed(1)) : null;
+    const fMinusKDeltaT = F !== null && K !== null ? Number((F - K).toFixed(1)) : null;
+    const inconsistencyFlagged = (VRIN !== null && VRIN >= 80) || (TRIN !== null && TRIN >= 80);
+
+    let overReportingLevel = "none";
+    if ((F !== null && F >= 100) || (Fp !== null && Fp >= 100) || (Fb !== null && Fb >= 110)) {
+      overReportingLevel = "high";
+    } else if ((F !== null && F >= 80) || (Fp !== null && Fp >= 70) || (Fb !== null && Fb >= 90)) {
+      overReportingLevel = "moderate";
+    } else if ((F !== null && F >= 65) || (Fb !== null && Fb >= 75)) {
+      overReportingLevel = "mild";
+    }
+
+    const fbSplitFlagged = Fb !== null && F !== null && Fb >= 80 && fbMinusF >= 20;
+
+    let underReportingLevel = "none";
+    if ((L !== null && L >= 75) || (K !== null && K >= 70)) {
+      underReportingLevel = "high";
+    } else if ((L !== null && L >= 65) || (K !== null && K >= 65)) {
+      underReportingLevel = "moderate";
+    }
+
+    const fkOverReportingPattern =
+      F !== null && K !== null && ((F >= 80 && K <= 45) || (F >= 75 && fMinusKDeltaT >= 35));
+    const fkDefensivePattern =
+      ((K !== null && K >= 65) || (L !== null && L >= 65)) && (F === null || F <= 50);
+
+    const flags = [];
+    const notes = [];
+    if (inconsistencyFlagged) {
+      const incParts = [];
+      if (VRIN !== null && VRIN >= 80) incParts.push(`VRIN=${VRIN}`);
+      if (TRIN !== null && TRIN >= 80) incParts.push(`TRIN=${TRIN}`);
+      flags.push(`MMPI-2 (${extProfile.date}): incoerenza critica (${incParts.join(", ")} ≥ 80 T · protocollo non interpretabile per stile casuale/fisso).`);
+    }
+    if (overReportingLevel === "high") {
+      const ovP = [];
+      if (F !== null) ovP.push(`F=${F}`);
+      if (Fb !== null) ovP.push(`Fb=${Fb}`);
+      if (Fp !== null) ovP.push(`Fp=${Fp}`);
+      flags.push(`MMPI-2 (${extProfile.date}): marcata sovra-segnalazione (${ovP.join(", ")} T · probabile amplificazione o protocollo non valido; verificare VRIN/TRIN).`);
+    } else if (overReportingLevel === "moderate") {
+      const ovP = [];
+      if (F !== null) ovP.push(`F=${F}`);
+      if (Fb !== null) ovP.push(`Fb=${Fb}`);
+      if (Fp !== null) ovP.push(`Fp=${Fp}`);
+      flags.push(`MMPI-2 (${extProfile.date}): sovra-segnalazione moderata (${ovP.join(", ")} T · possibile enfatizzazione, cry for help o severo distress acuto).`);
+    }
+    if (fbSplitFlagged) {
+      flags.push(`MMPI-2 (${extProfile.date}): forte stacco 2ª metà (Fb=${Fb} vs F=${F}, ΔT=+${fbMinusF} · affaticamento o enfatizzazione crescente nella seconda parte).`);
+    }
+    if (fkOverReportingPattern) {
+      flags.push(`MMPI-2 (${extProfile.date}): pattern T-score F alto / K basso (F=${F}, K=${K}, ΔT=+${fMinusKDeltaT} · coerente con stile amplificativo; nota: l'indice di Gough F−K classico usa i grezzi).`);
+    }
+    if (underReportingLevel !== "none") {
+      const unP = [];
+      if (L !== null) unP.push(`L=${L}`);
+      if (K !== null) unP.push(`K=${K}`);
+      flags.push(`MMPI-2 (${extProfile.date}): possibile atteggiamento difensivo / minimizzazione (${unP.join(", ")} T${fkDefensivePattern ? ", con F contenuto" : ""}).`);
+    }
+
+    const valTokens = [];
+    if (L !== null) valTokens.push(`L=${L}`);
+    if (F !== null) valTokens.push(`F=${F}`);
+    if (Fb !== null) valTokens.push(`Fb=${Fb}${fbSplitFlagged ? ` (+${fbMinusF}!)` : ""}`);
+    if (Fp !== null) valTokens.push(`Fp=${Fp}`);
+    if (K !== null) valTokens.push(`K=${K}`);
+    if (VRIN !== null) valTokens.push(`VRIN=${VRIN}`);
+    if (TRIN !== null) valTokens.push(`TRIN=${TRIN}`);
+
+    let tag = "Validità nella norma";
+    if (inconsistencyFlagged) tag = "Incoerenza (!)";
+    else if (overReportingLevel === "high" || fkOverReportingPattern) tag = "Marcata sovra-segnalazione (!)";
+    else if (overReportingLevel === "moderate" || fbSplitFlagged) tag = "Cautela sovra-segnalazione";
+    else if (underReportingLevel !== "none") tag = "Possibile difensività";
+    else if (overReportingLevel === "mild") tag = "F/Fb lievemente elevati";
+
+    notes.push(`${valTokens.join(" · ")} — ${tag}`);
+
+    return {
+      applicable: true,
+      date: extProfile.date,
+      values: { L, F, Fb, Fp, K, VRIN, TRIN },
+      fbMinusF,
+      fMinusKDeltaT,
+      inconsistencyFlagged,
+      overReportingLevel,
+      underReportingLevel,
+      fbSplitFlagged,
+      fkOverReportingPattern,
+      fkDefensivePattern,
+      tag,
+      summaryShort: `${valTokens.join(" · ")} · ${tag}`,
+      flags,
+      notes
+    };
+  }
+
+  /* -------------------- Motore Unificato di Validità Psicometrica a 4 Livelli -------------------- */
+  function evaluateBatteryValidity(sessions, externalProfiles) {
+    const sessList = Array.isArray(sessions) ? [...sessions] : [];
+    const extList = Array.isArray(externalProfiles) ? [...externalProfiles] : [];
+    const sortedAsc = [...sessList].sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.createdAt || "").localeCompare(b.createdAt || ""));
+    const sortedDesc = [...sortedAsc].reverse();
+
+    const latestByCode = new Map();
+    sortedDesc.forEach((s) => {
+      if (!latestByCode.has(s.instrumentCode)) latestByCode.set(s.instrumentCode, s);
+    });
+    const getDom = (s, code) => ((s && s.domains) || []).find((d) => d.code === code) || null;
+
+    // --- LIVELLO 1: Non-Content-Based Invalidity (Rumore, Incoerenza VRIN, Acquiescenza TRIN, Tenuta 2ª metà Fb) ---
+    const l1Flags = [];
+    let noiseCritical = false;
+    let noiseCaution = false;
+    let hasOmissions = false;
+    let hasRapid = false;
+    let hasLongstring = false;
+    let hasInconsistency = false;
+    let hasAcquiescence = false;
+    let acquiescenceDirection = null;
+    let hasLateDeterioration = false;
+    let hasLateOverReporting = false;
+    let ctrlTotalErrors = 0;
+    let ctrlAttErrors = 0;
+    let ctrlInfBogusErrors = 0;
+    let ctrlLateBreakdown = false;
+
+    const pid5Latest = latestByCode.get("PID-5") || null;
+    const pid5ExtrasLatest = pid5Latest ? computePid5ValidityExtras(pid5Latest) : null;
+    const pid5HalfLatest = pid5Latest ? computeHalfSplitValidity(pid5Latest) : null;
+    const ctrlLatest = latestByCode.get("CTRL-INF") || null;
+    const ctrlHalfLatest = ctrlLatest ? computeHalfSplitValidity(ctrlLatest) : null;
+    const bidrLatest = latestByCode.get("BIDR-16") || null;
+
+    sortedAsc.forEach((s) => {
+      const v = s.validity || {};
+      if (v.completionPct < 85) {
+        hasOmissions = true;
+        noiseCaution = true;
+        l1Flags.push(`${s.instrumentCode} (${s.date}): completezza ridotta (${v.completionPct}%, ${v.omissions} omissioni).`);
+      }
+      if (v.rapidFlagged) {
+        hasRapid = true;
+        if (v.rapidPct >= 25) noiseCritical = true;
+        else noiseCaution = true;
+        l1Flags.push(`${s.instrumentCode} (${s.date}): quota elevata di risposte rapide normalizzate (${v.rapidPct}%, mediana ${v.medianLatencySec ?? "—"} s).`);
+      }
+      if (v.longstringApplicable && v.longstringFlagged) {
+        hasLongstring = true;
+        noiseCritical = true;
+        l1Flags.push(`${s.instrumentCode} (${s.date}): sequenza identica prolungata (longstring = ${v.maxStraightRun}).`);
+      }
+      if (v.coherence) {
+        if (v.coherence.polarityFlagged) {
+          hasInconsistency = true;
+          noiseCaution = true;
+          l1Flags.push(`${s.instrumentCode} (${s.date}): incoerenza di polarità intra-scala (Δ=${v.coherence.polarityMeanNormDiff}).`);
+        }
+        if (v.coherence.acquiescenceFlagged) {
+          hasAcquiescence = true;
+          noiseCaution = true;
+          acquiescenceDirection = v.coherence.acquiescenceStyle;
+          const dirTxt = v.coherence.acquiescenceStyle === "acquiescence"
+            ? "assenso fisso («Sempre Vero» · analogo TRIN↑)"
+            : "dissenso fisso («Sempre Falso» · analogo TRIN↓)";
+          l1Flags.push(`${s.instrumentCode} (${s.date}): stile di risposta fisso — ${dirTxt} (Δ firmato ${v.coherence.polaritySignedDiff > 0 ? "+" : ""}${v.coherence.polaritySignedDiff}).`);
+        }
+        if (v.coherence.evenOddFlagged) {
+          hasInconsistency = true;
+          noiseCritical = true;
+          l1Flags.push(`${s.instrumentCode} (${s.date}): bassa coerenza interna Even-Odd (r_EO = ${v.coherence.evenOddR} < 0,30).`);
+        }
+      }
+      if (s.instrumentCode === "PID-5") {
+        const ex = computePid5ValidityExtras(s);
+        if (ex && ex.officialINC && ex.officialINC.flagged) {
+          hasInconsistency = true;
+          noiseCritical = true;
+          l1Flags.push(`PID-5-INC ufficiale (${s.date}): ${ex.officialINC.score}/${ex.officialINC.maxScore} (≥ 17 · analogo VRIN: risposta incoerente/casuale).`);
+        }
+      }
+      const hs = computeHalfSplitValidity(s);
+      if (hs && hs.kind === "long_inventory") {
+        if (hs.status === "deterioration_late") {
+          hasLateDeterioration = true;
+          noiseCaution = true;
+          l1Flags.push(`${s.instrumentCode} (${s.date}) · Tenuta 2ª metà (analogo Fb): ${hs.label} (${hs.detail}).`);
+        } else if (hs.status === "overreporting_late") {
+          hasLateOverReporting = true;
+        }
+      }
+      if (s.instrumentCode === "CTRL-INF") {
+        const errD = getDom(s, "ERR");
+        const attD = getDom(s, "ATT");
+        const infD = getDom(s, "INF");
+        const eTot = errD ? Number(errD.indexValue || 0) : 0;
+        const eAtt = attD ? Number(attD.indexValue || 0) : 0;
+        const eInf = infD ? Number(infD.indexValue || 0) : 0;
+        if (eTot > 0) {
+          ctrlTotalErrors = Math.max(ctrlTotalErrors, eTot);
+          ctrlAttErrors = Math.max(ctrlAttErrors, eAtt);
+          ctrlInfBogusErrors = Math.max(ctrlInfBogusErrors, eInf);
+          if (eTot >= 2) noiseCritical = true;
+          else noiseCaution = true;
+          const chs = computeHalfSplitValidity(s);
+          if (chs && chs.lateBreakdownFlagged) ctrlLateBreakdown = true;
+          l1Flags.push(`CTRL-INF (${s.date}): ${eTot}/6 errori (Attenzione ${eAtt}/3 · Infrequenza oggettiva ${eInf}/3${chs && chs.lateBreakdownFlagged ? " · concentrati nella 2ª metà" : ""}).`);
+        }
+      }
+    });
+
+    // Referti esterni MMPI-2
+    const mmpiEvals = extList
+      .map(evaluateExternalMmpiValidity)
+      .filter((x) => x && x.applicable)
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    const latestMmpi = mmpiEvals[0] || null;
+    mmpiEvals.forEach((me) => {
+      if (me.inconsistencyFlagged) {
+        hasInconsistency = true;
+        noiseCritical = true;
+        l1Flags.push(`MMPI-2 esterno (${me.date}): VRIN/TRIN ≥ 80 T (stile casuale o fisso).`);
+      }
+    });
+
+    const level1Status = noiseCritical ? "critical" : noiseCaution ? "caution" : "ok";
+
+    // --- LIVELLO 2: Over-Reporting / Enfatizzazione (F, Fb, Fp, Estremizzazione, Cross-test) ---
+    const l2Flags = [];
+    let pid5OrsTier = "none";
+    let pid5OrsFlagged = false;
+    let pid5ExtFlagged = false;
+    let pid5ExtLevel = "none";
+    let lpfsExtremeFlagged = false;
+
+    if (pid5ExtrasLatest) {
+      if (pid5ExtrasLatest.officialORS && pid5ExtrasLatest.officialORS.flagged) {
+        const o = pid5ExtrasLatest.officialORS;
+        pid5OrsFlagged = true;
+        pid5OrsTier = o.tier;
+        l2Flags.push(
+          `PID-5-ORS (${pid5Latest.date}, analogo F): ${o.score}/${o.total} item rari al massimo (cut-off ≥ 3 · 1ª metà ${o.firstHalfScore}/${o.firstHalfTotal}, 2ª metà ${o.secondHalfScore}/${o.secondHalfTotal}) — ${
+            o.tier === "high" ? "marcata sovra-segnalazione / possibile enfatizzazione" : "sovra-segnalazione moderata"
+          }.`
+        );
+      }
+      if (pid5ExtrasLatest.extremization && pid5ExtrasLatest.extremization.flagged) {
+        const ex = pid5ExtrasLatest.extremization;
+        pid5ExtFlagged = true;
+        pid5ExtLevel = ex.level;
+        l2Flags.push(
+          `Estremizzazione trasversale PID-5 (${pid5Latest.date}): ${ex.maxScorePct}% di risposte al punteggio massimo (=3), ${ex.elevatedDomainsCount}/${ex.totalDomains} domini e ${ex.elevatedFacetsCount}/${ex.totalFacets} faccette sopra T ≥ 65 (${ex.severeDomainsCount} domini ≥ T 70).`
+        );
+      }
+    }
+    if (pid5HalfLatest && pid5HalfLatest.lateOverReportingFlagged) {
+      hasLateOverReporting = true;
+      l2Flags.push(`PID-5 2ª metà (${pid5Latest.date}, analogo Fb ≫ F): ${pid5HalfLatest.label} (${pid5HalfLatest.detail}).`);
+    }
+
+    const lpfsLatest = latestByCode.get("LPFS-BF 2.0") || null;
+    if (lpfsLatest) {
+      const lTot = getDom(lpfsLatest, "TOT");
+      if (lTot && typeof lTot.indexValue === "number" && lTot.indexValue >= 41) {
+        lpfsExtremeFlagged = true;
+        l2Flags.push(`LPFS-BF 2.0 (${lpfsLatest.date}): TOT = ${lTot.indexValue}/48 (>2,5 DS · fascia estrema con possibile sovrastima).`);
+      }
+    }
+    if (ctrlInfBogusErrors >= 2) {
+      l2Flags.push(`CTRL-INF Infrequenza oggettiva: ${ctrlInfBogusErrors}/3 affermazioni oggettivamente impossibili selezionate (amplificazione grossolana o lettura disattenta).`);
+    }
+
+    // 2B. Elevazione Pervasiva Multi-Screening (finestra temporale ≤ 14 giorni attorno allo screening più recente)
+    const multiScreenCodes = ["PQ-16", "MDQ", "DES-II", "PCL-5", "OCI-R", "AQ-50", "ASRS-v1.1", "PHQ-15"];
+    const recentScreenSessions = multiScreenCodes
+      .map((code) => latestByCode.get(code))
+      .filter(Boolean)
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    let pervasiveElevatedList = [];
+    let pervasiveSevereList = [];
+    let pervasiveFlagged = false;
+    if (recentScreenSessions.length >= 4) {
+      const anchorDate = recentScreenSessions[0].date;
+      const cluster = recentScreenSessions.filter((s) => daysBetweenISO(s.date, anchorDate) <= 14);
+      cluster.forEach((s) => {
+        const elev = (s.domains || []).some((d) => d.elevated);
+        if (elev) pervasiveElevatedList.push(s.instrumentCode);
+        const d0 = (s.domains || [])[0];
+        const v0 = d0 ? d0.indexValue : null;
+        const isSevere =
+          (s.instrumentCode === "PQ-16" && v0 >= 10) ||
+          (s.instrumentCode === "DES-II" && v0 >= 40) ||
+          (s.instrumentCode === "PCL-5" && v0 >= 50) ||
+          (s.instrumentCode === "OCI-R" && v0 >= 36) ||
+          (s.instrumentCode === "PHQ-15" && v0 >= 15) ||
+          (s.instrumentCode === "AQ-50" && v0 >= 32) ||
+          (s.instrumentCode === "MDQ" && elev) ||
+          (s.instrumentCode === "ASRS-v1.1" && v0 >= 5);
+        if (isSevere) pervasiveSevereList.push(s.instrumentCode);
+      });
+      pervasiveFlagged = pervasiveElevatedList.length >= 5 || pervasiveSevereList.length >= 4;
+      if (pervasiveFlagged) {
+        l2Flags.push(
+          `Elevazione pervasiva multi-screening (finestra ≤14 gg): ${pervasiveElevatedList.length} screening distinti simultaneamente positivi (${pervasiveElevatedList.join(", ")})${
+            pervasiveSevereList.length >= 3 ? `, di cui ${pervasiveSevereList.length} in fascia severa/estrema (${pervasiveSevereList.join(", ")})` : ""
+          } — pattern aspecifico spesso associato a sovra-segnalazione o grave distress diffuso.`
+        );
+      }
+    }
+
+    // 2C. Incongruenze Convergenti Cross-Strumento (solo coppie entro ≤ 14 giorni)
+    const crossContradictions = [];
+    const ipipLatest = latestByCode.get("IPIP-NEO-120") || null;
+    if (pid5Latest && ipipLatest && daysBetweenISO(pid5Latest.date, ipipLatest.date) <= 14) {
+      const pNa = getDom(pid5Latest, "NA");
+      const pDet = getDom(pid5Latest, "DET");
+      const pAnt = getDom(pid5Latest, "ANT");
+      const pDis = getDom(pid5Latest, "DIS");
+      const iN = getDom(ipipLatest, "N");
+      const iE = getDom(ipipLatest, "E");
+      const iA = getDom(ipipLatest, "A");
+      const iC = getDom(ipipLatest, "C");
+
+      if (pNa && iN && typeof pNa.tScore === "number" && typeof iN.tScore === "number") {
+        if ((pNa.tScore >= 70 && iN.tScore <= 48) || (iN.tScore >= 70 && pNa.tScore <= 48)) {
+          crossContradictions.push(`PID-5 Affettività Negativa (T=${pNa.tScore}) in netto contrasto con IPIP-NEO-120 Nevroticismo (T=${iN.tScore}).`);
+        }
+      }
+      if (pDet && iE && typeof pDet.tScore === "number" && typeof iE.tScore === "number" && pDet.tScore >= 70 && iE.tScore >= 62) {
+        crossContradictions.push(`PID-5 Distacco molto elevato (T=${pDet.tScore}) insieme a IPIP-NEO-120 Estroversione alta (T=${iE.tScore}).`);
+      }
+      if (pAnt && iA && typeof pAnt.tScore === "number" && typeof iA.tScore === "number" && pAnt.tScore >= 70 && iA.tScore >= 62) {
+        crossContradictions.push(`PID-5 Antagonismo molto elevato (T=${pAnt.tScore}) insieme a IPIP-NEO-120 Amicalità alta (T=${iA.tScore}).`);
+      }
+      if (pDis && iC && typeof pDis.tScore === "number" && typeof iC.tScore === "number" && pDis.tScore >= 70 && iC.tScore >= 62) {
+        crossContradictions.push(`PID-5 Disinibizione molto elevata (T=${pDis.tScore}) insieme a IPIP-NEO-120 Coscienziosità alta (T=${iC.tScore}).`);
+      }
+    }
+    const pqLatest = latestByCode.get("PQ-16") || null;
+    if (pqLatest) {
+      const pqS = getDom(pqLatest, "PQ16");
+      const pqD = getDom(pqLatest, "DISTRESS");
+      if (pqS && pqD && pqS.indexValue >= 10 && pqD.indexValue <= 4) {
+        crossContradictions.push(`PQ-16 (${pqLatest.date}): ${pqS.indexValue}/16 esperienze insolite dichiarate ma Distress associato quasi nullo (${pqD.indexValue}/48).`);
+      }
+    }
+    const phq9Latest = latestByCode.get("PHQ-9") || null;
+    if (phq9Latest) {
+      const phqD = getDom(phq9Latest, "PHQ9");
+      const it10 = (phq9Latest.rawItems || []).find((r) => Number(r.itemId) === 10);
+      if (phqD && phqD.indexValue >= 20 && it10 && it10.rawValue === 0) {
+        crossContradictions.push(`PHQ-9 (${phq9Latest.date}): punteggio depressivo severo (${phqD.indexValue}/27) con compromissione funzionale dichiarata nulla (Item 10 = 0).`);
+      }
+    }
+    crossContradictions.forEach((c) => l2Flags.push(`Incongruenza cross-strumento: ${c}`));
+
+    // Referto esterno MMPI-2 (Livello 2)
+    let extOverLevel = "none";
+    if (latestMmpi) {
+      extOverLevel = latestMmpi.overReportingLevel;
+      if (latestMmpi.fkOverReportingPattern && extOverLevel !== "high") extOverLevel = "high";
+      if (latestMmpi.fbSplitFlagged) hasLateOverReporting = true;
+      latestMmpi.flags.forEach((f) => {
+        if (!f.includes("difensivo") && !f.includes("incoerenza")) l2Flags.push(f);
+      });
+    }
+
+    // --- LIVELLO 3: Under-Reporting / Difensività (L, K — BIDR-16 + MMPI-2 esterno) ---
+    const l3Flags = [];
+    let bidrImVal = null;
+    let bidrSdeVal = null;
+    let bidrImExt = null;
+    let bidrSdeExt = null;
+    let bidrImHigh = false;
+    let bidrSdeHigh = false;
+    let bidrVeryLow = false;
+    let underLevel = "none";
+
+    if (bidrLatest) {
+      const imD = getDom(bidrLatest, "IM");
+      const sdeD = getDom(bidrLatest, "SDE");
+      bidrImVal = imD ? imD.indexValue : null;
+      bidrSdeVal = sdeD ? sdeD.indexValue : null;
+      if (Array.isArray(bidrLatest.rawItems)) {
+        bidrSdeExt = bidrLatest.rawItems.filter((r) => (r.scales || []).includes("BIDR_SDE") && r.scoredValue !== null && r.scoredValue >= 6).length;
+        bidrImExt = bidrLatest.rawItems.filter((r) => (r.scales || []).includes("BIDR_IM") && r.scoredValue !== null && r.scoredValue >= 6).length;
+      }
+      bidrImHigh = Boolean((imD && imD.elevated) || (bidrImExt !== null && bidrImExt >= 5));
+      bidrSdeHigh = Boolean((sdeD && sdeD.elevated) || (bidrSdeExt !== null && bidrSdeExt >= 5));
+      bidrVeryLow = bidrImVal !== null && bidrSdeVal !== null && bidrImVal <= 2.5 && bidrSdeVal <= 2.5;
+
+      if (bidrImHigh) {
+        l3Flags.push(`BIDR-16 IM (${bidrLatest.date}, analogo L): media ${bidrImVal}${bidrImExt !== null ? ` · estremi Paulhus ${bidrImExt}/8` : ""} — possibile gestione dell'impressione / attenuazione difensiva.`);
+      }
+      if (bidrSdeHigh) {
+        l3Flags.push(`BIDR-16 SDE (${bidrLatest.date}, analogo K): media ${bidrSdeVal}${bidrSdeExt !== null ? ` · estremi Paulhus ${bidrSdeExt}/8` : ""} — visione spontaneamente iper-positiva di sé.`);
+      }
+      if ((bidrImVal !== null && bidrImVal >= 5.75) || (bidrSdeVal !== null && bidrSdeVal >= 5.75) || (bidrImExt !== null && bidrImExt >= 6) || (bidrSdeExt !== null && bidrSdeExt >= 6)) {
+        underLevel = "high";
+      } else if (bidrImHigh || bidrSdeHigh) {
+        underLevel = "moderate";
+      }
+    }
+    if (latestMmpi && latestMmpi.underReportingLevel !== "none") {
+      if (latestMmpi.underReportingLevel === "high") underLevel = "high";
+      else if (underLevel === "none") underLevel = "moderate";
+      latestMmpi.flags.forEach((f) => {
+        if (f.includes("difensivo")) l3Flags.push(f);
+      });
+    }
+
+    // Stato aggregato Livello 2 (Over-Reporting) — include l'incrocio con BIDR molto basso (polo K↓)
+    let level2Status = "none";
+    const strongOrsCombo =
+      pid5OrsTier === "high" ||
+      (pid5OrsFlagged && (pid5ExtFlagged || pervasiveFlagged || bidrVeryLow || hasLateOverReporting)) ||
+      (pid5ExtFlagged && pervasiveFlagged) ||
+      extOverLevel === "high";
+    const moderateOrsCombo =
+      pid5OrsFlagged ||
+      pid5ExtFlagged ||
+      hasLateOverReporting ||
+      pervasiveFlagged ||
+      crossContradictions.length >= 2 ||
+      ctrlInfBogusErrors >= 2 ||
+      extOverLevel === "moderate";
+    const mildOrsCombo =
+      crossContradictions.length === 1 || lpfsExtremeFlagged || extOverLevel === "mild";
+
+    if (strongOrsCombo) level2Status = "high";
+    else if (moderateOrsCombo) level2Status = "moderate";
+    else if (mildOrsCombo) level2Status = "mild";
+
+    if (bidrVeryLow && level2Status !== "none") {
+      l2Flags.push(`Incrocio stile F − K: sovra-segnalazione accompagnata da BIDR-16 molto basso (SDE=${bidrSdeVal}, IM=${bidrImVal} ≤ 2,5 · assenza di difensività / negazione di tratti positivi).`);
+    }
+
+    // Verifica presenza di forte distress acuto recente (per distinguere possibile cry for help / crisi acuta)
+    const distressInfo = detectStateDistressAlert(sessList);
+    const hasAcuteDistress = Boolean(distressInfo && distressInfo.freezeAMPD);
+
+    // --- LIVELLO 4: Sintesi Decisionale Gerarchica (VRIN/TRIN → F/Fb → K/L) ---
+    let overallProfile = "valid";
+    let overallBadge = "Affidabile";
+    let fkCrossPattern = "balanced";
+    let technicalSummary = "";
+    let plainSummary = "";
+    let clinicalGuidance = "";
+
+    if (level1Status === "critical") {
+      overallProfile = "unreliable_noise";
+      overallBadge = "Protocollo rumoroso / incoerente";
+      fkCrossPattern = level2Status !== "none" ? "noise_confounded" : "balanced";
+      technicalSummary = level2Status !== "none"
+        ? "Priorità Livello 1 (Rumore / Incoerenza): sono presenti indicatori critici di compilazione incoerente, disattenta o ripetitiva. Anche se compaiono indici di sovra-segnalazione elevati, è necessario escludere prima il rumore compilativo prima di ipotizzare un'enfatizzazione intenzionale."
+        : "Priorità Livello 1 (Rumore / Incoerenza): sono presenti indicatori critici di compilazione incoerente, frettolosa o disattenta (PID-5-INC, r_EO, CTRL-INF, longstring o risposte rapide). I punteggi clinici non sono affidabilmente interpretabili senza verifica/ripetizione.";
+      plainSummary = "Nella compilazione compaiono segnali importanti di fretta, stanchezza o risposte in contrasto tra loro: prima di dare peso ai punteggi conviene rileggerli con calma o ripetere i moduli in un momento più riposato.";
+      clinicalGuidance = "Verificare comprensione degli item, affaticamento e contesto compilativo; ripetere i moduli critici prima di formulare ipotesi di tratto o AMPD.";
+    } else if (level2Status === "high") {
+      overallProfile = "overreporting_strong";
+      overallBadge = "Marcata sovra-segnalazione";
+      fkCrossPattern = (bidrVeryLow || (latestMmpi && latestMmpi.fkOverReportingPattern)) ? "overreporting_low_k" : "overreporting_strong";
+      technicalSummary = fkCrossPattern === "overreporting_low_k"
+        ? "Livello 2 + Incrocio stile F − K: marcata sovra-segnalazione (elevazione su item rari / estremizzazione pervasiva) in assenza di difensività (polo K/BIDR molto basso). Quadro compatibile con marcata enfatizzazione sintomatologica, forte richiesta d'aiuto amplificata (cry for help) o crisi acuta estrema; le ipotesi AMPD sono sospese per cautela."
+        : "Livello 2 (Marcata sovra-segnalazione): convergono più indicatori di amplificazione (PID-5-ORS elevato, estremizzazione pervasiva, stacco 2ª metà o pattern MMPI-2 F/Fb). Protocollo da interpretare con forte cautela (distinguere enfatizzazione, cry for help e severa psicopatologia acuta); ipotesi AMPD sospese.";
+      plainSummary = "Nei questionari sono state selezionate molte affermazioni molto rare ed estreme insieme: questo può accadere quando la sofferenza è fortissima e si sente il bisogno urgente di essere ascoltati, oppure quando si tende ad accentuare i propri sintomi. I risultati vanno quindi letti con cautela insieme a uno specialista, non alla lettera.";
+      clinicalGuidance = "Esplorare a colloquio esempi concreti dei sintomi estremi riferiti, verificare il contesto (eventuale vantaggio secondario vs. cry for help vs. stato acuto) e non applicare automaticamente le regole politetiche AMPD.";
+    } else if (level2Status === "moderate" || hasLateOverReporting) {
+      overallProfile = "overreporting_caution";
+      overallBadge = hasLateOverReporting && !pid5OrsFlagged ? "Impennata 2ª metà (Fb)" : "Cautela sovra-segnalazione";
+      fkCrossPattern = hasAcuteDistress ? "acute_distress_possible" : "overreporting_moderate";
+      technicalSummary = hasLateOverReporting && !pid5OrsFlagged
+        ? "Livello 2 · Tenuta 2ª metà (analogo Fb ≫ F): la prima metà del protocollo risulta sostanzialmente regolare, mentre nella seconda metà si osserva un marcato innalzamento di item rari o risposte estreme. Valutare affaticamento o enfatizzazione tardiva."
+        : hasAcuteDistress
+          ? "Livello 2 (Cautela sovra-segnalazione in presenza di stato acuto): compaiono indicatori moderati di sovra-segnalazione o estremizzazione affiancati da un carico sintomatico acuto severo (DASS-21/PHQ-9). Differenziare clinicamente distress acuto/cry for help da amplificazione."
+          : "Livello 2 (Cautela sovra-segnalazione): sono presenti indicatori moderati di sovra-segnalazione, estremizzazione o incongruenza tra strumenti. Leggere le elevazioni cliniche con prudenza e verificarle in colloquio.";
+      plainSummary = hasLateOverReporting && !pid5OrsFlagged
+        ? "Le risposte sono state molto regolari nella prima parte ma sono diventate sensibilmente più estreme nella seconda metà: potrebbe aver influito la stanchezza oppure un bisogno crescente di sottolineare la propria fatica."
+        : "Alcune risposte risultano piuttosto estreme o non del tutto allineate tra questionari diversi: è un segnale di cautela utile da chiarire a voce, che può riflettere un momento di forte fatica o una tendenza ad accentuare alcuni aspetti.";
+      clinicalGuidance = "Verificare in colloquio gli item rari selezionati e le eventuali discrepanze tra strumenti convergenti (es. PID-5 vs IPIP-NEO-120, PQ-16 vs Distress).";
+    } else if (underLevel !== "none") {
+      overallProfile = "underreporting_caution";
+      overallBadge = "Possibile difensività (L/K)";
+      fkCrossPattern = "defensive_high_k";
+      technicalSummary = "Livello 3 (Possibile attenuazione difensiva / minimizzazione): elevazione sugli indici di desiderabilità sociale o difensività (BIDR-16 IM/SDE o MMPI-2 L/K) senza segnali di sovra-segnalazione. Eventuali profili clinici o di tratto appiattiti verso il basso potrebbero sottostimare difficoltà reali.";
+      plainSummary = "Emerge una tendenza a presentarsi sotto una luce molto ordinata, composta o ottimista: non è un problema in sé, ma può portare a minimizzare un po' alcune fatiche reali, che meritano di essere esplorate con delicatezza a voce.";
+      clinicalGuidance = "Non escludere difficoltà cliniche sulla sola base di scale basse; approfondire aree sensibili con domande aperte e non giudicanti.";
+    } else if (level1Status === "caution" || level2Status === "mild") {
+      overallProfile = "minor_caution";
+      overallBadge = "Cautela lieve";
+      technicalSummary = "Cautela lieve sulla compilazione: il protocollo è nel complesso fruibile, ma presenta uno o più segnali lievi (velocità, polarità/acquiescenza, omissioni, calo nella 2ª metà o singola discrepanza) da tenere presenti nella lettura.";
+      plainSummary = "Nel complesso il quadro è affidabile, con qualche piccola sbavatura di ritmo o coerenza da tenere a mente mentre si leggono i risultati.";
+      clinicalGuidance = "Tenere nota degli indicatori lievi segnalati; il profilo rimane comunque interpretabile nel suo insieme.";
+    } else {
+      overallProfile = "valid";
+      overallBadge = "Affidabile";
+      technicalSummary = "Tutti e 4 i livelli di validità risultano regolari: nessun segnale critico di risposta casuale/incoerente (Liv. 1), sovra-segnalazione/enfatizzazione (Liv. 2) o difensività marcata (Liv. 3). Protocollo psicometricamente fruibile.";
+      plainSummary = "Il modo in cui i questionari sono stati compilati è solido: le risposte risultano date con calma, attenzione, equilibrio e buona coerenza dall'inizio alla fine.";
+      clinicalGuidance = "Profilo psicometricamente integro e interpretabile secondo le norme di ciascuno strumento.";
+    }
+
+    const allIssues = [...l1Flags, ...l2Flags, ...l3Flags];
+    const freezeAMPD = overallProfile === "unreliable_noise" || overallProfile === "overreporting_strong";
+
+    return {
+      hasData: sessList.length > 0 || mmpiEvals.length > 0,
+      overallProfile,
+      overallBadge,
+      freezeAMPD,
+      fkCrossPattern,
+      technicalSummary,
+      plainSummary,
+      clinicalGuidance,
+      allIssues,
+      level1: {
+        status: level1Status,
+        flags: l1Flags,
+        hasOmissions,
+        hasRapid,
+        hasLongstring,
+        hasInconsistency,
+        hasAcquiescence,
+        acquiescenceDirection,
+        hasLateDeterioration,
+        ctrlTotalErrors,
+        ctrlAttErrors,
+        ctrlInfBogusErrors,
+        ctrlLateBreakdown,
+        pid5Inc: pid5ExtrasLatest ? pid5ExtrasLatest.officialINC : null,
+        pid5Half: pid5HalfLatest,
+        ctrlHalf: ctrlHalfLatest
+      },
+      level2: {
+        status: level2Status,
+        flags: l2Flags,
+        pid5Ors: pid5ExtrasLatest ? pid5ExtrasLatest.officialORS : null,
+        pid5OrsTier,
+        pid5Extremization: pid5ExtrasLatest ? pid5ExtrasLatest.extremization : null,
+        hasLateOverReporting,
+        lpfsExtremeFlagged,
+        pervasiveMultiScreening: {
+          flagged: pervasiveFlagged,
+          elevated: pervasiveElevatedList,
+          severe: pervasiveSevereList
+        },
+        crossContradictions,
+        externalMmpi: latestMmpi
+      },
+      level3: {
+        status: underLevel,
+        flags: l3Flags,
+        hasBidr: Boolean(bidrLatest),
+        bidrDate: bidrLatest ? bidrLatest.date : null,
+        imVal: bidrImVal,
+        sdeVal: bidrSdeVal,
+        imExt: bidrImExt,
+        sdeExt: bidrSdeExt,
+        imHigh: bidrImHigh,
+        sdeHigh: bidrSdeHigh,
+        bidrVeryLow,
+        externalMmpi: latestMmpi
+      },
+      level4: {
+        overallProfile,
+        overallBadge,
+        fkCrossPattern,
+        hasAcuteDistress,
+        freezeAMPD,
+        technicalSummary,
+        plainSummary,
+        clinicalGuidance
+      }
+    };
   }
 
   function parseOrsInput(text) {
@@ -4121,7 +5149,9 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const parts = [];
       if (ors.length) parts.push(`PID-5-ORS (${ors.length} item)`);
       if (inc.length) parts.push(`PID-5-INC (${inc.length} coppie)`);
-      badge.textContent = parts.length ? `Attive: ${parts.join(" · ")}` : "Nessuna chiave proprietaria caricata (attive coerenza intra-scala e r_EO)";
+      badge.textContent = parts.length
+        ? `Attive: ${parts.join(" · ")}`
+        : "Disattivate manualmente (attive comunque estremizzazione, tenuta 1ª/2ª metà, polarità e r_EO)";
     }
   }
 
@@ -4141,11 +5171,17 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         if (typeof parsed.detailedView === "boolean") {
           state.detailedView = parsed.detailedView;
         }
-        if (parsed.pid5CustomKeys && typeof parsed.pid5CustomKeys === "object") {
-          state.pid5CustomKeys = {
-            orsItems: Array.isArray(parsed.pid5CustomKeys.orsItems) ? parsed.pid5CustomKeys.orsItems : [],
-            incPairs: Array.isArray(parsed.pid5CustomKeys.incPairs) ? parsed.pid5CustomKeys.incPairs : []
-          };
+        state.pid5KeysDisabledByUser = Boolean(parsed.pid5KeysDisabledByUser);
+        if (state.pid5KeysDisabledByUser) {
+          state.pid5CustomKeys = { orsItems: [], incPairs: [] };
+        } else if (parsed.pid5CustomKeys && typeof parsed.pid5CustomKeys === "object") {
+          const loadedOrs = Array.isArray(parsed.pid5CustomKeys.orsItems) ? parsed.pid5CustomKeys.orsItems : [];
+          const loadedInc = Array.isArray(parsed.pid5CustomKeys.incPairs) ? parsed.pid5CustomKeys.incPairs : [];
+          state.pid5CustomKeys = (loadedOrs.length > 0 || loadedInc.length > 0)
+            ? { orsItems: loadedOrs, incPairs: loadedInc }
+            : getDefaultPid5Keys();
+        } else {
+          state.pid5CustomKeys = getDefaultPid5Keys();
         }
         if (Array.isArray(parsed.customInstruments)) {
           const existingIds = new Set(state.instruments.map((i) => i.id));
@@ -4230,7 +5266,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
-        version: "2.5",
+        version: "2.7",
         updatedAt: new Date().toISOString(),
         subjects: state.subjects,
         activeSubject: state.activeSubject,
@@ -4238,6 +5274,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         blindMode: state.blindMode,
         detailedView: state.detailedView,
         pid5CustomKeys: state.pid5CustomKeys,
+        pid5KeysDisabledByUser: state.pid5KeysDisabledByUser,
         customInstruments,
         sessions: state.sessions,
         externalProfiles: state.externalProfiles,
@@ -6493,6 +7530,123 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     `;
   }
 
+  function renderValidityAlertBannerHtml(bv) {
+    if (!bv || !bv.hasData || bv.overallProfile === "valid") return "";
+    const isStrong = bv.overallProfile === "unreliable_noise" || bv.overallProfile === "overreporting_strong";
+    const cls = isStrong ? "emergency-callout is-moderate" : "method-alert";
+    const title = isStrong
+      ? `Avviso di validità psicometrica · ${bv.overallBadge}`
+      : `Cautela sulla validità · ${bv.overallBadge}`;
+    return `
+      <div class="${cls}">
+        <strong>${escapeHtml(title)}:</strong> ${escapeHtml(bv.technicalSummary)}
+      </div>
+    `;
+  }
+
+  function renderValidityDashboardHtml(bv) {
+    if (!bv || !bv.hasData) return "";
+    const badgeCls =
+      bv.overallProfile === "unreliable_noise" || bv.overallProfile === "overreporting_strong"
+        ? "is-critical"
+        : bv.overallProfile === "valid"
+          ? ""
+          : "is-caution";
+
+    const l1Cls = bv.level1.status === "critical" ? "is-critical" : bv.level1.status === "caution" ? "is-caution" : "";
+    const l2Cls = bv.level2.status === "high" ? "is-critical" : bv.level2.status !== "none" ? "is-caution" : "";
+    const l3Cls = bv.level3.status === "high" ? "is-critical" : bv.level3.status !== "none" ? "is-caution" : "";
+    const l4Cls = badgeCls;
+
+    const l1Items = [];
+    if (bv.level1.pid5Inc) {
+      const k = bv.level1.pid5Inc;
+      l1Items.push(`PID-5-INC (VRIN): ${k.score}/${k.maxScore} (soglia ≥ ${k.cutoff} · ${k.flagged ? "Flag incoerenza" : "OK"})`);
+    }
+    if (bv.level1.pid5Half) {
+      l1Items.push(`Tenuta 2ª metà PID-5 (Fb): ${bv.level1.pid5Half.label}`);
+    }
+    if (bv.level1.ctrlTotalErrors > 0) {
+      l1Items.push(`CTRL-INF: ${bv.level1.ctrlTotalErrors}/6 errori (ATT ${bv.level1.ctrlAttErrors}/3 · INF ${bv.level1.ctrlInfBogusErrors}/3)`);
+    } else if (bv.level1.ctrlHalf) {
+      l1Items.push(`CTRL-INF: 0/6 errori (${bv.level1.ctrlHalf.detail})`);
+    }
+    if (bv.level1.hasAcquiescence) {
+      l1Items.push(`Stile fisso (TRIN): ${bv.level1.acquiescenceDirection === "acquiescence" ? "Assenso fisso («Sempre Vero»)" : "Dissenso fisso («Sempre Falso»)"}`);
+    }
+    if (bv.level1.hasRapid) l1Items.push("Risposte rapide oltre soglia normalizzata (≥15%)");
+    if (bv.level1.hasLongstring) l1Items.push("Sequenza identica prolungata (longstring)");
+    if (bv.level1.hasOmissions) l1Items.push("Omissioni rilevanti (completezza <85%)");
+    if (l1Items.length === 0) l1Items.push("Nessun segnale critico di rumore, fretta, acquiescenza o calo attentivo.");
+
+    const l2Items = [];
+    if (bv.level2.pid5Ors) {
+      const o = bv.level2.pid5Ors;
+      l2Items.push(`PID-5-ORS (analogo F): ${o.score}/${o.total} (1ª metà ${o.firstHalfScore}/${o.firstHalfTotal} · 2ª metà ${o.secondHalfScore}/${o.secondHalfTotal} · cut-off ≥ 3${o.flagged ? " · FLAG" : ""})`);
+    }
+    if (bv.level2.pid5Extremization) {
+      const ex = bv.level2.pid5Extremization;
+      l2Items.push(`Estremizzazione PID-5: ${ex.maxScorePct}% risposte =3 · ${ex.elevatedDomainsCount}/${ex.totalDomains} domini e ${ex.elevatedFacetsCount}/${ex.totalFacets} faccette ≥ T65`);
+    }
+    if (bv.level2.hasLateOverReporting) {
+      l2Items.push("Stacco 2ª metà (analogo Fb ≫ F): marcato aumento nella seconda parte.");
+    }
+    if (bv.level2.pervasiveMultiScreening && bv.level2.pervasiveMultiScreening.flagged) {
+      l2Items.push(`Pervasività multi-screening (≤14 gg): ${bv.level2.pervasiveMultiScreening.elevated.length} screening positivi insieme (${bv.level2.pervasiveMultiScreening.elevated.join(", ")})`);
+    }
+    if (bv.level2.crossContradictions.length > 0) {
+      bv.level2.crossContradictions.slice(0, 3).forEach((c) => l2Items.push(c));
+    }
+    if (bv.level2.externalMmpi && (bv.level2.externalMmpi.overReportingLevel !== "none" || bv.level2.externalMmpi.fbSplitFlagged || bv.level2.externalMmpi.fkOverReportingPattern)) {
+      l2Items.push(`MMPI-2 esterno: ${bv.level2.externalMmpi.summaryShort}`);
+    }
+    if (l2Items.length === 0) l2Items.push("Nessun indicatore di sovra-segnalazione o amplificazione rilevato.");
+
+    const l3Items = [];
+    if (bv.level3.hasBidr) {
+      l3Items.push(`BIDR-16 IM (analogo L): ${bv.level3.imVal ?? "—"}${bv.level3.imExt !== null ? ` (estremi ${bv.level3.imExt}/8)` : ""}${bv.level3.imHigh ? " · Elevato" : ""}`);
+      l3Items.push(`BIDR-16 SDE (analogo K): ${bv.level3.sdeVal ?? "—"}${bv.level3.sdeExt !== null ? ` (estremi ${bv.level3.sdeExt}/8)` : ""}${bv.level3.sdeHigh ? " · Elevato" : ""}`);
+      if (bv.level3.bidrVeryLow) l3Items.push("Polo basso (SDE e IM ≤ 2,5): assenza di difensività / negazione di tratti positivi.");
+    }
+    if (bv.level3.externalMmpi && (bv.level3.externalMmpi.values.L !== null || bv.level3.externalMmpi.values.K !== null)) {
+      const mv = bv.level3.externalMmpi.values;
+      l3Items.push(`MMPI-2 esterno: ${[mv.L !== null ? `L=${mv.L}` : null, mv.K !== null ? `K=${mv.K}` : null].filter(Boolean).join(" · ")} T`);
+    }
+    if (l3Items.length === 0) l3Items.push("Nessuna scala di desiderabilità sociale (BIDR-16 o MMPI-2 L/K) registrata.");
+
+    return `
+      <div class="validity-dashboard">
+        <div class="validity-dash-head">
+          <h4>Cruscotto Psicometrico di Validità (Gerarchia a 4 Livelli)</h4>
+          <span class="validity-badge ${badgeCls}">${escapeHtml(bv.overallBadge)}</span>
+        </div>
+        <div class="validity-grid-4">
+          <div class="validity-card ${l1Cls}">
+            <div class="validity-card-kicker">Livello 1 · Rumore & Tenuta</div>
+            <div class="validity-card-title">Coerenza, Attenzione, TRIN & Fb</div>
+            <ul class="validity-card-list">${l1Items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="validity-card ${l2Cls}">
+            <div class="validity-card-kicker">Livello 2 · Sovra-segnalazione</div>
+            <div class="validity-card-title">Enfatizzazione (F · Fb · Estrem. · Cross-test)</div>
+            <ul class="validity-card-list">${l2Items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="validity-card ${l3Cls}">
+            <div class="validity-card-kicker">Livello 3 · Difensività</div>
+            <div class="validity-card-title">Minimizzazione / Desiderabilità (L · K)</div>
+            <ul class="validity-card-list">${l3Items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="validity-card ${l4Cls}">
+            <div class="validity-card-kicker">Livello 4 · Sintesi Decisionale</div>
+            <div class="validity-card-title">Incrocio Gerarchico (VRIN × F/Fb × K)</div>
+            <p style="margin:0 0 0.35rem;">${escapeHtml(bv.technicalSummary)}</p>
+            <p class="validity-card-meta"><strong>Colloquio:</strong> ${escapeHtml(bv.clinicalGuidance)}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderValidityRowsHtml(session) {
     const v = session.validity || {};
     const meanText = v.meanLatencySec != null ? `${v.meanLatencySec} s` : "N/D";
@@ -6519,22 +7673,54 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     if (pid5Extras) {
       if (pid5Extras.officialORS) {
         const o = pid5Extras.officialORS;
+        const orsTierLabel = o.tier === "high"
+          ? "Marcata sovra-segnalazione / possibile enfatizzazione (≥ 5)"
+          : o.flagged
+            ? "Sovra-segnalazione moderata / cautela (≥ 3)"
+            : "Nella norma";
         pid5Rows += `
           <tr>
-            <td>PID-5-ORS (chiave ufficiale configurata · Sellbom 2018)</td>
+            <td>PID-5-ORS (analogo F · Sellbom 2018)</td>
             <td class="num ${o.flagged ? "flag-elevated" : ""}">${o.score} / ${o.total}</td>
-            <td class="${o.flagged ? "flag-elevated" : ""}">Soglia validata ≥ ${o.cutoff} (${o.evaluated}/${o.total} item) · ${o.flagged ? "Possibile sovra-segnalazione" : "Nella norma"}</td>
+            <td class="${o.flagged ? "flag-elevated" : ""}">Soglia ≥ ${o.cutoff} (1ª metà ${o.firstHalfScore}/${o.firstHalfTotal} · 2ª metà ${o.secondHalfScore}/${o.secondHalfTotal}) · ${orsTierLabel}</td>
+          </tr>`;
+      }
+      if (pid5Extras.extremization) {
+        const ex = pid5Extras.extremization;
+        pid5Rows += `
+          <tr>
+            <td>Estremizzazione trasversale PID-5</td>
+            <td class="num ${ex.flagged ? "flag-elevated" : ""}">${ex.maxScorePct}% (=3)</td>
+            <td class="${ex.flagged ? "flag-elevated" : ""}">${ex.maxScoreCount}/${ex.answeredCount} risposte al massimo · ${ex.elevatedDomainsCount}/${ex.totalDomains} domini e ${ex.elevatedFacetsCount}/${ex.totalFacets} faccette ≥ T 65 (${ex.severeDomainsCount} domini ≥ T 70) · ${
+              ex.flagged ? "Elevazione pervasiva / possibile sovra-segnalazione" : "Distribuzione entro parametri attesi"
+            }</td>
           </tr>`;
       }
       if (pid5Extras.officialINC) {
         const k = pid5Extras.officialINC;
         pid5Rows += `
           <tr>
-            <td>PID-5-INC (chiave ufficiale configurata · Keeley 2016)</td>
+            <td>PID-5-INC (analogo VRIN · Keeley 2016)</td>
             <td class="num ${k.flagged ? "flag-elevated" : ""}">${k.score} / ${k.maxScore}</td>
-            <td class="${k.flagged ? "flag-elevated" : ""}">Soglia validata ≥ ${k.cutoff} (${k.evaluated}/${k.total} coppie) · ${k.flagged ? "Possibile incoerenza" : "Protocollo coerente"}</td>
+            <td class="${k.flagged ? "flag-elevated" : ""}">Soglia validata ≥ ${k.cutoff} (${k.evaluated}/${k.total} coppie) · ${k.flagged ? "Possibile risposta incoerente/casuale" : "Protocollo coerente"}</td>
           </tr>`;
       }
+    }
+
+    const halfSplit = computeHalfSplitValidity(session);
+    let halfSplitRow = "";
+    if (halfSplit) {
+      const hsVal = halfSplit.kind === "ctrl_inf"
+        ? `${halfSplit.errH1}/${halfSplit.totalH1} → ${halfSplit.errH2}/${halfSplit.totalH2}`
+        : halfSplit.orsH1 !== null && halfSplit.orsH2 !== null
+          ? `ORS ${halfSplit.orsH1}→${halfSplit.orsH2} · ${halfSplit.extremePct1}%→${halfSplit.extremePct2}%`
+          : `${halfSplit.extremePct1}% → ${halfSplit.extremePct2}%`;
+      halfSplitRow = `
+        <tr>
+          <td>Tenuta 1ª vs. 2ª metà (analogo Fb)</td>
+          <td class="num ${halfSplit.flagged ? "flag-elevated" : ""}">${escapeHtml(hsVal)}</td>
+          <td class="${halfSplit.flagged ? "flag-elevated" : ""}"><strong>${escapeHtml(halfSplit.label)}</strong> · ${escapeHtml(halfSplit.detail)}</td>
+        </tr>`;
     }
 
     let cohRows = "";
@@ -6545,12 +7731,25 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           ? "Coerenza polarità intra-faccetta (media pesata)"
           : "Coerenza polarità intra-scala (diretti vs. reverse)";
         const polCtx = coh.polarityDetail || `Su ${coh.polarityScales} scale miste`;
+        const signedTxt = coh.polaritySignedDiff !== null && coh.polaritySignedDiff !== undefined
+          ? ` · Δ firmato ${coh.polaritySignedDiff > 0 ? "+" : ""}${coh.polaritySignedDiff}`
+          : "";
+        const acqTxt = coh.acquiescenceFlagged
+          ? (coh.acquiescenceStyle === "acquiescence"
+              ? " · Assenso fisso («Sempre Vero» · analogo TRIN↑)"
+              : " · Dissenso fisso («Sempre Falso» · analogo TRIN↓)")
+          : "";
+        const polBad = Boolean(coh.polarityFlagged || coh.acquiescenceFlagged);
         cohRows += `
           <tr>
             <td>${polTitle}</td>
-            <td class="num ${coh.polarityFlagged ? "flag-elevated" : ""}">Δ norm. ${coh.polarityMeanNormDiff}</td>
-            <td class="${coh.polarityFlagged ? "flag-elevated" : ""}">${escapeHtml(polCtx)} (0 = perfetta, 1 = opposta) · ${
-              coh.polarityFlagged ? "Discrepanza elevata (≥0,45): possibile acquiescenza o compilazione casuale" : "Polarità coerente tra item diretti e invertiti"
+            <td class="num ${polBad ? "flag-elevated" : ""}">Δ ${coh.polarityMeanNormDiff}${coh.polaritySignedDiff != null ? ` (${coh.polaritySignedDiff > 0 ? "+" : ""}${coh.polaritySignedDiff})` : ""}</td>
+            <td class="${polBad ? "flag-elevated" : ""}">${escapeHtml(polCtx)}${escapeHtml(signedTxt)}${escapeHtml(acqTxt)} · ${
+              coh.polarityFlagged
+                ? "Discrepanza elevata (≥0,45): possibile acquiescenza o compilazione casuale"
+                : coh.acquiescenceFlagged
+                  ? "Stile di risposta sbilanciato (|Δ firmato| ≥ 0,35): verificare tendenza fissa"
+                  : "Polarità coerente e bilanciata tra item diretti e invertiti"
             }</td>
           </tr>`;
       }
@@ -6600,6 +7799,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       ${session.clinicalSummary ? `<tr><td>Esito controllo / algoritmo</td><td class="num">—</td><td><strong>${escapeHtml(session.clinicalSummary)}</strong></td></tr>` : ""}
       ${anchorRow}
       ${pid5Rows}
+      ${halfSplitRow}
       ${cohRows}
       ${incRow}
       <tr><td>Item attivi completati</td><td class="num">${v.answered} / ${v.totalItems}</td><td>Omissioni: ${v.omissions} (${v.completionPct}%)</td></tr>
@@ -6742,7 +7942,12 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const lpfsSessions = activeSessions.filter((s) => s.instrumentCode === "LPFS-BF 2.0").sort((a, b) => b.date.localeCompare(a.date));
       const ampd = computeAMPDConvergence(session, lpfsSessions[0] || null);
       const distress = detectStateDistressAlert(activeSessions);
-      const isFrozen = Boolean(distress && distress.freezeAMPD && !state.ampdOverrideUnlocked);
+      const batteryVal = evaluateBatteryValidity(activeSessions, getActiveExternalProfiles());
+      const freezeReasons = [];
+      if (distress && distress.freezeAMPD) freezeReasons.push(`Stato acuto: ${distress.message}`);
+      if (batteryVal && batteryVal.freezeAMPD) freezeReasons.push(`Validità (${batteryVal.overallBadge}): ${batteryVal.technicalSummary}`);
+      const shouldFreeze = freezeReasons.length > 0;
+      const isFrozen = Boolean(shouldFreeze && !state.ampdOverrideUnlocked);
       if (ampd) {
         ampdSection.classList.remove("hidden");
         const freezeBox = document.getElementById("profile-ampd-freeze-banner");
@@ -6751,7 +7956,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           if (isFrozen) {
             freezeBox.innerHTML = `
               <div class="method-alert">
-                <strong>Ipotesi AMPD congelate per contaminazione stato/tratto:</strong> ${escapeHtml(distress.message)}
+                <strong>Ipotesi AMPD congelate per cautela metodologica:</strong> ${escapeHtml(freezeReasons.join(" · "))}
                 <div style="margin-top: 0.6rem;">
                   <button id="btn-unlock-ampd-prof" class="btn btn-quiet btn-xs" type="button">Mostra comunque ipotesi provvisorie</button>
                 </div>
@@ -6761,8 +7966,8 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
             const uBtn = document.getElementById("btn-unlock-ampd-prof");
             if (uBtn) uBtn.addEventListener("click", () => { state.ampdOverrideUnlocked = true; renderProfilesView(); renderComparisonView(); });
           } else {
-            freezeBox.innerHTML = distress && distress.freezeAMPD
-              ? `<div class="method-alert"><strong>Visualizzazione sbloccata sotto contaminazione stato/tratto:</strong> ripetere PID-5 e LPFS-BF 2.0 a episodio acuto risolto.</div>`
+            freezeBox.innerHTML = shouldFreeze
+              ? `<div class="method-alert"><strong>Visualizzazione sbloccata sotto cautela metodologica:</strong> interpretare le regole AMPD come ipotesi provvisorie (${escapeHtml(freezeReasons.join(" · "))}).</div>`
               : "";
             tableWrap.classList.remove("hidden");
           }
@@ -6885,6 +8090,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   function formatConsistencyCell(session) {
     const v = session.validity || {};
     const extras = computePid5ValidityExtras(session);
+    const hs = computeHalfSplitValidity(session);
     const coh = v.coherence;
     const parts = [];
     if (extras && extras.officialINC) {
@@ -6894,13 +8100,21 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       parts.push(`Loc. ${inc.score}/${inc.maxScore} (μ=${inc.meanDiff})`);
     }
     if (extras && extras.officialORS) {
-      parts.push(`ORS ${extras.officialORS.score}/${extras.officialORS.total}${extras.officialORS.flagged ? " (!)" : ""}`);
+      const o = extras.officialORS;
+      parts.push(`ORS ${o.score}/${o.total} [${o.firstHalfScore}+${o.secondHalfScore}]${o.flagged ? " (!)" : ""}`);
+    }
+    if (extras && extras.extremization && extras.extremization.flagged) {
+      parts.push(`Estrem. ${extras.extremization.maxScorePct}% (!)`);
+    }
+    if (hs && hs.flagged) {
+      parts.push(hs.status === "overreporting_late" ? "Fb↑ (!)" : "2ª metà (!)");
     }
     if (coh && coh.evenOddR !== null) {
       parts.push(`r_EO=${coh.evenOddR}${coh.evenOddFlagged ? " (!)" : ""}`);
     }
     if (coh && coh.polarityScales > 0) {
-      parts.push(`Pol.Δ=${coh.polarityMeanNormDiff}${coh.polarityFlagged ? " (!)" : ""}`);
+      const acqTag = coh.acquiescenceFlagged ? (coh.acquiescenceStyle === "acquiescence" ? " TRIN↑(!)" : " TRIN↓(!)") : "";
+      parts.push(`Pol.Δ=${coh.polarityMeanNormDiff}${coh.polarityFlagged ? " (!)" : ""}${acqTag}`);
     }
     return parts.length ? parts.join(" · ") : "—";
   }
@@ -6966,6 +8180,16 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     document.getElementById("comparison-distress-alert").innerHTML = distress
       ? `<div class="method-alert"><strong>Avviso contaminazione stato/tratto:</strong> ${escapeHtml(distress.message)}</div>`
       : "";
+
+    const batteryVal = evaluateBatteryValidity(activeSessions, activeExternal);
+    const valAlertEl = document.getElementById("comparison-validity-alert");
+    if (valAlertEl) {
+      valAlertEl.innerHTML = renderValidityAlertBannerHtml(batteryVal);
+    }
+    const valDashEl = document.getElementById("comparison-validity-dashboard");
+    if (valDashEl) {
+      valDashEl.innerHTML = renderValidityDashboardHtml(batteryVal);
+    }
 
     const autoRepBlock = document.getElementById("comparison-autoreport-block");
     if (autoRepBlock) {
@@ -7048,19 +8272,22 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           consistency: formatConsistencyCell(s)
         };
       }),
-      ...activeExternal.map((ext) => ({
-        date: ext.date,
-        instrument: ext.code,
-        tier: "Esterno",
-        context: ext.context,
-        answered: `${ext.scales.length} scale`,
-        median: "—",
-        rapid: "—",
-        rapidFlagged: false,
-        longstring: "—",
-        longFlagged: false,
-        consistency: "Referto"
-      }))
+      ...activeExternal.map((ext) => {
+        const mmpiVal = evaluateExternalMmpiValidity(ext);
+        return {
+          date: ext.date,
+          instrument: ext.code,
+          tier: "Esterno",
+          context: ext.context,
+          answered: `${ext.scales.length} scale`,
+          median: "—",
+          rapid: "—",
+          rapidFlagged: false,
+          longstring: "—",
+          longFlagged: false,
+          consistency: mmpiVal ? mmpiVal.summaryShort : "Referto"
+        };
+      })
     ].sort((a, b) => b.date.localeCompare(a.date));
 
     const valBlock = document.getElementById("comparison-validity-block");
@@ -7155,14 +8382,18 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     if (ampd) {
       document.getElementById("comparison-ampd-subtitle").textContent =
         `Calcolato sul PID-5 più recente (${ampd.pid5Date}) con regole politetiche ufficiali DSM-5 Sez. III (faccette T ≥ 65). ${ampd.lpfsText}`;
-      const isFrozen = Boolean(distress && distress.freezeAMPD && !state.ampdOverrideUnlocked);
+      const compFreezeReasons = [];
+      if (distress && distress.freezeAMPD) compFreezeReasons.push(`Stato acuto: ${distress.message}`);
+      if (batteryVal && batteryVal.freezeAMPD) compFreezeReasons.push(`Validità (${batteryVal.overallBadge}): ${batteryVal.technicalSummary}`);
+      const shouldFreezeComp = compFreezeReasons.length > 0;
+      const isFrozen = Boolean(shouldFreezeComp && !state.ampdOverrideUnlocked);
       const freezeBox = document.getElementById("comparison-ampd-freeze-banner");
       const tableWrap = document.getElementById("comparison-ampd-table-wrap");
       if (freezeBox && tableWrap) {
         if (isFrozen) {
           freezeBox.innerHTML = `
             <div class="method-alert">
-              <strong>Ipotesi AMPD sospese per stato acuto:</strong> ${escapeHtml(distress.message)}
+              <strong>Ipotesi AMPD sospese per cautela metodologica:</strong> ${escapeHtml(compFreezeReasons.join(" · "))}
               <div style="margin-top: 0.6rem;">
                 <button id="btn-unlock-ampd-comp" class="btn btn-quiet btn-xs" type="button">Mostra comunque ipotesi provvisorie</button>
               </div>
@@ -7172,8 +8403,8 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           const uBtn = document.getElementById("btn-unlock-ampd-comp");
           if (uBtn) uBtn.addEventListener("click", () => { state.ampdOverrideUnlocked = true; renderProfilesView(); renderComparisonView(); });
         } else {
-          freezeBox.innerHTML = distress && distress.freezeAMPD
-            ? `<div class="method-alert"><strong>Visualizzazione sbloccata sotto contaminazione stato/tratto:</strong> ripetere PID-5 e LPFS-BF 2.0 a episodio risolto.</div>`
+          freezeBox.innerHTML = shouldFreezeComp
+            ? `<div class="method-alert"><strong>Visualizzazione sbloccata sotto cautela metodologica:</strong> interpretare le regole AMPD come ipotesi provvisorie (${escapeHtml(compFreezeReasons.join(" · "))}).</div>`
             : "";
           tableWrap.classList.remove("hidden");
         }
@@ -7779,40 +9010,52 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       c1Md.push(safeP);
     }
 
-    // Affidabilità delle risposte in linguaggio umano
+    // Affidabilità delle risposte in linguaggio umano (motore a 4 livelli)
+    const bv = evaluateBatteryValidity(sortedSessionsAsc, activeExternal);
     const reliabilityNotes = [];
-    let hasFast = false, hasRepetitive = false, hasInconsistent = false, hasOmissions = false, hasCtrlErr = false, hasImHigh = false, hasSdeHigh = false, hasOrsHigh = false;
-    sortedSessionsAsc.forEach((s) => {
-      const v = s.validity || {};
-      if (v.completionPct < 85) hasOmissions = true;
-      if (v.rapidFlagged) hasFast = true;
-      if (v.longstringApplicable && v.longstringFlagged) hasRepetitive = true;
-      if (v.coherence && (v.coherence.polarityFlagged || v.coherence.evenOddFlagged)) hasInconsistent = true;
-      if (s.instrumentCode === "CTRL-INF" && getDomain(s, "ERR") && getDomain(s, "ERR").indexValue > 0) hasCtrlErr = true;
-      if (s.instrumentCode === "BIDR-16") {
-        if (getDomain(s, "IM") && getDomain(s, "IM").elevated) hasImHigh = true;
-        if (getDomain(s, "SDE") && getDomain(s, "SDE").elevated) hasSdeHigh = true;
-      }
-      if (s.instrumentCode === "PID-5") {
-        const ex = computePid5ValidityExtras(s);
-        if (ex && ex.officialORS && ex.officialORS.flagged) hasOrsHigh = true;
-        if (ex && ex.officialINC && ex.officialINC.flagged) hasInconsistent = true;
-      }
-    });
-    if (hasOmissions) reliabilityNotes.push("alcune domande sono state saltate");
-    if (hasFast) reliabilityNotes.push("parte delle risposte è stata selezionata molto velocemente, forse con un po' di fretta o stanchezza");
-    if (hasRepetitive) reliabilityNotes.push("ci sono state lunghe serie di risposte identiche una dietro l'altra");
-    if (hasInconsistent) reliabilityNotes.push("alcune domande molto simili tra loro hanno ricevuto risposte un po' in contrasto");
-    if (hasCtrlErr) reliabilityNotes.push("qualche domanda di controllo dell'attenzione è sfuggita");
-    if (hasOrsHigh) reliabilityNotes.push("sono state scelte molte affermazioni molto rare ed estreme, un segnale che può nascere sia da una sofferenza fortissima sia dalla tendenza ad accentuare i propri sintomi per farsi ascoltare");
-    if (hasImHigh) reliabilityNotes.push("emerge la tendenza a presentarsi sotto una luce molto ordinata e socialmente approvata, che a volte porta a minimizzare un po' le proprie difficoltà");
-    if (hasSdeHigh && !hasImHigh) reliabilityNotes.push("traspare un modo spontaneamente molto ottimista di guardare a sé stessi, che può far sembrare alcune fatiche più lievi");
+    if (bv.level1.hasOmissions) reliabilityNotes.push("alcune domande sono state saltate");
+    if (bv.level1.hasRapid) reliabilityNotes.push("parte delle risposte è stata selezionata molto velocemente, forse con un po' di fretta o stanchezza");
+    if (bv.level1.hasLongstring) reliabilityNotes.push("ci sono state lunghe serie di risposte identiche una dietro l'altra");
+    if (bv.level1.hasInconsistency) reliabilityNotes.push("alcune domande molto simili tra loro hanno ricevuto risposte un po' in contrasto");
+    if (bv.level1.hasAcquiescence) {
+      reliabilityNotes.push(
+        bv.level1.acquiescenceDirection === "acquiescence"
+          ? "si nota una tendenza marcata a rispondere quasi sempre «vero» anche a frasi opposte"
+          : "si nota una tendenza marcata a rispondere quasi sempre «falso» anche a frasi opposte"
+      );
+    }
+    if (bv.level1.ctrlTotalErrors > 0) reliabilityNotes.push("qualche domanda di controllo dell'attenzione è sfuggita");
+    if (bv.level1.hasLateDeterioration || bv.level1.ctrlLateBreakdown) {
+      reliabilityNotes.push("nella seconda metà dei questionari più lunghi sembra essere subentrata un po' di stanchezza o fretta");
+    }
+    if (bv.level2.hasLateOverReporting) {
+      reliabilityNotes.push("nella seconda metà del questionario le risposte sono diventate sensibilmente più estreme rispetto alla prima parte");
+    }
+    if (bv.level2.status === "high" || bv.level2.status === "moderate") {
+      reliabilityNotes.push("sono state scelte molte affermazioni molto rare o estreme insieme, un segnale che può nascere sia da una sofferenza fortissima e dal bisogno urgente di essere ascoltati, sia dalla tendenza ad accentuare i propri sintomi");
+    }
+    if (bv.level2.crossContradictions.length > 0) {
+      reliabilityNotes.push("alcune risposte tra questionari diversi svolti nello stesso periodo appaiono in parte contrastanti");
+    }
+    if (bv.level3.imHigh) reliabilityNotes.push("emerge la tendenza a presentarsi sotto una luce molto ordinata e socialmente approvata, che a volte porta a minimizzare un po' le proprie difficoltà");
+    if (bv.level3.sdeHigh && !bv.level3.imHigh) reliabilityNotes.push("traspare un modo spontaneamente molto ottimista di guardare a sé stessi, che può far sembrare alcune fatiche più lievi");
+    if (bv.level3.externalMmpi && bv.level3.externalMmpi.underReportingLevel !== "none" && !bv.level3.imHigh && !bv.level3.sdeHigh) {
+      reliabilityNotes.push("anche nel referto specialistico esterno emerge una certa cautela difensiva nel raccontare le proprie difficoltà");
+    }
 
     const relP = reliabilityNotes.length === 0
-      ? "Quanto al modo in cui i questionari sono stati compilati, il quadro è molto solido: le risposte risultano date con calma, attenzione e buona coerenza dall'inizio alla fine. Questo significa che ciò che emerge rispecchia in modo credibile come la persona si sente e si vede."
-      : `Sul modo in cui i questionari sono stati compilati conviene tenere presente una piccola cautela: ${joinItalianList(reliabilityNotes)}. Questo non invalida automaticamente il racconto né significa che ci sia malafede, ma suggerisce di leggere i risultati come una traccia aperta da verificare a voce con calma.`;
-    c1Html.push(`<p>${escapeHtml(relP)}</p>`);
-    c1Md.push(relP);
+      ? "Quanto al modo in cui i questionari sono stati compilati, il quadro è molto solido: le risposte risultano date con calma, attenzione, equilibrio e buona coerenza dall'inizio alla fine. Questo significa che ciò che emerge rispecchia in modo credibile come la persona si sente e si vede."
+      : `Sul modo in cui i questionari sono stati compilati conviene tenere presente una cautela importante (${bv.overallBadge.toLowerCase()}): ${joinItalianList(reliabilityNotes)}. ${bv.plainSummary}`;
+    c1Html.push(
+      bv.overallProfile === "unreliable_noise" || bv.overallProfile === "overreporting_strong"
+        ? `<div class="auto-report-callout">${escapeHtml(relP)}</div>`
+        : `<p>${escapeHtml(relP)}</p>`
+    );
+    c1Md.push(
+      bv.overallProfile === "unreliable_noise" || bv.overallProfile === "overreporting_strong"
+        ? `> ${relP}`
+        : relP
+    );
     addChapter("1. Uno sguardo d'insieme: come sta andando e quanto sono affidabili le risposte", c1Html, c1Md);
 
     /* ----- 2. IL RACCONTO GIORNO PER GIORNO ----- */
@@ -8123,9 +9366,13 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       if (day.externals.length > 0) {
         const extTxt = day.externals.map((ext) => {
           const elev = (ext.scales || []).filter((sc) => sc.elevated).map((sc) => sc.name || sc.code);
+          const mmpiVal = evaluateExternalMmpiValidity(ext);
+          const valHint = mmpiVal && (mmpiVal.overReportingLevel === "high" || mmpiVal.overReportingLevel === "moderate" || mmpiVal.inconsistencyFlagged || mmpiVal.underReportingLevel !== "none")
+            ? ` (con una nota di cautela sugli indici di validità: ${mmpiVal.tag.toLowerCase()})`
+            : "";
           return elev.length > 0
-            ? `un referto specialistico esterno (${ext.code}) che evidenzia punti di attenzione su ${joinItalianList(elev.slice(0, 5))}`
-            : `un referto specialistico esterno (${ext.code}) senza scale particolarmente alterate`;
+            ? `un referto specialistico esterno (${ext.code}) che evidenzia punti di attenzione su ${joinItalianList(elev.slice(0, 5))}${valHint}`
+            : `un referto specialistico esterno (${ext.code}) senza scale particolarmente alterate${valHint}`;
         });
         addDayP(`In questa stessa data è stato inserito anche ${joinItalianList(extTxt)}.`);
       }
@@ -8141,6 +9388,10 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
       // 2E. Spiegazione semplice delle intersezioni intra-giornata
       const dayLinks = [];
+      const dayVal = evaluateBatteryValidity(day.sessions, day.externals);
+      if (dayVal.overallProfile === "overreporting_strong" || dayVal.overallProfile === "overreporting_caution") {
+        dayLinks.push("Nelle risposte di questa giornata compaiono diversi segnali di forte intensità o di scelta di affermazioni molto rare: conviene leggerli insieme a uno specialista distinguendo tra una fatica davvero intensa e la tendenza ad accentuare alcuni vissuti per farsi capire.");
+      }
       if (dayAcuteHeavy && dayHasTrait) {
         dayLinks.push("Quando una persona sta attraversando una fase di forte tristezza, ansia o stress, è del tutto naturale vedersi in modo più duro e fragile del solito. Per questo alcuni aspetti del carattere emersi oggi potrebbero sembrare più pesanti di come sono nei periodi tranquilli: conviene ricontrollarli quando il momento acuto sarà passato.");
       }
@@ -8473,50 +9724,29 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       });
     }
 
-    // Validità psicometrica complessiva
-    const valIssues = [];
-    let bidrImHigh = null;
-    let bidrSdeHigh = null;
-    let ctrlErrors = null;
-    let pid5OrsFlag = null;
-    let pid5IncFlag = null;
-    sortedSessionsAsc.forEach((s) => {
-      const v = s.validity || {};
-      if (v.completionPct < 85) valIssues.push(`${s.instrumentCode} (${s.date}): completezza ridotta (${v.completionPct}%, ${v.omissions} omissioni).`);
-      if (v.rapidFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): quota elevata di risposte rapide normalizzate (${v.rapidPct}%, mediana ${v.medianLatencySec ?? "—"} s).`);
-      if (v.longstringApplicable && v.longstringFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): sequenza ripetitiva (longstring = ${v.maxStraightRun}).`);
-      if (v.coherence && v.coherence.polarityFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): incoerenza di polarità intra-scala (${v.coherence.polarityDetail || "flag attivo"}, Δ=${v.coherence.polarityMeanNormDiff}).`);
-      if (v.coherence && v.coherence.evenOddFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): bassa coerenza Even-Odd (r_EO = ${v.coherence.evenOddR}).`);
-      if (s.instrumentCode === "CTRL-INF") {
-        const err = getDomain(s, "ERR");
-        if (err && err.indexValue > 0) ctrlErrors = { date: s.date, score: err.indexValue, status: err.status };
-      }
-      if (s.instrumentCode === "BIDR-16") {
-        const im = getDomain(s, "IM");
-        const sde = getDomain(s, "SDE");
-        if (im && im.elevated) bidrImHigh = { date: s.date, val: im.indexValue };
-        if (sde && sde.elevated) bidrSdeHigh = { date: s.date, val: sde.indexValue };
-      }
-      if (s.instrumentCode === "PID-5") {
-        const ex = computePid5ValidityExtras(s);
-        if (ex && ex.officialORS && ex.officialORS.flagged) pid5OrsFlag = { date: s.date, score: ex.officialORS.score, total: ex.officialORS.total };
-        if (ex && ex.officialINC && ex.officialINC.flagged) pid5IncFlag = { date: s.date, score: ex.officialINC.score, max: ex.officialINC.maxScore };
-      }
-    });
-    if (ctrlErrors) valIssues.push(`CTRL-INF (${ctrlErrors.date}): ${ctrlErrors.score}/6 errori attentivi/di infrequenza (${ctrlErrors.status}).`);
-    if (pid5OrsFlag) valIssues.push(`PID-5-ORS ufficiale (${pid5OrsFlag.date}): ${pid5OrsFlag.score}/${pid5OrsFlag.total} (≥ 3 · indicatore empirico di possibile sovra-segnalazione).`);
-    if (pid5IncFlag) valIssues.push(`PID-5-INC ufficiale (${pid5IncFlag.date}): ${pid5IncFlag.score}/${pid5IncFlag.max} (≥ 17 · indicatore empirico di risposta incoerente/casuale).`);
-    if (bidrImHigh) valIssues.push(`BIDR-16 Gestione dell'Impressione elevata (${bidrImHigh.date}, IM = ${bidrImHigh.val}): possibile presentazione socialmente desiderabile o attenuazione difensiva dei sintomi/tratti.`);
-    if (bidrSdeHigh) valIssues.push(`BIDR-16 Autoinganno Positivo elevato (${bidrSdeHigh.date}, SDE = ${bidrSdeHigh.val}): tendenza stabile a una visione iper-positiva di sé (analogo concettuale scala K).`);
+    // Validità psicometrica complessiva (motore unificato a 4 livelli)
+    const bv = evaluateBatteryValidity(sortedSessionsAsc, activeExternal);
+    const valIssues = bv.allIssues;
 
-    if (valIssues.length === 0) {
-      const okVal = "Qualità e validità della compilazione: tutti i protocolli risultano psicometricamente fruibili (nessun flag critico di velocità, sequenze ripetitive, incoerenza interna o controllo attentivo).";
+    if (bv.overallProfile === "valid") {
+      const okVal = `Validità psicometrica (4 livelli — ${bv.overallBadge}): ${bv.technicalSummary}`;
       ch1Html.push(`<p>${escapeHtml(okVal)}</p>`);
       ch1Md.push(`- ${okVal}`);
     } else {
-      ch1Html.push(`<p><strong>Indicatori di cautela sulla validità (${valIssues.length}):</strong></p><ul class="auto-report-list">${valIssues.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`);
-      ch1Md.push(`- **Indicatori di cautela sulla validità (${valIssues.length}):**`);
-      valIssues.forEach((x) => ch1Md.push(`  - ${x}`));
+      const isCrit = bv.overallProfile === "unreliable_noise" || bv.overallProfile === "overreporting_strong";
+      const synthLine = `Sintesi validità a 4 livelli [${bv.overallBadge}]: ${bv.technicalSummary}`;
+      ch1Html.push(
+        isCrit
+          ? `<div class="auto-report-callout"><strong>${escapeHtml(synthLine)}</strong></div>`
+          : `<p><strong>${escapeHtml(synthLine)}</strong></p>`
+      );
+      ch1Md.push(isCrit ? `- **${synthLine}**` : `- **${synthLine}**`);
+
+      if (valIssues.length > 0) {
+        ch1Html.push(`<p><strong>Indicatori di cautela rilevati (${valIssues.length}):</strong></p><ul class="auto-report-list">${valIssues.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`);
+        ch1Md.push(`- **Indicatori di cautela rilevati (${valIssues.length}):**`);
+        valIssues.forEach((x) => ch1Md.push(`  - ${x}`));
+      }
     }
     pushChapter("I. Quadro Generale, Sicurezza Attuale e Validità Psicometrica", ch1Html, ch1Md);
 
@@ -8739,7 +9969,9 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       if (day.externals.length > 0) {
         const extLines = day.externals.map((ext) => {
           const elev = (ext.scales || []).filter((sc) => sc.elevated).map((sc) => `${sc.code}=${sc.value}`);
-          return `${ext.code} (${ext.context || "referto esterno"}): ${ext.scales.length} scale trascritte; ${elev.length ? `scale sopra soglia: ${elev.join(", ")}` : "nessuna scala sopra soglia"}.`;
+          const mmpiVal = evaluateExternalMmpiValidity(ext);
+          const valSuffix = mmpiVal && mmpiVal.applicable ? ` · Validità MMPI-2: ${mmpiVal.summaryShort}` : "";
+          return `${ext.code} (${ext.context || "referto esterno"}): ${ext.scales.length} scale trascritte; ${elev.length ? `scale sopra soglia: ${elev.join(", ")}` : "nessuna scala sopra soglia"}${valSuffix}.`;
         });
         dayNotesHtml.push(`<p><strong>Profili esterni (MMPI / MCMI):</strong></p><ul class="auto-report-list">${extLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`);
         dayNotesMd.push("- **Profili esterni (MMPI / MCMI):**");
@@ -8760,6 +9992,12 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
       // 2.6 Intersezioni cliniche intra-giornata (regole deterministiche)
       const dayIntersections = [];
+      const dayValTech = evaluateBatteryValidity(day.sessions, day.externals);
+      if (dayValTech.overallProfile === "overreporting_strong" || dayValTech.overallProfile === "overreporting_caution") {
+        dayIntersections.push(`Sovra-segnalazione / amplificazione rilevata in giornata (${dayValTech.overallBadge}): ${dayValTech.clinicalGuidance}`);
+      } else if (dayValTech.overallProfile === "unreliable_noise") {
+        dayIntersections.push(`Cautela di validità (Livello 1 · Rumore/Incoerenza): i protocolli odierni presentano segnali critici di compilazione disattenta o incoerente; verificare prima di interpretare le elevazioni cliniche.`);
+      }
       if (dayAcuteModerateOrSevere && dayHasTraitProfile) {
         dayIntersections.push("Contaminazione Stato → Tratto nella stessa giornata: il carico sintomatico acuto moderato/grave può amplificare artificialmente i punteggi di tratto (PID-5, LPFS-BF 2.0, Nevroticismo Big Five) rilevati oggi.");
       }
@@ -8888,8 +10126,11 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     // 3.3 Incrocio DSM-5 AMPD Criterio A x Criterio B
     const ampd = computeAMPDConvergence(latestPid5, latestLpfs);
     if (ampd) {
-      if (distress && distress.freezeAMPD) {
-        crossFindings.push(`Incrocio DSM-5 AMPD (Criterio A × Criterio B) SOSPESO per contaminazione stato/tratto: ${distress.message} Ripetere PID-5 e LPFS-BF 2.0 a episodio acuto risolto.`);
+      const ampdSuspReasons = [];
+      if (distress && distress.freezeAMPD) ampdSuspReasons.push(`contaminazione stato/tratto (${distress.message})`);
+      if (bv && bv.freezeAMPD) ampdSuspReasons.push(`validità psicometrica (${bv.overallBadge})`);
+      if (ampdSuspReasons.length > 0) {
+        crossFindings.push(`Incrocio DSM-5 AMPD (Criterio A × Criterio B) SOSPESO per cautela metodologica: ${ampdSuspReasons.join(" + ")}. Verificare la validità e ripetere PID-5 / LPFS-BF 2.0 in condizioni stabili.`);
       } else {
         const met = ampd.rows.filter((r) => r.elevated);
         if (met.length > 0) {
@@ -8971,7 +10212,13 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     /* ----- CAPITOLO VI: Checklist Operativa per il Colloquio & Disclaimer ----- */
     const checklist = [];
     if (emEval.active) checklist.push(`Priorità sicurezza: approfondire subito la segnalazione attiva su ${emEval.active.instrumentCode} (${emEval.active.date}).`);
-    if (valIssues.length > 0) checklist.push("Verificare insieme al soggetto i flag di validità/stile di risposta (velocità, coerenza, controlli attentivi, BIDR-16 o chiavi PID-5-ORS/INC) prima di interpretare i punteggi.");
+    if (bv.overallProfile === "unreliable_noise") {
+      checklist.push("Priorità validità (Liv. 1): chiarire con il soggetto l'eventuale fatica, fretta o incomprensione degli item e valutare la ripetizione dei moduli rumorosi prima di interpretare i punteggi.");
+    } else if (bv.overallProfile === "overreporting_strong" || bv.overallProfile === "overreporting_caution") {
+      checklist.push(`Priorità validità (${bv.overallBadge}): approfondire in colloquio gli item rari selezionati (PID-5-ORS / estremizzazione / stacco 2ª metà) per distinguere enfatizzazione strumentale, cry for help e crisi acuta grave.`);
+    } else if (valIssues.length > 0) {
+      checklist.push("Verificare insieme al soggetto i flag di validità/stile di risposta (velocità, coerenza, polarità/acquiescenza, controlli attentivi, BIDR-16 o chiavi PID-5-ORS/INC) prima di interpretare i punteggi.");
+    }
     if (distress && distress.freezeAMPD) checklist.push("Pianificare una rivalutazione dei tratti strutturali (PID-5 / LPFS-BF 2.0) dopo la riduzione dello stato acuto per separare stabilmente stato e tratto.");
     const pclLatest = latestByCode.get("PCL-5");
     if (pclLatest && (!pclLatest.anchor || pclLatest.anchor.criterionA !== "specific_event")) {
@@ -9237,7 +10484,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const activeMaterials = getActiveMaterials();
     const lines = [];
 
-    lines.push("# DeCOSPT v2.6.2 — Dossier di Valutazione Strutturato");
+    lines.push("# DeCOSPT v2.7.0 — Dossier di Valutazione Strutturato");
     lines.push("");
     lines.push(`- **Soggetto:** ${state.activeSubject}`);
     lines.push(`- **Norme Big Five attive:** ${(IPIP120_NORMS[getActiveIpipNormKey()] || IPIP120_NORMS.ADULT_ALL).label}`);
@@ -9282,8 +10529,14 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       lines.push("");
     }
 
-    lines.push("## 1. Riepilogo Somministrazioni e Validità Completa");
+    lines.push("## 1. Riepilogo Somministrazioni e Validità Completa (Gerarchia a 4 Livelli)");
     lines.push("");
+    const bvMd = evaluateBatteryValidity(activeSessions, activeExternal);
+    if (bvMd.hasData) {
+      lines.push(`- **Esito Sinottico Validità:** **${bvMd.overallBadge}** — ${bvMd.technicalSummary}`);
+      lines.push(`- **Indicazione operativa colloquio:** ${bvMd.clinicalGuidance}`);
+      lines.push("");
+    }
     if (activeSessions.length === 0 && activeExternal.length === 0) {
       lines.push("_Nessun protocollo registrato._");
     } else {
@@ -9301,7 +10554,8 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         );
       });
       activeExternal.forEach((e) => {
-        lines.push(`| ${e.date} | ${e.code} | Esterno | ${e.context} | ${e.scales.length} sc. | — | — | — | — | — | Referto |`);
+        const mmpiVal = evaluateExternalMmpiValidity(e);
+        lines.push(`| ${e.date} | ${e.code} | Esterno | ${e.context} | ${e.scales.length} sc. | — | — | — | — | — | ${mmpiVal ? mmpiVal.summaryShort : "Referto"} |`);
       });
 
       const notes = [];
@@ -9312,11 +10566,26 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         const extras = computePid5ValidityExtras(s);
         if (extras) {
           if (extras.officialORS) {
-            notes.push(`- **PID-5-ORS ufficiale (${s.date}):** ${extras.officialORS.score}/${extras.officialORS.total} (soglia ≥ 3 · ${extras.officialORS.flagged ? "Flag sovra-segnalazione" : "OK"}).`);
+            const o = extras.officialORS;
+            notes.push(`- **PID-5-ORS (${s.date}, analogo F):** ${o.score}/${o.total} (1ª metà ${o.firstHalfScore}/${o.firstHalfTotal} · 2ª metà ${o.secondHalfScore}/${o.secondHalfTotal} · soglia ≥ 3 · ${o.flagged ? "Flag sovra-segnalazione" : "OK"}).`);
+          }
+          if (extras.extremization) {
+            const ex = extras.extremization;
+            notes.push(`- **Estremizzazione PID-5 (${s.date}):** ${ex.maxScorePct}% risposte =3 (${ex.elevatedDomainsCount}/${ex.totalDomains} domini e ${ex.elevatedFacetsCount}/${ex.totalFacets} faccette ≥ T 65 · ${ex.flagged ? "Flag pervasività" : "OK"}).`);
           }
           if (extras.officialINC) {
-            notes.push(`- **PID-5-INC ufficiale (${s.date}):** ${extras.officialINC.score}/${extras.officialINC.maxScore} (soglia ≥ 17 · ${extras.officialINC.flagged ? "Flag incoerenza" : "OK"}).`);
+            notes.push(`- **PID-5-INC (${s.date}, analogo VRIN):** ${extras.officialINC.score}/${extras.officialINC.maxScore} (soglia ≥ 17 · ${extras.officialINC.flagged ? "Flag incoerenza" : "OK"}).`);
           }
+        }
+        const hs = computeHalfSplitValidity(s);
+        if (hs) {
+          notes.push(`- **Tenuta 1ª/2ª metà ${s.instrumentCode} (${s.date}, analogo Fb):** ${hs.label} (${hs.detail}).`);
+        }
+      });
+      activeExternal.forEach((e) => {
+        const mmpiVal = evaluateExternalMmpiValidity(e);
+        if (mmpiVal && mmpiVal.applicable) {
+          notes.push(`- **Validità MMPI-2 esterno (${e.date}):** ${mmpiVal.summaryShort}.`);
         }
       });
       if (notes.length > 0) {
@@ -9372,8 +10641,11 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       lines.push("");
       lines.push(`_${ampd.lpfsText} Valutazione puramente dimensionale, non diagnostica._`);
       lines.push("");
-      if (distress && distress.freezeAMPD) {
-        lines.push(`> **IPOTESI AMPD SOSPESE PER STATO ACUTO:** ${distress.message} Ripetere PID-5 e LPFS-BF 2.0 a episodio risolto.`);
+      const mdAmpdFreeze = [];
+      if (distress && distress.freezeAMPD) mdAmpdFreeze.push(`Stato acuto: ${distress.message}`);
+      if (bvMd && bvMd.freezeAMPD) mdAmpdFreeze.push(`Validità (${bvMd.overallBadge}): ${bvMd.technicalSummary}`);
+      if (mdAmpdFreeze.length > 0) {
+        lines.push(`> **IPOTESI AMPD SOSPESE PER CAUTELA METODOLOGICA:** ${mdAmpdFreeze.join(" · ")}`);
         lines.push("");
       } else {
         lines.push("| Profilo AMPD | Regola politetica DSM-5 | Faccette T≥65 | Esito Criterio B | Faccette elevate |");
@@ -9438,7 +10710,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     lines.push("");
     lines.push("---");
-    lines.push("_Documento generato localmente con DeCOSPT v2.6.2. Non costituisce diagnosi clinica né sostituisce la valutazione di uno psicologo abilitato o medico psichiatra._");
+    lines.push("_Documento generato localmente con DeCOSPT v2.7.0. Non costituisce diagnosi clinica né sostituisce la valutazione di uno psicologo abilitato o medico psichiatra._");
     return lines.join("\n");
   }
 
@@ -9518,19 +10790,25 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       `
       : "";
 
+    const batteryValPrint = evaluateBatteryValidity(activeSessions, activeExternal);
+    const printAmpdFreezeReasons = [];
+    if (distress && distress.freezeAMPD) printAmpdFreezeReasons.push(`Stato acuto: ${distress.message}`);
+    if (batteryValPrint && batteryValPrint.freezeAMPD) printAmpdFreezeReasons.push(`Validità (${batteryValPrint.overallBadge}): ${batteryValPrint.technicalSummary}`);
+    const printFreezeActive = printAmpdFreezeReasons.length > 0;
+
     const pid5Sessions = activeSessions.filter((s) => s.instrumentCode === "PID-5").sort((a, b) => b.date.localeCompare(a.date));
     const lpfsSessions = activeSessions.filter((s) => s.instrumentCode === "LPFS-BF 2.0").sort((a, b) => b.date.localeCompare(a.date));
     const ampd = computeAMPDConvergence(pid5Sessions[0] || null, lpfsSessions[0] || null);
     const ampdHtml = ampd
-      ? (distress && distress.freezeAMPD && !state.ampdOverrideUnlocked
+      ? (printFreezeActive && !state.ampdOverrideUnlocked
           ? `
             <h3>Convergenza Dimensionale DSM-5 AMPD (Regole Politetiche Criterio B)</h3>
-            <div class="method-alert"><strong>Ipotesi AMPD sospese per stato acuto:</strong> ${escapeHtml(distress.message)} Ripetere PID-5 e LPFS-BF 2.0 a episodio risolto.</div>
+            <div class="method-alert"><strong>Ipotesi AMPD sospese per cautela metodologica:</strong> ${escapeHtml(printAmpdFreezeReasons.join(" · "))}</div>
           `
           : `
             <h3>Convergenza Dimensionale DSM-5 AMPD (Regole Politetiche Criterio B)</h3>
             <p class="meta-caption">${escapeHtml(ampd.lpfsText)} Ipotesi dimensionale non diagnostica.</p>
-            ${distress && distress.freezeAMPD ? `<div class="method-alert"><strong>Avvertenza stato/tratto:</strong> punteggi calcolati in presenza di stato acuto moderato/grave; ripetere a episodio risolto.</div>` : ""}
+            ${printFreezeActive ? `<div class="method-alert"><strong>Avvertenza metodologica:</strong> punteggi calcolati sotto cautela (${escapeHtml(printAmpdFreezeReasons.join(" · "))}).</div>` : ""}
             <table class="clinical-table">
               <thead><tr><th>Profilo AMPD</th><th>Regola politetica DSM-5</th><th class="num">Faccette T≥65</th><th>Esito Criterio B</th><th>Faccette elevate</th></tr></thead>
               <tbody>
@@ -9697,12 +10975,14 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     target.innerHTML = `
       <div class="section-header">
-        <h2>Rapporto Psicometrico — DeCOSPT v2.6.2</h2>
+        <h2>Rapporto Psicometrico — DeCOSPT v2.7.0</h2>
         <span class="meta-caption">Soggetto: ${escapeHtml(state.activeSubject)} · Generato il ${todayISO()} · Uso documentale non diagnostico</span>
       </div>
       ${emSession ? renderEmergencyBannerHtml(`${emSession.date} · ${emSession.clinicalSummary}`, getSessionEmergencyLevel(emSession)) : ""}
       ${renderResolvedHistoryHtml(emEval.resolvedHistory)}
       ${distress ? `<div class="method-alert"><strong>Avviso contaminazione stato/tratto:</strong> ${escapeHtml(distress.message)}</div>` : ""}
+      ${renderValidityAlertBannerHtml(batteryValPrint)}
+      ${renderValidityDashboardHtml(batteryValPrint)}
       ${autoRepPrintHtml}
       ${rciHtml}
       ${renderTierTable("A. Stato Acuto e Sintomi Recenti (7–28 giorni)", buckets.state)}
@@ -9917,6 +11197,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const orsItems = parseOrsInput(document.getElementById("input-pid5-ors-keys").value);
       const incPairs = parseIncInput(document.getElementById("input-pid5-inc-keys").value);
       state.pid5CustomKeys = { orsItems, incPairs };
+      state.pid5KeysDisabledByUser = orsItems.length === 0 && incPairs.length === 0;
       saveArchive();
       refreshAllViews();
       showNotice(`Chiavi PID-5 salvate: ORS (${orsItems.length} item), INC (${incPairs.length} coppie).`);
@@ -9925,21 +11206,20 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const loadAcademicKeysBtn = document.getElementById("btn-load-academic-pid5-keys");
     if (loadAcademicKeysBtn) {
       loadAcademicKeysBtn.addEventListener("click", () => {
-        state.pid5CustomKeys = {
-          orsItems: [...VERIFIED_ACADEMIC_PID5_KEYS.orsItems],
-          incPairs: VERIFIED_ACADEMIC_PID5_KEYS.incPairs.map((p) => ({ a: p.a, b: p.b }))
-        };
+        state.pid5CustomKeys = getDefaultPid5Keys();
+        state.pid5KeysDisabledByUser = false;
         saveArchive();
         refreshAllViews();
-        showNotice("Caricate chiavi accademiche verificate: PID-5-ORS (Sellbom 2018 · 10 item) e PID-5-INC (Keeley 2016 · 20 coppie).");
+        showNotice("Ripristinate chiavi accademiche verificate: PID-5-ORS (Sellbom 2018 · 10 item) e PID-5-INC (Keeley 2016 · 20 coppie).");
       });
     }
 
     document.getElementById("btn-clear-pid5-keys").addEventListener("click", () => {
       state.pid5CustomKeys = { orsItems: [], incPairs: [] };
+      state.pid5KeysDisabledByUser = true;
       saveArchive();
       refreshAllViews();
-      showNotice("Chiavi PID-5 proprietarie rimosse (attive coerenza intra-scala e r_EO).");
+      showNotice("Chiavi PID-5 ORS/INC disattivate (restano attivi estremizzazione, tenuta 1ª/2ª metà, polarità e r_EO).");
     });
 
     document.querySelectorAll(".comp-pill").forEach((btn) => {
@@ -10522,7 +11802,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const attachmentsData = await collectAttachmentsData(mats);
       const payload = {
         application: "DeCOSPT",
-        version: "2.5",
+        version: "2.7",
         subject: state.activeSubject,
         exportedAt: new Date().toISOString(),
         sessions: getActiveSessions(),
@@ -10540,9 +11820,10 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const attachmentsData = await collectAttachmentsData(state.materials);
       const payload = {
         application: "DeCOSPT",
-        version: "2.5",
+        version: "2.7",
         subjects: state.subjects,
         pid5CustomKeys: state.pid5CustomKeys,
+        pid5KeysDisabledByUser: state.pid5KeysDisabledByUser,
         exportedAt: new Date().toISOString(),
         sessions: state.sessions,
         externalProfiles: state.externalProfiles,
@@ -10639,11 +11920,17 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           let restoredFiles = 0;
           const fallbackSubj = parsed.subject || state.activeSubject || DEFAULT_SUBJECT;
           if (Array.isArray(parsed.subjects)) parsed.subjects.forEach(ensureSubjectExists);
-          if (parsed.pid5CustomKeys && typeof parsed.pid5CustomKeys === "object") {
-            state.pid5CustomKeys = {
-              orsItems: Array.isArray(parsed.pid5CustomKeys.orsItems) ? parsed.pid5CustomKeys.orsItems : state.pid5CustomKeys.orsItems,
-              incPairs: Array.isArray(parsed.pid5CustomKeys.incPairs) ? parsed.pid5CustomKeys.incPairs : state.pid5CustomKeys.incPairs
-            };
+          if (typeof parsed.pid5KeysDisabledByUser === "boolean") {
+            state.pid5KeysDisabledByUser = parsed.pid5KeysDisabledByUser;
+          }
+          if (state.pid5KeysDisabledByUser) {
+            state.pid5CustomKeys = { orsItems: [], incPairs: [] };
+          } else if (parsed.pid5CustomKeys && typeof parsed.pid5CustomKeys === "object") {
+            const impOrs = Array.isArray(parsed.pid5CustomKeys.orsItems) ? parsed.pid5CustomKeys.orsItems : [];
+            const impInc = Array.isArray(parsed.pid5CustomKeys.incPairs) ? parsed.pid5CustomKeys.incPairs : [];
+            if (impOrs.length > 0 || impInc.length > 0) {
+              state.pid5CustomKeys = { orsItems: impOrs, incPairs: impInc };
+            }
           }
           if (Array.isArray(parsed.sessions)) {
             const normalized = parsed.sessions.map((s) => {
@@ -10698,7 +11985,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           saveArchive();
           refreshAllViews();
           const filesMsg = restoredFiles > 0 ? `, ${restoredFiles} allegati ripristinati` : "";
-          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x–v2.6.2).`);
+          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x–v2.7.0).`);
         } catch (err) {
           showNotice("File archivio non valido.");
         }
