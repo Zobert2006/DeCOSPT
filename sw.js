@@ -1,4 +1,4 @@
-const CACHE_NAME = "decospt-v2.6.1-cache-1";
+const CACHE_NAME = "decospt-v2.6.2-cache-1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
