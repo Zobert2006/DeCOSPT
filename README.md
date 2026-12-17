@@ -42,7 +42,7 @@ Fotografano il momento presente e sono pensati per essere ripetuti a distanza di
 
 ### 3. Screening Mirati *(aree specifiche, facoltativi)*
 Questionari brevi ad alta sensibilità utili per raccogliere segnali preliminari su temi specifici da approfondire eventualmente in sede clinica.
-- **MDQ** *(15 domande)* — Episodi di umore elevato / spettro bipolare.
+- **MDQ** *(15 domande con ramificazione sugli item 14–15 e ancoraggio temporale pre-blocco)* — Episodi di umore elevato / spettro bipolare.
 - **PQ-16** *(16 domande + scala di Distress 0–3 condizionale per ogni item «Vero»)* — Esperienze percettive o convinzioni insolite con valutazione del disagio associato (Ising et al., 2012).
 - **PCL-5** *(20 domande)* — Sintomi legati a eventi traumatici (PTSD), con regola di positività di cluster DSM-5 (conteggio item ≥ 2) e ancoraggio al Criterio A.
 - **DES-II** *(28 domande)* — Frequenza di esperienze dissociative (con fascia normativa < 15 e nota metodologica sul Taxon DES-T).
@@ -59,7 +59,7 @@ Questionari brevi ad alta sensibilità utili per raccogliere segnali preliminari
 L'applicazione è divisa in **5 sezioni** semplici da seguire:
 
 1. **Somministrazione**  
-   Di default si apre in **Somministrazione semplificata** (stile MMPI / MCMI): rispondi alle domande in un flusso continuo senza vedere nomi o sigle dei singoli questionari, con salvataggio automatico ad ogni risposta per mettere in pausa e riprendere quando vuoi. Con la spunta **Visualizzazione dettagliata (singoli test)** puoi tornare in qualsiasi momento alla vista classica per scegliere un singolo modulo alla volta. Puoi inoltre attivare la **Modalità Blind** e gestire più profili separati sullo stesso dispositivo.
+   Di default si apre in **Somministrazione semplificata** sul **Nucleo base (Tratto + Stato)** — evitando di lanciare contemporaneamente tutti i 10 screener mirati — in un percorso sequenziale continuo che preserva la scala e l'orizzonte temporale di ciascun modulo, integra in modo distribuito gli item di controllo attentivo (`CTRL-INF`) dentro il `PID-5` e salva automaticamente ogni risposta per mettere in pausa e riprendere quando vuoi. Con la spunta **Visualizzazione dettagliata (singoli test)** puoi tornare in qualsiasi momento alla vista classica per scegliere un singolo modulo alla volta. Puoi inoltre attivare la **Modalità Blind** e gestire più profili separati sullo stesso dispositivo.
 2. **Profili**  
    Appena completi un questionario, DeCOSPT calcola automaticamente i punteggi, li mostra con grafici puliti e affianca alcuni indicatori di qualità della compilazione (come coerenza interna, controlli attentivi e tempi di risposta).
 3. **Comparazione**  
