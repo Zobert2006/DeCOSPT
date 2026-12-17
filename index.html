@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>DeCOSPT v2.5.1 — Protocollo di Valutazione Locale</title>
+  <title>DeCOSPT v2.6.0 — Protocollo di Valutazione Locale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -917,6 +917,207 @@ table.clinical-table .code {
   border: 1px solid var(--rule);
   padding: 0.12rem 0.45rem;
   color: var(--ink-muted);
+}
+
+/* Report Automatico Integrato (Deterministico · Giorno per Giorno) */
+.auto-report-panel {
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  margin: 1rem 0 1.5rem;
+}
+
+.auto-report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-subtle);
+}
+
+.auto-report-toolbar h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+}
+
+.auto-report-body {
+  padding: 1.15rem 1.3rem 1.35rem;
+}
+
+.auto-report-chapter {
+  margin: 0 0 1.35rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.auto-report-chapter:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.auto-report-chapter h4 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.auto-report-chapter p {
+  margin: 0 0 0.55rem;
+  font-size: 0.94rem;
+  line-height: 1.58;
+}
+
+.auto-report-list {
+  margin: 0.35rem 0 0.6rem;
+  padding-left: 1.2rem;
+}
+
+.auto-report-list li {
+  margin-bottom: 0.32rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.auto-report-day {
+  border: 1px solid var(--rule);
+  background: var(--surface-subtle);
+  padding: 0.9rem 1.05rem;
+  margin-bottom: 0.95rem;
+  page-break-inside: avoid;
+}
+
+.auto-report-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.auto-report-day-date {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.auto-report-day-tags {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.auto-report-callout {
+  border-left: 2.5px solid var(--ink);
+  background: var(--bg);
+  padding: 0.5rem 0.75rem;
+  margin: 0.45rem 0;
+  font-size: 0.9rem;
+}
+
+.auto-report-norm-box {
+  border: 1px solid var(--rule);
+  background: var(--surface-subtle);
+  padding: 0.75rem 0.95rem;
+  margin: 0.65rem 0 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* Allegati incorporati nel Report PDF stampabile */
+.print-att-section {
+  margin-top: 1.1rem;
+}
+
+.print-att-embed {
+  border: 1px solid var(--rule);
+  margin: 0.75rem 0 1.15rem;
+  background: #ffffff;
+}
+
+.print-att-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.print-att-md {
+  padding: 0.8rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.print-att-md h1, .print-att-md h2, .print-att-md h3, .print-att-md h4 {
+  margin: 0.65rem 0 0.35rem;
+  font-family: var(--font-display);
+}
+
+.print-att-md pre,
+.print-att-json,
+.print-att-text {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  background: #fafafa;
+}
+
+.print-pdf-pages {
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.print-pdf-page,
+.print-img-figure {
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--rule-light);
+  background: #ffffff;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.print-pdf-page figcaption,
+.print-img-figure figcaption {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.print-pdf-page img,
+.print-img-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #e5e5e5;
+}
+
+.print-att-fallback {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  font-style: italic;
 }
 
 /* File Preview Modal */
@@ -1930,6 +2131,60 @@ details.clean-details.tracker-details > summary strong {
     padding: 8pt 0 0;
     font-size: 8.5pt;
   }
+
+  .auto-report-panel {
+    border: 1pt solid #999999;
+    margin: 8pt 0 14pt;
+  }
+
+  .auto-report-day {
+    border: 0.75pt solid #bbbbbb;
+    background: #ffffff;
+    page-break-inside: auto;
+    margin-bottom: 10pt;
+  }
+
+  .auto-report-day-head {
+    page-break-after: avoid;
+  }
+
+  .print-att-embed {
+    border: 0.75pt solid #aaaaaa;
+    page-break-inside: auto;
+  }
+
+  .print-att-head {
+    background: #f5f5f5;
+    page-break-after: avoid;
+  }
+
+  .print-att-json,
+  .print-att-text {
+    font-size: 7.5pt;
+    line-height: 1.32;
+    background: #ffffff;
+  }
+
+  .print-pdf-page,
+  .print-img-figure {
+    border: none;
+    padding: 2pt 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-pdf-page img {
+    max-height: 235mm;
+    width: auto;
+    max-width: 100%;
+    border: 0.5pt solid #cccccc;
+  }
+
+  .print-img-figure img {
+    max-height: 220mm;
+    width: auto;
+    max-width: 100%;
+  }
 }
 
   </style>
@@ -1939,7 +2194,7 @@ details.clean-details.tracker-details > summary strong {
     <div class="header-inner">
       <div class="brand">
         <h1 class="brand-title">DeCOSPT</h1>
-        <p class="brand-subtitle">Derivated and Complete Open Source Personality Test · v2.5.1</p>
+        <p class="brand-subtitle">Derivated and Complete Open Source Personality Test · v2.6.0</p>
       </div>
       <nav class="primary-nav" aria-label="Sezioni">
         <button class="nav-btn is-active" data-view="somministrazione">Somministrazione</button>
@@ -1986,6 +2241,7 @@ details.clean-details.tracker-details > summary strong {
       </div>
       <div class="btn-group">
         <button id="btn-save-pid5-keys" class="btn btn-primary btn-xs" type="button">Salva e ricalcola</button>
+        <button id="btn-load-academic-pid5-keys" class="btn btn-xs" type="button" title="Precompila le 10 voci PID-5-ORS (Sellbom et al., 2018) e le 20 coppie PID-5-INC (Keeley et al., 2016) verificate 1:1 sul PDF ufficiale APA DSM-5-TR">Carica chiavi verificate (Keeley 2016 · Sellbom 2018)</button>
         <button id="btn-clear-pid5-keys" class="btn btn-quiet btn-xs" type="button">Ripristina predefiniti</button>
         <button id="btn-close-keys-drawer" class="btn btn-quiet btn-xs" type="button">Chiudi</button>
       </div>
@@ -2263,6 +2519,7 @@ details.clean-details.tracker-details > summary strong {
       <div id="comparison-content" class="hidden">
         <div class="comp-filter-bar no-print" role="tablist" aria-label="Filtro sezioni comparazione">
           <button class="comp-pill is-active" data-comp-filter="all" type="button">Tutto</button>
+          <button class="comp-pill" data-comp-filter="autoreport" type="button">Report Automatico</button>
           <button class="comp-pill" data-comp-filter="state" type="button">Stato (7–28 gg)</button>
           <button class="comp-pill" data-comp-filter="trait" type="button">Tratti HiTOP</button>
           <button class="comp-pill" data-comp-filter="ampd" type="button">AMPD</button>
@@ -2273,6 +2530,8 @@ details.clean-details.tracker-details > summary strong {
 
         <div id="comparison-emergency-alert"></div>
         <div id="comparison-distress-alert"></div>
+
+        <div id="comparison-autoreport-block" data-comp-block="autoreport"></div>
 
         <div id="comparison-validity-block" data-comp-block="validity">
           <details class="clean-details" open>
@@ -2549,7 +2808,7 @@ details.clean-details.tracker-details > summary strong {
         <div class="export-card">
           <div>
             <h4>Dossier strutturato (Markdown)</h4>
-            <p>Documento autosufficiente con validità completa, latenze, ancoraggi PCL-5/MDQ, quadro HiTOP, convergenza AMPD e RCI longitudinale.</p>
+            <p>Documento autosufficiente con Relazione Automatica giorno per giorno (rule-based, senza AI), riferimenti normativi italiani Open Access, validità, HiTOP, AMPD e RCI.</p>
           </div>
           <button id="btn-export-md" class="btn btn-primary" type="button">Scarica Markdown</button>
         </div>
@@ -2557,7 +2816,15 @@ details.clean-details.tracker-details > summary strong {
         <div class="export-card">
           <div>
             <h4>Documento di stampa / PDF</h4>
-            <p>Impaginazione clinica monocromatica con profili grafici, tabelle HiTOP, validità completa, RCI e materiali.</p>
+            <p>Impaginazione clinica monocromatica con Relazione Automatica integrata, profili grafici, tabelle HiTOP, riferimenti italiani, RCI e contenuto degli allegati Materiali.</p>
+            <label class="inline-check export-inline-opt">
+              <input id="chk-print-include-report" type="checkbox" checked>
+              <span>Includi Relazione Automatica (giorno per giorno)</span>
+            </label>
+            <label class="inline-check export-inline-opt">
+              <input id="chk-print-include-attachments" type="checkbox" checked>
+              <span>Incorpora allegati Materiali (PDF, Markdown, JSON, immagini)</span>
+            </label>
           </div>
           <button id="btn-print-pdf" class="btn" type="button">Stampa / Salva PDF</button>
         </div>
@@ -2565,7 +2832,7 @@ details.clean-details.tracker-details > summary strong {
         <div class="export-card">
           <div>
             <h4>Ripristino archivio (JSON)</h4>
-            <p>Importa archivi JSON (compatibile con v1.x, v2.0, v2.1, v2.2, v2.3, v2.4, v2.5 e v2.5.1) o svuota i dati del soggetto attivo.</p>
+            <p>Importa archivi JSON (compatibile con v1.x, v2.0–v2.6.0) o svuota i dati del soggetto attivo.</p>
           </div>
           <div class="btn-group">
             <label class="btn btn-quiet" for="input-import-archive">Importa JSON</label>
@@ -2603,7 +2870,7 @@ details.clean-details.tracker-details > summary strong {
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-head">
-        <span class="footer-brand">DeCOSPT · v2.5.1</span>
+        <span class="footer-brand">DeCOSPT · v2.6.0</span>
         <span>Protocollo locale di somministrazione fedele, documentazione psicometrica e monitoraggio longitudinale</span>
       </div>
       <div class="footer-grid">
@@ -2667,7 +2934,12 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   </script>
   <script>
 /**
- * DeCOSPT v2.5.1 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * DeCOSPT v2.6.0 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * Novità v2.6.0:
+ *   - Relazione Automatica Integrata per soggetto (giorno per giorno + intersezioni trasversali HiTOP/AMPD/Big Five/Esterni/RCI), 100% deterministica rule-based senza intelligenza artificiale
+ *   - Incorporamento nel Report PDF stampabile dei documenti allegati in Materiali (PDF pagina per pagina via PDF.js, Markdown renderizzato, JSON formattato, immagini, archivi ZIP e testo)
+ *   - Contesto normativo italiano Open Access verificato (LPFS-BF 2.0 Gritti 2025, DASS-21 Bottesi 2015, AQ-50 Ruta 2012, DES-II Mazzotti 2016, PCL-5 Di Tella 2022, iPQ-16 Pelizza/Castelnovo) senza percentili gaussiani illegittimi
+ *   - Preset accademico opzionale 1-click nel drawer Chiavi PID-5 (PID-5-ORS Sellbom 2018 e PID-5-INC Keeley 2016, verificati 1:1 sul PDF APA DSM-5-TR)
  * Novità v2.5.1:
  *   - Somministrazione semplificata ultra-minimale (modalità Focus senza barre/menu durante la compilazione, opzioni sessione richiudibili, Esc per pausa)
  *   - Bonifica filologica integrale 120/120 dell'IPIP-NEO-120 contro il questionario originale di Johnson (corretti 10 item residui tra cui #22, #112, #118)
@@ -2726,6 +2998,117 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   };
 
   const LOW_PPV_SCREENERS = new Set(["MDQ", "PQ-16", "AQ-50"]);
+
+  // Chiavi empiriche accademiche PID-5 verificate 1:1 contro PDF ufficiale APA DSM-5-TR (caricabili su richiesta nel drawer)
+  const VERIFIED_ACADEMIC_PID5_KEYS = {
+    orsItems: [2, 8, 39, 40, 44, 150, 166, 170, 171, 178], // Sellbom, Dhillon & Bagby (2018) · 2 item rari per dominio PID-5 (cut-off >= 3)
+    incPairs: [
+      { a: 79, b: 174 }, { a: 109, b: 110 }, { a: 102, b: 122 }, { a: 138, b: 181 },
+      { a: 38, b: 92 }, { a: 80, b: 128 }, { a: 50, b: 127 }, { a: 148, b: 169 },
+      { a: 89, b: 145 }, { a: 74, b: 173 }, { a: 191, b: 211 }, { a: 153, b: 166 },
+      { a: 125, b: 180 }, { a: 105, b: 123 }, { a: 132, b: 144 }, { a: 21, b: 55 },
+      { a: 24, b: 25 }, { a: 52, b: 152 }, { a: 70, b: 71 }, { a: 172, b: 185 }
+    ] // Keeley et al. (2016) · 20 coppie semanticamente convergenti (cut-off >= 17)
+  };
+
+  // Tarature italiane Open Access verificate (riferimento descrittivo: nessuna conversione in percentili gaussiani su scale asimmetriche)
+  const ITALIAN_OA_NORMS = {
+    "LPFS-BF 2.0": {
+      source: "Gritti et al. (2025), BPD & Emotion Dysregulation · Comunità adulta ITA (N = 482)",
+      scales: {
+        TOT: { label: "Totale (12–48)", mean: 23.88, sd: 6.36, extra: "media 1–4: 1,99 ± 0,53" },
+        SELF: { label: "Funzionamento del Sé (6–24)", mean: 12.78, sd: 4.44, extra: "media 1–4: 2,13 ± 0,74" },
+        INT: { label: "Funzionamento Interpersonale (6–24)", mean: 11.04, sd: 2.94, extra: "media 1–4: 1,84 ± 0,49" }
+      }
+    },
+    "DASS-21": {
+      source: "Bottesi et al. (2015), Comprehensive Psychiatry · Comunità ITA (metrica ×2, 0–42)",
+      scales: {
+        DEP: { label: "Depressione", mean: 7.0, sd: 6.4, clinMean: 15.4, clinSd: 11.2 },
+        ANS: { label: "Ansia", mean: 4.8, sd: 5.2, clinMean: 11.0, clinSd: 9.2 },
+        STR: { label: "Stress", mean: 12.8, sd: 7.6, clinMean: 17.8, clinSd: 8.4 }
+      }
+    },
+    "AQ-50": {
+      source: "Ruta et al. (2012), JADD · Controlli popolazione generale ITA (N = 200)",
+      scales: {
+        "AQ-50": { label: "Quoziente Autistico Totale", mean: 15.62, sd: 5.32, extra: "M 16,20 ± 4,94 · F 15,03 ± 5,63" }
+      }
+    },
+    "DES-II": {
+      source: "Mazzotti et al. (2016), Neuropsychiatr Dis Treat · Comunità ITA (N = 2.403) + Clinici (N = 768)",
+      scales: {
+        "DES-II": { label: "Indice Dissociativo Totale", mean: 14.63, sd: 11.78, clinMean: 20.02, clinSd: 16.29 }
+      }
+    },
+    "PCL-5": {
+      source: "Di Tella et al. (2022), IJERPH · Campione adulto ITA (N = 601)",
+      scales: {
+        PCL5: { label: "Sintomatologia PTSD Totale", mean: 23.5, sd: 18.4, extra: "cut-off clinico ≥ 33" }
+      }
+    },
+    "PQ-16": {
+      source: "Pelizza et al. (2018); Castelnovo & Pelizza (2024) · Campioni ITA (N = 318 controlli + 449 clinici)",
+      scales: {
+        PQ16: { label: "Esperienze Simil-Psicotiche (iPQ-16)", noteOnly: "Cut-off help-seeking ≥ 5–6; ROC generale ≥ 4 (distress adolescenti ≥ 10). Le esperienze transitorie in popolazione generale richiedono valutazione del distress." }
+      }
+    }
+  };
+
+  function evaluateItalianNormContext(session) {
+    if (!session || !ITALIAN_OA_NORMS[session.instrumentCode]) return null;
+    const cfg = ITALIAN_OA_NORMS[session.instrumentCode];
+    const items = [];
+    (session.domains || []).forEach((d) => {
+      const ref = cfg.scales[d.code];
+      if (!ref) return;
+      if (ref.noteOnly) {
+        items.push({
+          code: d.code,
+          label: ref.label,
+          value: d.indexValue,
+          summary: `${ref.label}: punteggio ${d.indexValue !== null ? d.indexValue : "—"} · ${ref.noteOnly}`,
+          zRef: null
+        });
+        return;
+      }
+      if (d.indexValue === null || d.indexValue === undefined || !Number.isFinite(d.indexValue)) return;
+      const zRef = ref.sd > 0 ? Math.round(((d.indexValue - ref.mean) / ref.sd) * 100) / 100 : null;
+      const zStr = zRef !== null ? `${zRef >= 0 ? "+" : ""}${zRef.toFixed(2)} DS vs media comunitaria ITA` : "";
+      const clinStr = ref.clinMean != null ? ` · campione clinico ITA: ${ref.clinMean} ± ${ref.clinSd}` : "";
+      const extraStr = ref.extra ? ` (${ref.extra})` : "";
+      items.push({
+        code: d.code,
+        label: ref.label,
+        value: d.indexValue,
+        mean: ref.mean,
+        sd: ref.sd,
+        zRef,
+        summary: `${ref.label}: ${d.indexValue} (comunità ITA ${ref.mean} ± ${ref.sd}${extraStr}; scostamento ${zStr}${clinStr})`
+      });
+    });
+    if (items.length === 0) return null;
+    return {
+      instrumentCode: session.instrumentCode,
+      source: cfg.source,
+      items
+    };
+  }
+
+  function renderItalianNormsBoxHtml(session) {
+    const ctx = evaluateItalianNormContext(session);
+    if (!ctx) return "";
+    return `
+      <div class="auto-report-norm-box">
+        <strong>Riferimento normativo italiano (Open Access · descrittivo):</strong>
+        <span class="meta-caption">${escapeHtml(ctx.source)}</span>
+        <ul class="auto-report-list" style="margin-top: 0.35rem; margin-bottom: 0.25rem;">
+          ${ctx.items.map((it) => `<li>${escapeHtml(it.summary)}</li>`).join("")}
+        </ul>
+        <div class="meta-caption">Nota psicometrica: scostamenti riportati in unità di deviazione standard descrittiva su distribuzioni cliniche/comunitarie asimmetriche (non convertiti in percentili gaussiani).</div>
+      </div>
+    `;
+  }
 
   // Regole politetiche ufficiali DSM-5 Sezione III (AMPD Criterio B)
   const AMPD_PROFILES = [
@@ -6243,13 +6626,15 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     const noteBox = document.getElementById("profile-protocol-note");
     const anchor = formatAnchorSummary(session);
+    let noteParts = [];
     if (anchor) {
-      noteBox.innerHTML = `<div class="${anchor.warning ? "method-alert" : "method-note"}">${escapeHtml(anchor.text)}</div>`;
+      noteParts.push(`<div class="${anchor.warning ? "method-alert" : "method-note"}">${escapeHtml(anchor.text)}</div>`);
     } else if (session.clinicalSummary && !session.emergencyFlag) {
-      noteBox.innerHTML = `<div class="method-note"><strong>Nota strumento:</strong> ${escapeHtml(session.clinicalSummary)}</div>`;
-    } else {
-      noteBox.innerHTML = "";
+      noteParts.push(`<div class="method-note"><strong>Nota strumento:</strong> ${escapeHtml(session.clinicalSummary)}</div>`);
     }
+    const itaNormHtml = renderItalianNormsBoxHtml(session);
+    if (itaNormHtml) noteParts.push(itaNormHtml);
+    noteBox.innerHTML = noteParts.join("");
 
     document.getElementById("profile-chart").innerHTML = renderProfileSVG(session);
 
@@ -6524,6 +6909,50 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     document.getElementById("comparison-distress-alert").innerHTML = distress
       ? `<div class="method-alert"><strong>Avviso contaminazione stato/tratto:</strong> ${escapeHtml(distress.message)}</div>`
       : "";
+
+    const autoRepBlock = document.getElementById("comparison-autoreport-block");
+    if (autoRepBlock) {
+      const autoRep = buildAutomaticSubjectReport();
+      autoRepBlock.dataset.hasData = autoRep.hasData ? "true" : "false";
+      if (autoRep.hasData) {
+        autoRepBlock.innerHTML = `
+          <div class="auto-report-panel">
+            <div class="auto-report-toolbar">
+              <div>
+                <h3>Relazione Automatica Integrata (Giorno per Giorno · Deterministica)</h3>
+                <span class="meta-caption">${escapeHtml(autoRep.subtitle)} · Regole psicometriche locali, nessuna intelligenza artificiale</span>
+              </div>
+              <div class="btn-group no-print">
+                <button id="btn-copy-autoreport-md" class="btn btn-quiet btn-xs" type="button">Copia testo</button>
+                <button id="btn-print-from-autoreport" class="btn btn-primary btn-xs" type="button">Stampa / PDF</button>
+              </div>
+            </div>
+            <div class="auto-report-body">${autoRep.html}</div>
+          </div>
+        `;
+        const cpBtn = document.getElementById("btn-copy-autoreport-md");
+        if (cpBtn) {
+          cpBtn.addEventListener("click", async () => {
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(autoRep.markdown);
+                showNotice("Relazione automatica copiata negli appunti (formato Markdown).");
+              } else {
+                downloadFile(`DeCOSPT_${slugSubject()}_relazione_${todayISO()}.md`, autoRep.markdown, "text/markdown;charset=utf-8");
+              }
+            } catch (err) {
+              downloadFile(`DeCOSPT_${slugSubject()}_relazione_${todayISO()}.md`, autoRep.markdown, "text/markdown;charset=utf-8");
+            }
+          });
+        }
+        const prBtn = document.getElementById("btn-print-from-autoreport");
+        if (prBtn) {
+          prBtn.addEventListener("click", () => triggerPdfPrintFlow(prBtn));
+        }
+      } else {
+        autoRepBlock.innerHTML = "";
+      }
+    }
 
     const summaryRows = [
       ...activeSessions.map((s) => {
@@ -7119,6 +7548,835 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     hydrateMaterialThumbnails();
   }
 
+  /* -------------------- Relazione Automatica Integrata (Deterministica · Zero AI) -------------------- */
+  function buildAutomaticSubjectReport(customInput) {
+    const subjectName = (customInput && customInput.subject) || state.activeSubject || DEFAULT_SUBJECT;
+    const activeSessions = (customInput && customInput.sessions) || getActiveSessions();
+    const activeExternal = (customInput && customInput.externalProfiles) || getActiveExternalProfiles();
+    const activeMaterials = (customInput && customInput.materials) || getActiveMaterials();
+
+    const totalItems = activeSessions.length + activeExternal.length + activeMaterials.length;
+    if (totalItems === 0) {
+      return {
+        hasData: false,
+        subtitle: "",
+        dayCount: 0,
+        sessionCount: 0,
+        html: "",
+        markdown: ""
+      };
+    }
+
+    const sortedSessionsAsc = [...activeSessions].sort((a, b) => {
+      const cmp = String(a.date || "").localeCompare(String(b.date || ""));
+      if (cmp !== 0) return cmp;
+      return String(a.createdAt || a.id || "").localeCompare(String(b.createdAt || b.id || ""));
+    });
+    const sortedExternalAsc = [...activeExternal].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+    const sortedMaterialsAsc = [...activeMaterials].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+
+    // Raggruppa tutti gli eventi del soggetto per data ISO (giorno per giorno)
+    const dayMap = new Map();
+    const ensureDay = (dateStr) => {
+      const key = dateStr || "Data non indicata";
+      if (!dayMap.has(key)) {
+        dayMap.set(key, { date: key, sessions: [], externals: [], materials: [] });
+      }
+      return dayMap.get(key);
+    };
+    sortedSessionsAsc.forEach((s) => ensureDay(s.date).sessions.push(s));
+    sortedExternalAsc.forEach((e) => ensureDay(e.date).externals.push(e));
+    sortedMaterialsAsc.forEach((m) => ensureDay(m.date).materials.push(m));
+    const days = Array.from(dayMap.values()).sort((a, b) => a.date.localeCompare(b.date));
+
+    const firstDate = days[0] ? days[0].date : todayISO();
+    const lastDate = days[days.length - 1] ? days[days.length - 1].date : todayISO();
+    const periodLabel = firstDate === lastDate ? `Giornata del ${firstDate}` : `Periodo ${firstDate} → ${lastDate} (${days.length} giornate)`;
+    const subtitle = `${subjectName} · ${periodLabel} · ${activeSessions.length} protocolli · ${activeExternal.length} esterni · ${activeMaterials.length} materiali`;
+
+    const emEval = evaluateLongitudinalEmergency(activeSessions);
+    const distress = detectStateDistressAlert(activeSessions);
+    const rciRows = computeLongitudinalRCI(activeSessions, state.rciMode);
+
+    const getDomain = (session, code) => (session && session.domains || []).find((d) => d.code === code) || null;
+    const fmtVal = (v) => (v === null || v === undefined || Number.isNaN(v) ? "—" : String(v));
+    const mdLines = [];
+    const htmlBlocks = [];
+
+    const pushChapter = (numTitle, paragraphsHtml, paragraphsMd) => {
+      htmlBlocks.push(`<div class="auto-report-chapter"><h4>${escapeHtml(numTitle)}</h4>${paragraphsHtml.join("")}</div>`);
+      mdLines.push(`### ${numTitle}`);
+      mdLines.push("");
+      paragraphsMd.forEach((l) => mdLines.push(l));
+      mdLines.push("");
+    };
+
+    mdLines.push(`## Relazione Automatica Integrata (Giorno per Giorno · Deterministica)`);
+    mdLines.push("");
+    mdLines.push(`_${subtitle}. Sintesi prodotta da regole psicometriche deterministiche locali (senza intelligenza artificiale). Documento descrittivo non diagnostico._`);
+    mdLines.push("");
+
+    /* ----- CAPITOLO I: Quadro Generale, Sicurezza e Validità Globale ----- */
+    const ch1Html = [];
+    const ch1Md = [];
+    const introSentence =
+      `Il fascicolo di ${subjectName} comprende ${activeSessions.length} protocolli psicometrici, ${activeExternal.length} profili esterni refertati e ${activeMaterials.length} materiali/allegati distribuiti su ${days.length} ${days.length === 1 ? "giornata" : "giornate"} (${firstDate === lastDate ? firstDate : `${firstDate} → ${lastDate}`}).`;
+    ch1Html.push(`<p>${escapeHtml(introSentence)}</p>`);
+    ch1Md.push(introSentence);
+
+    // Sicurezza attuale vs storico
+    if (emEval.active) {
+      const lv = getSessionEmergencyLevel(emEval.active);
+      const sevTxt = lv >= 3 ? "RISCHIO ELEVATO IMMEDIATO (Livello 3)" : lv === 2 ? "RISCHIO MODERATO (Livello 2)" : "SEGNALE BASSO DI ATTENZIONE (Livello 1)";
+      const emTxt = `Sicurezza attuale — ${sevTxt} rilevato il ${emEval.active.date} (${emEval.active.instrumentCode}): ${emEval.active.clinicalSummary || "segnalazione positiva"}. Richiede valutazione clinica diretta prioritaria.`;
+      ch1Html.push(`<div class="auto-report-callout"><strong>${escapeHtml(emTxt)}</strong></div>`);
+      ch1Md.push(`- **${emTxt}**`);
+    } else {
+      const okSec = "Sicurezza attuale: nessuna segnalazione attiva di rischio suicidario o autolesivo nelle somministrazioni più recenti (C-SSRS / PHQ-9 Item 9).";
+      ch1Html.push(`<p>${escapeHtml(okSec)}</p>`);
+      ch1Md.push(`- ${okSec}`);
+    }
+    if (emEval.resolvedHistory.length > 0) {
+      emEval.resolvedHistory.forEach((h) => {
+        const st = h.latestLevel === 0 ? "negativa (Livello 0)" : `in riduzione (Livello ${h.latestLevel})`;
+        const histTxt = `Storico clinico pregresso (non attivo) su ${h.instrumentCode}: segnalazione di Livello ${h.priorLevel} del ${h.priorDate}, superata dall'ultima rivalutazione del ${h.latestDate} risultata ${st}.`;
+        ch1Html.push(`<p class="meta-caption">${escapeHtml(histTxt)}</p>`);
+        ch1Md.push(`- _${histTxt}_`);
+      });
+    }
+
+    // Validità psicometrica complessiva
+    const valIssues = [];
+    let bidrImHigh = null;
+    let bidrSdeHigh = null;
+    let ctrlErrors = null;
+    let pid5OrsFlag = null;
+    let pid5IncFlag = null;
+    sortedSessionsAsc.forEach((s) => {
+      const v = s.validity || {};
+      if (v.completionPct < 85) valIssues.push(`${s.instrumentCode} (${s.date}): completezza ridotta (${v.completionPct}%, ${v.omissions} omissioni).`);
+      if (v.rapidFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): quota elevata di risposte rapide normalizzate (${v.rapidPct}%, mediana ${v.medianLatencySec ?? "—"} s).`);
+      if (v.longstringApplicable && v.longstringFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): sequenza ripetitiva (longstring = ${v.maxStraightRun}).`);
+      if (v.coherence && v.coherence.flagged) valIssues.push(`${s.instrumentCode} (${s.date}): incoerenza di polarità intra-scala (${v.coherence.summary || "flag attivo"}).`);
+      if (v.evenOdd && v.evenOdd.flagged) valIssues.push(`${s.instrumentCode} (${s.date}): bassa coerenza Even-Odd (r_EO = ${v.evenOdd.r}).`);
+      if (s.instrumentCode === "CTRL-INF") {
+        const err = getDomain(s, "ERR");
+        if (err && err.indexValue > 0) ctrlErrors = { date: s.date, score: err.indexValue, status: err.status };
+      }
+      if (s.instrumentCode === "BIDR-16") {
+        const im = getDomain(s, "IM");
+        const sde = getDomain(s, "SDE");
+        if (im && im.elevated) bidrImHigh = { date: s.date, val: im.indexValue };
+        if (sde && sde.elevated) bidrSdeHigh = { date: s.date, val: sde.indexValue };
+      }
+      if (s.instrumentCode === "PID-5") {
+        const ex = computePid5ValidityExtras(s);
+        if (ex && ex.officialORS && ex.officialORS.flagged) pid5OrsFlag = { date: s.date, score: ex.officialORS.score, total: ex.officialORS.total };
+        if (ex && ex.officialINC && ex.officialINC.flagged) pid5IncFlag = { date: s.date, score: ex.officialINC.score, max: ex.officialINC.maxScore };
+      }
+    });
+    if (ctrlErrors) valIssues.push(`CTRL-INF (${ctrlErrors.date}): ${ctrlErrors.score}/6 errori attentivi/di infrequenza (${ctrlErrors.status}).`);
+    if (pid5OrsFlag) valIssues.push(`PID-5-ORS ufficiale (${pid5OrsFlag.date}): ${pid5OrsFlag.score}/${pid5OrsFlag.total} (≥ 3 · indicatore empirico di possibile sovra-segnalazione).`);
+    if (pid5IncFlag) valIssues.push(`PID-5-INC ufficiale (${pid5IncFlag.date}): ${pid5IncFlag.score}/${pid5IncFlag.max} (≥ 17 · indicatore empirico di risposta incoerente/casuale).`);
+    if (bidrImHigh) valIssues.push(`BIDR-16 Gestione dell'Impressione elevata (${bidrImHigh.date}, IM = ${bidrImHigh.val}): possibile presentazione socialmente desiderabile o attenuazione difensiva dei sintomi/tratti.`);
+    if (bidrSdeHigh) valIssues.push(`BIDR-16 Autoinganno Positivo elevato (${bidrSdeHigh.date}, SDE = ${bidrSdeHigh.val}): tendenza stabile a una visione iper-positiva di sé (analogo concettuale scala K).`);
+
+    if (valIssues.length === 0) {
+      const okVal = "Qualità e validità della compilazione: tutti i protocolli risultano psicometricamente fruibili (nessun flag critico di velocità, sequenze ripetitive, incoerenza interna o controllo attentivo).";
+      ch1Html.push(`<p>${escapeHtml(okVal)}</p>`);
+      ch1Md.push(`- ${okVal}`);
+    } else {
+      ch1Html.push(`<p><strong>Indicatori di cautela sulla validità (${valIssues.length}):</strong></p><ul class="auto-report-list">${valIssues.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`);
+      ch1Md.push(`- **Indicatori di cautela sulla validità (${valIssues.length}):**`);
+      valIssues.forEach((x) => ch1Md.push(`  - ${x}`));
+    }
+    pushChapter("I. Quadro Generale, Sicurezza Attuale e Validità Psicometrica", ch1Html, ch1Md);
+
+    /* ----- CAPITOLO II: Cronistoria Giorno per Giorno ----- */
+    const ch2Html = [];
+    const ch2Md = [];
+    const lastSeenByInst = new Map(); // per confrontare ogni giorno con la precedente somministrazione dello stesso strumento
+
+    days.forEach((day, dayIdx) => {
+      const stateSess = day.sessions.filter((s) => s.category === "qui_e_ora");
+      const traitSess = day.sessions.filter((s) => (s.category || "strutturali") === "strutturali");
+      const screenSess = day.sessions.filter((s) => s.category === "screening");
+
+      const tagParts = [];
+      if (stateSess.length) tagParts.push(`${stateSess.length} Stato`);
+      if (traitSess.length) tagParts.push(`${traitSess.length} Tratto`);
+      if (screenSess.length) tagParts.push(`${screenSess.length} Screening`);
+      if (day.externals.length) tagParts.push(`${day.externals.length} Esterno`);
+      if (day.materials.length) tagParts.push(`${day.materials.length} Materiali`);
+
+      const dayNotesHtml = [];
+      const dayNotesMd = [];
+
+      // Contesti dichiarati in giornata
+      const contexts = Array.from(new Set(day.sessions.map((s) => (s.context || "").trim()).filter((c) => c && c !== "Non specificato")));
+      if (contexts.length > 0) {
+        const ctxLine = `Contesto dichiarato: ${contexts.join(" · ")}.`;
+        dayNotesHtml.push(`<p class="meta-caption">${escapeHtml(ctxLine)}</p>`);
+        dayNotesMd.push(`_${ctxLine}_`);
+      }
+
+      // 2.1 Stato acuto della giornata + confronto rispetto al giorno precedente
+      let dayAcuteModerateOrSevere = false;
+      let dayPhq9Elevated = false;
+      let dayGadOrDassAnsElevated = false;
+      let dayPhq15Elevated = false;
+
+      if (stateSess.length > 0) {
+        const stLines = [];
+        stateSess.forEach((s) => {
+          const prev = lastSeenByInst.get(s.instrumentCode);
+          if (s.instrumentCode === "PHQ-9") {
+            const d = getDomain(s, "PHQ9");
+            const item9 = (s.rawItems || []).find((r) => Number(r.itemId) === 9);
+            const item10 = (s.rawItems || []).find((r) => Number(r.itemId) === 10);
+            if (d && d.indexValue >= 10) { dayAcuteModerateOrSevere = true; dayPhq9Elevated = true; }
+            let deltaTxt = "";
+            if (prev) {
+              const pd = getDomain(prev, "PHQ9");
+              if (pd && pd.indexValue != null && d && d.indexValue != null) {
+                const diff = d.indexValue - pd.indexValue;
+                const mcid = Math.abs(diff) >= 5 ? (diff < 0 ? " · miglioramento ≥ MCID (5 pt)" : " · peggioramento ≥ MCID (5 pt)") : " · variazione entro MCID";
+                deltaTxt = ` [rispetto al ${prev.date}: ${diff >= 0 ? "+" : ""}${diff}${mcid}]`;
+              }
+            }
+            const i9Txt = item9 && item9.rawValue >= 1 ? ` · ATTENZIONE Item 9 = ${item9.rawValue}/3` : "";
+            const i10Txt = item10 && item10.rawValue !== null ? ` · Impatto funzionale (Item 10): ${item10.rawValue}/3` : "";
+            stLines.push(`PHQ-9 (Depressione 2 sett.): ${fmtVal(d && d.indexValue)}/27 (${d ? d.status : "—"})${i9Txt}${i10Txt}${deltaTxt}.`);
+          } else if (s.instrumentCode === "GAD-7") {
+            const d = getDomain(s, "GAD7");
+            if (d && d.indexValue >= 10) { dayAcuteModerateOrSevere = true; dayGadOrDassAnsElevated = true; }
+            let deltaTxt = "";
+            if (prev) {
+              const pd = getDomain(prev, "GAD7");
+              if (pd && pd.indexValue != null && d && d.indexValue != null) {
+                const diff = d.indexValue - pd.indexValue;
+                const mcid = Math.abs(diff) >= 4 ? (diff < 0 ? " · miglioramento ≥ MCID (4 pt)" : " · peggioramento ≥ MCID (4 pt)") : " · variazione entro MCID";
+                deltaTxt = ` [rispetto al ${prev.date}: ${diff >= 0 ? "+" : ""}${diff}${mcid}]`;
+              }
+            }
+            stLines.push(`GAD-7 (Ansia 2 sett.): ${fmtVal(d && d.indexValue)}/21 (${d ? d.status : "—"})${deltaTxt}.`);
+          } else if (s.instrumentCode === "DASS-21") {
+            const dep = getDomain(s, "DEP");
+            const ans = getDomain(s, "ANS");
+            const str = getDomain(s, "STR");
+            if ((dep && dep.indexValue >= 14) || (ans && ans.indexValue >= 10) || (str && str.indexValue >= 19)) dayAcuteModerateOrSevere = true;
+            if (ans && ans.elevated) dayGadOrDassAnsElevated = true;
+            const ita = evaluateItalianNormContext(s);
+            const zParts = ita ? ita.items.map((x) => `${x.code} ${x.zRef >= 0 ? "+" : ""}${x.zRef.toFixed(1)} DS`).join(", ") : "";
+            stLines.push(`DASS-21 (ultimi 7 gg, ×2): Depressione ${fmtVal(dep && dep.indexValue)} (${dep ? dep.status : "—"}), Ansia ${fmtVal(ans && ans.indexValue)} (${ans ? ans.status : "—"}), Stress ${fmtVal(str && str.indexValue)} (${str ? str.status : "—"})${zParts ? ` [vs comunità ITA Bottesi 2015: ${zParts}]` : ""}.`);
+          } else if (s.instrumentCode === "PHQ-15") {
+            const d = getDomain(s, "PHQ15");
+            if (d && d.indexValue >= 10) dayPhq15Elevated = true;
+            stLines.push(`PHQ-15 (Carico somatico 4 sett.): ${fmtVal(d && d.indexValue)}/30 (${d ? d.status : "—"}).`);
+          } else {
+            const summ = (s.domains || []).map((d) => `${d.code}=${fmtVal(d.indexValue)} (${d.status})`).join("; ");
+            stLines.push(`${s.instrumentCode}: ${summ}.`);
+          }
+        });
+        dayNotesHtml.push(`<p><strong>Stato acuto della giornata:</strong></p><ul class="auto-report-list">${stLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`);
+        dayNotesMd.push("- **Stato acuto della giornata:**");
+        stLines.forEach((l) => dayNotesMd.push(`  - ${l}`));
+      }
+
+      // 2.2 Struttura e Tratti della giornata
+      let dayHasTraitProfile = false;
+      let dayBidrImHigh = false;
+      let dayPid5PsyElevated = false;
+      let dayPid5DisElevated = false;
+
+      if (traitSess.length > 0) {
+        const trLines = [];
+        traitSess.forEach((s) => {
+          if (s.instrumentCode === "IPIP-NEO-120") {
+            dayHasTraitProfile = true;
+            const highD = (s.domains || []).filter((d) => d.tScore != null && d.tScore >= 60).map((d) => `${d.name} (T=${d.tScore})`);
+            const lowD = (s.domains || []).filter((d) => d.tScore != null && d.tScore <= 40).map((d) => `${d.name} (T=${d.tScore})`);
+            const topF = (s.facets || []).filter((f) => f.tScore != null && (f.tScore >= 65 || f.tScore <= 35)).slice(0, 6).map((f) => `${f.code} ${f.name} (T=${f.tScore})`);
+            const segs = [];
+            if (highD.length) segs.push(`domini alti: ${highD.join(", ")}`);
+            if (lowD.length) segs.push(`domini bassi: ${lowD.join(", ")}`);
+            if (!highD.length && !lowD.length) segs.push("tutti i 5 domini nella fascia media (40 < T < 60)");
+            if (topF.length) segs.push(`sfaccettature salienti: ${topF.join(", ")}`);
+            trLines.push(`IPIP-NEO-120 (Big Five · ${s.normLabel || "Johnson 2014"}): ${segs.join("; ")}.`);
+          } else if (s.instrumentCode === "LPFS-BF 2.0") {
+            dayHasTraitProfile = true;
+            const tot = getDomain(s, "TOT");
+            const sf = getDomain(s, "SELF");
+            const ip = getDomain(s, "INT");
+            const ita = evaluateItalianNormContext(s);
+            const totIta = ita ? ita.items.find((x) => x.code === "TOT") : null;
+            const itaTxt = totIta && totIta.zRef != null ? ` [${totIta.zRef >= 0 ? "+" : ""}${totIta.zRef.toFixed(2)} DS vs comunità ITA Gritti 2025]` : "";
+            const asym = sf && ip && sf.indexValue != null && ip.indexValue != null && Math.abs(sf.indexValue - ip.indexValue) >= 4
+              ? ` · asimmetria ${sf.indexValue > ip.indexValue ? "prevalentemente sul Sé" : "prevalentemente Interpersonale"}`
+              : "";
+            trLines.push(`LPFS-BF 2.0 (Criterio A): Totale ${fmtVal(tot && tot.indexValue)}/48 (${tot ? tot.status : "—"}), Sé ${fmtVal(sf && sf.indexValue)}/24, Interpersonale ${fmtVal(ip && ip.indexValue)}/24${asym}${itaTxt}.`);
+          } else if (s.instrumentCode === "PID-5") {
+            dayHasTraitProfile = true;
+            const elevD = (s.domains || []).filter((d) => d.elevated).map((d) => `${d.name} (media ${d.indexValue}, T lin.=${d.tScore})`);
+            const elevF = (s.facets || []).filter((f) => f.elevated).sort((a, b) => (b.tScore || 0) - (a.tScore || 0)).slice(0, 8).map((f) => `${f.code} ${f.name} (T=${f.tScore})`);
+            if ((s.domains || []).some((d) => d.code === "PSY" && d.elevated)) dayPid5PsyElevated = true;
+            if ((s.domains || []).some((d) => d.code === "DIS" && d.elevated)) dayPid5DisElevated = true;
+            const ex = computePid5ValidityExtras(s);
+            const exParts = [];
+            if (ex && ex.officialORS) exParts.push(`ORS=${ex.officialORS.score}/${ex.officialORS.total}${ex.officialORS.flagged ? " FLAG" : " OK"}`);
+            if (ex && ex.officialINC) exParts.push(`INC=${ex.officialINC.score}/${ex.officialINC.maxScore}${ex.officialINC.flagged ? " FLAG" : " OK"}`);
+            trLines.push(`PID-5 (Tratti AMPD · norme rappr. USA): ${elevD.length ? `domini T≥65: ${elevD.join(", ")}` : "nessun dominio ≥ T 65"}; ${elevF.length ? `faccette elevate: ${elevF.join(", ")}` : "nessuna faccetta ≥ T 65"}${exParts.length ? ` [${exParts.join(" · ")}]` : ""}.`);
+          } else if (s.instrumentCode === "BIDR-16") {
+            const sde = getDomain(s, "SDE");
+            const im = getDomain(s, "IM");
+            if (im && im.elevated) dayBidrImHigh = true;
+            trLines.push(`BIDR-16 (Desiderabilità sociale): SDE = ${fmtVal(sde && sde.indexValue)} (${sde ? sde.status : "—"}), IM = ${fmtVal(im && im.indexValue)} (${im ? im.status : "—"}).`);
+          } else if (s.instrumentCode === "CTRL-INF") {
+            const err = getDomain(s, "ERR");
+            trLines.push(`CTRL-INF (Controllo attentivo/infrequenza): ${fmtVal(err && err.indexValue)}/6 errori (${err ? err.status : "—"}).`);
+          } else {
+            const summ = (s.domains || []).map((d) => `${d.code}=${fmtVal(d.indexValue)} (${d.status})`).join("; ");
+            trLines.push(`${s.instrumentCode}: ${summ}.`);
+          }
+        });
+        dayNotesHtml.push(`<p><strong>Struttura e tratti rilevati:</strong></p><ul class="auto-report-list">${trLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`);
+        dayNotesMd.push("- **Struttura e tratti rilevati:**");
+        trLines.forEach((l) => dayNotesMd.push(`  - ${l}`));
+      }
+
+      // 2.3 Screening mirati della giornata
+      let dayOciOrPclPositive = false;
+      let dayPq16Positive = false;
+      let dayDesElevated = false;
+      let dayMdqPositive = false;
+      let dayAsrsPositive = false;
+
+      if (screenSess.length > 0) {
+        const scLines = [];
+        screenSess.forEach((s) => {
+          if (s.instrumentCode === "PCL-5") {
+            const tot = getDomain(s, "PCL5");
+            const pos = (s.domains || []).some((d) => d.elevated);
+            if (pos) dayOciOrPclPositive = true;
+            const anc = formatAnchorSummary(s);
+            const ita = evaluateItalianNormContext(s);
+            const z = ita && ita.items[0] && ita.items[0].zRef != null ? ` [${ita.items[0].zRef >= 0 ? "+" : ""}${ita.items[0].zRef.toFixed(2)} DS vs ITA Di Tella 2022]` : "";
+            scLines.push(`PCL-5 (Trauma/PTSD): totale ${fmtVal(tot && tot.indexValue)}/80 (${tot ? tot.status : "—"})${s.clinicalSummary ? ` · ${s.clinicalSummary}` : ""}${anc ? ` · ${anc.text}` : ""}${z}.`);
+          } else if (s.instrumentCode === "MDQ") {
+            const sym = getDomain(s, "SYM");
+            const pos = Boolean(sym && sym.elevated);
+            if (pos) dayMdqPositive = true;
+            const anc = formatAnchorSummary(s);
+            scLines.push(`MDQ (Spettro bipolare): ${s.clinicalSummary || `sintomi ${fmtVal(sym && sym.indexValue)}/13`}${anc ? ` · ${anc.text}` : ""}.`);
+          } else if (s.instrumentCode === "PQ-16") {
+            const pq = getDomain(s, "PQ16");
+            const dist = getDomain(s, "DISTRESS");
+            if ((pq && pq.elevated) || (dist && dist.elevated)) dayPq16Positive = true;
+            scLines.push(`PQ-16 (Esperienze insolite): ${fmtVal(pq && pq.indexValue)}/16 sintomi (${pq ? pq.status : "—"}), Distress associato ${fmtVal(dist && dist.indexValue)}/48 (${dist ? dist.status : "—"}).`);
+          } else if (s.instrumentCode === "DES-II") {
+            const d = getDomain(s, "DES-II");
+            if (d && d.indexValue >= 20) dayDesElevated = true;
+            const ita = evaluateItalianNormContext(s);
+            const z = ita && ita.items[0] && ita.items[0].zRef != null ? ` [${ita.items[0].zRef >= 0 ? "+" : ""}${ita.items[0].zRef.toFixed(2)} DS vs comunità ITA Mazzotti 2016]` : "";
+            scLines.push(`DES-II (Dissociazione): media ${fmtVal(d && d.indexValue)}% (${d ? d.status : "—"})${z}.`);
+          } else if (s.instrumentCode === "OCI-R") {
+            const d = getDomain(s, "OCI-R");
+            if (d && d.elevated) dayOciOrPclPositive = true;
+            const topSub = (s.facets || []).filter((f) => f.indexValue >= 6).sort((a, b) => b.indexValue - a.indexValue).slice(0, 3).map((f) => `${f.name} (${f.indexValue}/12)`);
+            scLines.push(`OCI-R (DOC): totale ${fmtVal(d && d.indexValue)}/72 (${d ? d.status : "—"})${topSub.length ? ` · sottoscale più marcate: ${topSub.join(", ")}` : ""}.`);
+          } else if (s.instrumentCode === "ASRS-v1.1") {
+            const pa = getDomain(s, "PARTE-A");
+            if (pa && pa.elevated) dayAsrsPositive = true;
+            scLines.push(`ASRS-v1.1 (ADHD OMS): Parte A ${fmtVal(pa && pa.indexValue)}/6 caselle ombreggiate (${pa ? pa.status : "—"}).`);
+          } else if (s.instrumentCode === "AQ-50") {
+            const d = getDomain(s, "AQ-50");
+            const ita = evaluateItalianNormContext(s);
+            const z = ita && ita.items[0] && ita.items[0].zRef != null ? ` [${ita.items[0].zRef >= 0 ? "+" : ""}${ita.items[0].zRef.toFixed(2)} DS vs controlli ITA Ruta 2012]` : "";
+            scLines.push(`AQ-50 (Spettro autistico): totale ${fmtVal(d && d.indexValue)}/50 (${d ? d.status : "—"})${z}.`);
+          } else if (s.instrumentCode === "C-SSRS") {
+            scLines.push(`C-SSRS (Triage suicidario): Livello ${getSessionEmergencyLevel(s)}/3 — ${s.clinicalSummary || "nessun segnale"}.`);
+          } else {
+            const d0 = (s.domains || [])[0];
+            scLines.push(`${s.instrumentCode}: ${d0 ? `${fmtVal(d0.indexValue)} (${d0.status})` : s.clinicalSummary || "registrato"}.`);
+          }
+        });
+        dayNotesHtml.push(`<p><strong>Screening mirati svolti:</strong></p><ul class="auto-report-list">${scLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`);
+        dayNotesMd.push("- **Screening mirati svolti:**");
+        scLines.forEach((l) => dayNotesMd.push(`  - ${l}`));
+      }
+
+      // 2.4 Profili esterni della giornata
+      if (day.externals.length > 0) {
+        const extLines = day.externals.map((ext) => {
+          const elev = (ext.scales || []).filter((sc) => sc.elevated).map((sc) => `${sc.code}=${sc.value}`);
+          return `${ext.code} (${ext.context || "referto esterno"}): ${ext.scales.length} scale trascritte; ${elev.length ? `scale sopra soglia: ${elev.join(", ")}` : "nessuna scala sopra soglia"}.`;
+        });
+        dayNotesHtml.push(`<p><strong>Profili esterni (MMPI / MCMI):</strong></p><ul class="auto-report-list">${extLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`);
+        dayNotesMd.push("- **Profili esterni (MMPI / MCMI):**");
+        extLines.forEach((l) => dayNotesMd.push(`  - ${l}`));
+      }
+
+      // 2.5 Materiali e allegati della giornata (solo metadati strutturali, nessuna interpretazione AI)
+      if (day.materials.length > 0) {
+        const matLines = day.materials.map((m) => {
+          const attN = Array.isArray(m.attachments) ? m.attachments.length : 0;
+          const attTxt = attN > 0 ? ` (${attN} ${attN === 1 ? "allegato" : "allegati"}: ${m.attachments.map((a) => a.name).join(", ")})` : "";
+          return `[${m.type}] ${m.title}${attTxt}.`;
+        });
+        dayNotesHtml.push(`<p><strong>Materiali datati collegati (riferimento documentale):</strong></p><ul class="auto-report-list">${matLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`);
+        dayNotesMd.push("- **Materiali datati collegati (riferimento documentale):**");
+        matLines.forEach((l) => dayNotesMd.push(`  - ${l}`));
+      }
+
+      // 2.6 Intersezioni cliniche intra-giornata (regole deterministiche)
+      const dayIntersections = [];
+      if (dayAcuteModerateOrSevere && dayHasTraitProfile) {
+        dayIntersections.push("Contaminazione Stato → Tratto nella stessa giornata: il carico sintomatico acuto moderato/grave può amplificare artificialmente i punteggi di tratto (PID-5, LPFS-BF 2.0, Nevroticismo Big Five) rilevati oggi.");
+      }
+      if (dayBidrImHigh && day.sessions.some((s) => s.instrumentCode !== "BIDR-16" && !(s.domains || []).some((d) => d.elevated))) {
+        dayIntersections.push("Possibile attenuazione difensiva: l'elevata Gestione dell'Impressione (BIDR-16 IM) registrata oggi invita a interpretare con cautela eventuali profili clinici o di tratto appiattiti verso il basso.");
+      }
+      if (dayPhq9Elevated && dayPhq15Elevated) {
+        dayIntersections.push("Convergenza depressivo-somatica: l'elevazione congiunta di PHQ-9 e PHQ-15 segnala un importante correlato somatico del disagio affettivo.");
+      }
+      if (dayGadOrDassAnsElevated && dayOciOrPclPositive) {
+        dayIntersections.push("Convergenza Internalizzante (Paura / DOC / Trauma): l'ansia acuta co-occorre con positività su OCI-R o PCL-5; differenziare in colloquio ansia generalizzata, ossessioni e ri-esperienze post-traumatiche.");
+      }
+      if ((dayPq16Positive || dayPid5PsyElevated) && dayDesElevated) {
+        dayIntersections.push("Sovrapposizione Psicoticismo / Esperienze anomale × Dissociazione: la compresenza di elevazioni su PQ-16/PID-5 Psicoticismo e DES-II richiede distinzione clinica tra fenomeni dissociativi/stress-correlati e sintomi psicotici primari.");
+      }
+      if (dayMdqPositive && (dayAsrsPositive || dayPid5DisElevated)) {
+        dayIntersections.push("Sovrapposizione Attivazione / Disinibizione: la positività su MDQ affiancata ad ASRS-v1.1 o PID-5 Disinibizione impone di distinguere episodi discreti di umore elevato da impulsività/disattenzione cronica di tratto.");
+      }
+      if (dayIntersections.length > 0) {
+        dayNotesHtml.push(`<div class="auto-report-callout"><strong>Intersezioni rilevate in giornata:</strong><ul class="auto-report-list" style="margin-top:0.25rem;margin-bottom:0;">${dayIntersections.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>`);
+        dayNotesMd.push("- **Intersezioni rilevate in giornata:**");
+        dayIntersections.forEach((x) => dayNotesMd.push(`  - ${x}`));
+      }
+
+      ch2Html.push(`
+        <div class="auto-report-day">
+          <div class="auto-report-day-head">
+            <span class="auto-report-day-date">Giorno ${dayIdx + 1} · ${escapeHtml(day.date)}</span>
+            <span class="auto-report-day-tags">${escapeHtml(tagParts.join(" · "))}</span>
+          </div>
+          ${dayNotesHtml.join("")}
+        </div>
+      `);
+      ch2Md.push(`#### Giorno ${dayIdx + 1} — ${day.date} (${tagParts.join(" · ")})`);
+      ch2Md.push("");
+      dayNotesMd.forEach((l) => ch2Md.push(l));
+      ch2Md.push("");
+
+      // Aggiorna lo storico per le giornate successive
+      day.sessions.forEach((s) => lastSeenByInst.set(s.instrumentCode, s));
+    });
+    pushChapter("II. Cronistoria Clinica Giorno per Giorno", ch2Html, ch2Md);
+
+    /* ----- CAPITOLO III: Sintesi Trasversale delle Intersezioni (Cross-Instrument · HiTOP · AMPD · Esterni) ----- */
+    const ch3Html = [];
+    const ch3Md = [];
+    const latestByCode = new Map();
+    [...activeSessions].sort(compareSessionsNewestFirst).forEach((s) => {
+      if (!latestByCode.has(s.instrumentCode)) latestByCode.set(s.instrumentCode, s);
+    });
+
+    const crossFindings = [];
+    const latestPid5 = latestByCode.get("PID-5") || null;
+    const latestIpip = latestByCode.get("IPIP-NEO-120") || null;
+    const latestLpfs = latestByCode.get("LPFS-BF 2.0") || null;
+
+    // 3.1 Convergenze/divergenze Big Five <-> PID-5
+    if (latestPid5 && latestIpip) {
+      const pairs = [
+        { ip: "N", pid: "NA", highPole: true, label: "Nevroticismo (IPIP) ↔ Affettività Negativa (PID-5)" },
+        { ip: "E", pid: "DET", highPole: false, label: "Estroversione inversa (IPIP -E) ↔ Distacco (PID-5)" },
+        { ip: "A", pid: "ANT", highPole: false, label: "Amicalità inversa (IPIP -A) ↔ Antagonismo (PID-5)" },
+        { ip: "C", pid: "DIS", highPole: false, label: "Coscienziosità inversa (IPIP -C) ↔ Disinibizione (PID-5)" }
+      ];
+      pairs.forEach((p) => {
+        const dIp = getDomain(latestIpip, p.ip);
+        const dPid = getDomain(latestPid5, p.pid);
+        if (!dIp || !dPid || dIp.tScore == null || dPid.tScore == null) return;
+        const ipMaladaptive = p.highPole ? dIp.tScore >= 60 : dIp.tScore <= 40;
+        const pidMaladaptive = dPid.tScore >= 65;
+        if (ipMaladaptive && pidMaladaptive) {
+          crossFindings.push(`Convergenza Tratto-Tratto su ${p.label}: entrambi gli inventari convergono sul polo maladattivo (IPIP T=${dIp.tScore}, PID-5 T lin.=${dPid.tScore}).`);
+        } else if (ipMaladaptive !== pidMaladaptive) {
+          crossFindings.push(`Divergenza parziale su ${p.label}: IPIP T=${dIp.tScore} vs PID-5 T lin.=${dPid.tScore} (verificare se il disallineamento riflette stato acuto, sensibilità clinica differente o effetto della norma USA del PID-5).`);
+        }
+      });
+      const dC = getDomain(latestIpip, "C");
+      const fRpf = (latestPid5.facets || []).find((f) => f.code === "RPF");
+      if (dC && dC.tScore >= 60 && fRpf && fRpf.elevated) {
+        crossFindings.push(`Convergenza Ipercontrollo / Compulsività: Coscienziosità Big Five elevata (T=${dC.tScore}) associata a Perfezionismo Rigido PID-5 elevato (T lin.=${fRpf.tScore}), configurando il polo rigido/iper-coscienzioso dello spettro Disinibizione inverso.`);
+      }
+    }
+
+    // 3.2 Convergenza HiTOP multi-livello (Stato vs Tratto vs Screening vs Esterni)
+    const buckets = buildTieredComparisonRows(false);
+    const byHitop = new Map();
+    const pushHitop = (r, tier) => {
+      const k = r.hitopDomain || "Altri";
+      if (!byHitop.has(k)) byHitop.set(k, { state: [], trait: [], screen: [], ext: [] });
+      byHitop.get(k)[tier].push(r);
+    };
+    buckets.state.forEach((r) => pushHitop(r, "state"));
+    buckets.trait.forEach((r) => pushHitop(r, r.instrumentCode === "MMPI-2" || r.instrumentCode === "MCMI-III/IV" ? "ext" : "trait"));
+    buckets.screen.forEach((r) => pushHitop(r, "screen"));
+
+    byHitop.forEach((grp, spectrum) => {
+      const elevState = grp.state.filter((r) => r.elevated);
+      const elevTrait = grp.trait.filter((r) => r.elevated);
+      const elevScreen = grp.screen.filter((r) => r.elevated);
+      const elevExt = grp.ext.filter((r) => r.elevated);
+      const layersUp = [elevState.length > 0, elevTrait.length > 0, elevScreen.length > 0, elevExt.length > 0].filter(Boolean).length;
+      if (layersUp >= 2) {
+        const parts = [];
+        if (elevState.length) parts.push(`Stato (${elevState.map((r) => `${r.instrumentCode} ${r.code}`).join(", ")})`);
+        if (elevTrait.length) parts.push(`Tratto (${elevTrait.map((r) => `${r.instrumentCode} ${r.code}`).join(", ")})`);
+        if (elevScreen.length) parts.push(`Screening (${elevScreen.map((r) => `${r.instrumentCode} ${r.code}`).join(", ")})`);
+        if (elevExt.length) parts.push(`Referti esterni (${elevExt.map((r) => `${r.instrumentCode} ${r.code}`).join(", ")})`);
+        crossFindings.push(`Convergenza HiTOP multi-livello nello spettro «${spectrum}»: segnali concordanti su ${parts.join(" + ")}.`);
+      } else if (elevTrait.length > 0 && grp.state.length > 0 && elevState.length === 0) {
+        crossFindings.push(`Dissociazione Tratto > Stato in «${spectrum}»: tratti elevati (${elevTrait.map((r) => `${r.instrumentCode} ${r.code}`).join(", ")}) in assenza di elevazioni acute di stato, compatibile con profilo strutturale stabile non contaminato da crisi recente.`);
+      } else if (elevState.length > 0 && grp.trait.length > 0 && elevTrait.length === 0) {
+        crossFindings.push(`Dissociazione Stato > Tratto in «${spectrum}»: disagio acuto (${elevState.map((r) => `${r.instrumentCode} ${r.code}`).join(", ")}) a fronte di tratti stabili nella norma, compatibile con reazione situazionale o episodio circoscritto.`);
+      }
+    });
+
+    // 3.3 Incrocio DSM-5 AMPD Criterio A x Criterio B
+    const ampd = computeAMPDConvergence(latestPid5, latestLpfs);
+    if (ampd) {
+      if (distress && distress.freezeAMPD) {
+        crossFindings.push(`Incrocio DSM-5 AMPD (Criterio A × Criterio B) SOSPESO per contaminazione stato/tratto: ${distress.message} Ripetere PID-5 e LPFS-BF 2.0 a episodio acuto risolto.`);
+      } else {
+        const met = ampd.rows.filter((r) => r.elevated);
+        if (met.length > 0) {
+          crossFindings.push(`Convergenza DSM-5 AMPD: ${ampd.lpfsText} Regole politetiche Criterio B soddisfatte su: ${met.map((r) => `${r.name} (${r.elevatedCount}/${r.totalFacets}: ${r.elevatedList})`).join("; ")}. (Ipotesi dimensionale non diagnostica).`);
+        } else {
+          crossFindings.push(`Convergenza DSM-5 AMPD: ${ampd.lpfsText} Nessuno dei 6 profili specifici di personalità soddisfa le regole politetiche del Criterio B (faccette T≥65).`);
+        }
+      }
+    }
+
+    // 3.4 Gating di 2° stadio (eseguiti vs ancora scoperti)
+    const suggestedScreeners = suggestScreenersFromSessions(activeSessions);
+    if (suggestedScreeners.length > 0) {
+      const doneSugg = suggestedScreeners.filter((c) => latestByCode.has(c));
+      const missingSugg = suggestedScreeners.filter((c) => !latestByCode.has(c));
+      if (missingSugg.length > 0) {
+        crossFindings.push(`Percorso a due stadi (Gating): in base ai protocolli di Tratto/Stato risultano suggeriti ${suggestedScreeners.join(", ")}. Già somministrati: ${doneSugg.length ? doneSugg.join(", ") : "nessuno"}; ancora non somministrati: ${missingSugg.join(", ")}.`);
+      } else {
+        crossFindings.push(`Percorso a due stadi (Gating): tutti gli screener mirati indicati dal profilo base (${doneSugg.join(", ")}) sono già stati somministrati.`);
+      }
+    }
+
+    if (crossFindings.length === 0) {
+      const noCross = "Nessuna intersezione patologica o convergenza multi-livello rilevata al momento nei protocolli registrati.";
+      ch3Html.push(`<p>${escapeHtml(noCross)}</p>`);
+      ch3Md.push(noCross);
+    } else {
+      ch3Html.push(`<ul class="auto-report-list">${crossFindings.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`);
+      crossFindings.forEach((x) => ch3Md.push(`- ${x}`));
+    }
+    pushChapter("III. Sintesi Trasversale delle Intersezioni (HiTOP · Big Five ↔ PID-5 · AMPD · Esterni)", ch3Html, ch3Md);
+
+    /* ----- CAPITOLO IV: Evoluzione Longitudinale (RCI / MCID) ----- */
+    const ch4Html = [];
+    const ch4Md = [];
+    if (rciRows.length === 0) {
+      const noRci = "Al momento non risultano strumenti somministrati in almeno due date distinte: l'analisi statistica del cambiamento affidabile (RCI / MCID) si attiverà automaticamente alla prossima rivalutazione.";
+      ch4Html.push(`<p>${escapeHtml(noRci)}</p>`);
+      ch4Md.push(noRci);
+    } else {
+      const improved = rciRows.filter((r) => r.reliable && r.delta < 0 && r.instrumentCode !== "IPIP-NEO-120");
+      const worsened = rciRows.filter((r) => r.reliable && r.delta > 0 && r.instrumentCode !== "IPIP-NEO-120");
+      const traitShifted = rciRows.filter((r) => r.reliable && r.instrumentCode === "IPIP-NEO-120");
+      const stable = rciRows.filter((r) => !r.reliable);
+      const rciSummary = `Su ${rciRows.length} scale confrontate longitudinalmente (${state.rciMode === "prev_last" ? "penultima vs ultima" : "prima vs ultima"} rilevazione): ${improved.length} in miglioramento statisticamente affidabile, ${worsened.length} in peggioramento affidabile, ${traitShifted.length} variazioni affidabili Big Five e ${stable.length} stabili entro l'errore di misura.`;
+      ch4Html.push(`<p>${escapeHtml(rciSummary)}</p>`);
+      ch4Md.push(rciSummary);
+      const highlights = [...improved, ...worsened, ...traitShifted];
+      if (highlights.length > 0) {
+        const hlLines = highlights.map((r) => `${r.instrumentCode} · ${r.scaleLabel} (${r.t1Date} → ${r.t2Date}): da ${r.v1} a ${r.v2} (Δ = ${r.delta > 0 ? "+" : ""}${r.delta}; ${r.metricText} → ${r.outcome}).`);
+        ch4Html.push(`<ul class="auto-report-list">${hlLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`);
+        hlLines.forEach((l) => ch4Md.push(`- ${l}`));
+      }
+    }
+    pushChapter("IV. Evoluzione Longitudinale (Cambiamento Affidabile RCI / MCID)", ch4Html, ch4Md);
+
+    /* ----- CAPITOLO V: Riferimenti Normativi Italiani Open Access ----- */
+    const normRows = [];
+    latestByCode.forEach((s) => {
+      const ctx = evaluateItalianNormContext(s);
+      if (ctx) {
+        ctx.items.forEach((it) => {
+          normRows.push({ code: s.instrumentCode, date: s.date, source: ctx.source, summary: it.summary });
+        });
+      }
+    });
+    if (normRows.length > 0) {
+      const ch5Html = [
+        `<p class="meta-caption">Riferimenti descrittivi pubblicati su campioni italiani Open Access (nessuna conversione in percentili gaussiani su scale cliniche asimmetriche):</p>`,
+        `<ul class="auto-report-list">${normRows.map((r) => `<li><strong>${escapeHtml(r.code)} (${escapeHtml(r.date)}):</strong> ${escapeHtml(r.summary)} — <em>${escapeHtml(r.source)}</em></li>`).join("")}</ul>`
+      ];
+      const ch5Md = [
+        "_Riferimenti descrittivi pubblicati su campioni italiani Open Access (nessuna conversione in percentili gaussiani su scale cliniche asimmetriche):_",
+        ...normRows.map((r) => `- **${r.code} (${r.date}):** ${r.summary} — _${r.source}_`)
+      ];
+      pushChapter("V. Contesto Normativo Italiano (Fonti Open Access Verificate)", ch5Html, ch5Md);
+    }
+
+    /* ----- CAPITOLO VI: Checklist Operativa per il Colloquio & Disclaimer ----- */
+    const checklist = [];
+    if (emEval.active) checklist.push(`Priorità sicurezza: approfondire subito la segnalazione attiva su ${emEval.active.instrumentCode} (${emEval.active.date}).`);
+    if (valIssues.length > 0) checklist.push("Verificare insieme al soggetto i flag di validità/stile di risposta (velocità, coerenza, controlli attentivi, BIDR-16 o chiavi PID-5-ORS/INC) prima di interpretare i punteggi.");
+    if (distress && distress.freezeAMPD) checklist.push("Pianificare una rivalutazione dei tratti strutturali (PID-5 / LPFS-BF 2.0) dopo la riduzione dello stato acuto per separare stabilmente stato e tratto.");
+    const pclLatest = latestByCode.get("PCL-5");
+    if (pclLatest && (!pclLatest.anchor || pclLatest.anchor.criterionA !== "specific_event")) {
+      checklist.push("PCL-5: verificare in colloquio clinico la presenza di un evento indice conforme al Criterio A del DSM-5.");
+    }
+    const mdqLatest = latestByCode.get("MDQ");
+    if (mdqLatest && getDomain(mdqLatest, "SYM") && getDomain(mdqLatest, "SYM").elevated) {
+      checklist.push("MDQ positivo: verificare in colloquio la durata continua (≥ 4 giorni ipomania / ≥ 7 giorni mania), lo stacco dal funzionamento basale e l'assenza di induzione da sostanze/farmaci.");
+    }
+    if (suggestedScreeners.some((c) => !latestByCode.has(c))) {
+      const miss = suggestedScreeners.filter((c) => !latestByCode.has(c));
+      checklist.push(`Valutare se integrare in 2° stadio i moduli mirati suggeriti ancora scoperti: ${miss.join(", ")}.`);
+    }
+    if (activeMaterials.length > 0) {
+      checklist.push(`Correlare manualmente i ${activeMaterials.length} materiali/diari/allegati datati presenti nella sezione Materiali con gli andamenti sintomatici delle corrispondenti giornate.`);
+    }
+    if (checklist.length === 0) {
+      checklist.push("Nessuna criticità urgente rilevata; mantenere un eventuale monitoraggio longitudinale periodico sullo Stato (PHQ-9 / GAD-7 / DASS-21) se clinicamente indicato.");
+    }
+    const disclaimer =
+      "Nota metodologica: questa relazione è generata automaticamente in locale da un motore deterministico a regole psicometriche (senza intelligenza artificiale né analisi semantica dei testi liberi). Ha finalità esclusivamente descrittive e di supporto al colloquio; non costituisce diagnosi clinica né sostituisce uno psicologo abilitato o medico psichiatra.";
+    const ch6Html = [
+      `<ul class="auto-report-list">${checklist.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`,
+      `<p class="meta-caption" style="margin-top:0.55rem;">${escapeHtml(disclaimer)}</p>`
+    ];
+    const ch6Md = [
+      ...checklist.map((c) => `- ${c}`),
+      "",
+      `_${disclaimer}_`
+    ];
+    pushChapter("VI. Checklist Operativa per il Colloquio Clinico e Limiti Metodologici", ch6Html, ch6Md);
+
+    return {
+      hasData: true,
+      subtitle,
+      dayCount: days.length,
+      sessionCount: activeSessions.length,
+      days,
+      html: htmlBlocks.join(""),
+      markdown: mdLines.join("\n")
+    };
+  }
+
+  /* -------------------- Rendering Allegati Materiali per Stampa PDF -------------------- */
+  let pdfJsLoadPromise = null;
+  const PDFJS_CDN_SCRIPT = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+  const PDFJS_CDN_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+
+  function ensurePdfJsLoaded() {
+    if (typeof window === "undefined") return Promise.resolve(null);
+    if (window.pdfjsLib) {
+      if (window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_CDN_WORKER;
+      }
+      return Promise.resolve(window.pdfjsLib);
+    }
+    if (pdfJsLoadPromise) return pdfJsLoadPromise;
+    pdfJsLoadPromise = new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = PDFJS_CDN_SCRIPT;
+      script.async = true;
+      const timer = setTimeout(() => {
+        pdfJsLoadPromise = null;
+        resolve(null);
+      }, 12000);
+      script.onload = () => {
+        clearTimeout(timer);
+        if (window.pdfjsLib) {
+          if (window.pdfjsLib.GlobalWorkerOptions) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_CDN_WORKER;
+          }
+          resolve(window.pdfjsLib);
+        } else {
+          pdfJsLoadPromise = null;
+          resolve(null);
+        }
+      };
+      script.onerror = () => {
+        clearTimeout(timer);
+        pdfJsLoadPromise = null;
+        resolve(null);
+      };
+      document.head.appendChild(script);
+    });
+    return pdfJsLoadPromise;
+  }
+
+  async function renderPdfBlobToPrintPages(blob, fileName, pdfLib) {
+    if (!pdfLib) return null;
+    try {
+      const arrayBuf = await blob.arrayBuffer();
+      const loadingTask = pdfLib.getDocument({ data: new Uint8Array(arrayBuf) });
+      const pdfDoc = await loadingTask.promise;
+      const totalPages = pdfDoc.numPages || 0;
+      const maxPages = Math.min(totalPages, 40);
+      const pageFigures = [];
+      for (let p = 1; p <= maxPages; p += 1) {
+        const page = await pdfDoc.getPage(p);
+        const viewport = page.getViewport({ scale: 1.65 });
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.floor(viewport.width));
+        canvas.height = Math.max(1, Math.floor(viewport.height));
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const imgData = canvas.toDataURL("image/jpeg", 0.9);
+        pageFigures.push(`
+          <figure class="print-pdf-page">
+            <figcaption>${escapeHtml(fileName)} — Pagina ${p} di ${totalPages}</figcaption>
+            <img src="${imgData}" alt="${escapeHtml(fileName)} pagina ${p}">
+          </figure>
+        `);
+      }
+      if (totalPages > maxPages) {
+        pageFigures.push(`<div class="print-att-fallback">Mostrate le prime ${maxPages} pagine di ${totalPages} per mantenere sostenibile la stampa PDF.</div>`);
+      }
+      try { await pdfDoc.destroy(); } catch (_e) {}
+      return `<div class="print-pdf-pages">${pageFigures.join("")}</div>`;
+    } catch (err) {
+      console.error("Errore rendering PDF per stampa:", fileName, err);
+      return null;
+    }
+  }
+
+  async function renderSingleAttachmentForPrint(att, pdfLib) {
+    const info = classifyFile(att.name, att.mimeType);
+    const badge = att.badge || info.badge;
+    const headHtml = `<div class="print-att-head"><span>[${escapeHtml(badge)}] ${escapeHtml(att.name)}</span><span>${escapeHtml(formatFileSize(att.size))}</span></div>`;
+
+    let rec = null;
+    try {
+      rec = await getAttachmentRecord(att.id);
+    } catch (_e) {
+      rec = null;
+    }
+    if (!rec || !rec.blob) {
+      return `<div class="print-att-embed">${headHtml}<div class="print-att-fallback">Contenuto binario non disponibile nell'archivio IndexedDB locale di questo dispositivo.</div></div>`;
+    }
+
+    const blob = rec.blob;
+    const kind = info.kind;
+
+    if (kind === "markdown") {
+      const text = await blob.text();
+      return `<div class="print-att-embed">${headHtml}<div class="print-att-md">${renderSimpleMarkdown(text)}</div></div>`;
+    }
+
+    if (kind === "json") {
+      const raw = await blob.text();
+      let formatted = raw;
+      try {
+        formatted = JSON.stringify(JSON.parse(raw), null, 2);
+      } catch (_e) {
+        formatted = raw;
+      }
+      const limit = 120000;
+      const truncated = formatted.length > limit;
+      const shown = truncated ? formatted.slice(0, limit) : formatted;
+      const truncNote = truncated
+        ? `<div class="print-att-fallback">File JSON troncato ai primi 120 KB per stampa PDF (dimensione integrale: ${escapeHtml(formatFileSize(att.size))}).</div>`
+        : "";
+      return `<div class="print-att-embed">${headHtml}<pre class="print-att-json"><code>${escapeHtml(shown)}</code></pre>${truncNote}</div>`;
+    }
+
+    if (kind === "pdf") {
+      const pagesHtml = await renderPdfBlobToPrintPages(blob, att.name, pdfLib);
+      if (pagesHtml) {
+        return `<div class="print-att-embed">${headHtml}${pagesHtml}</div>`;
+      }
+      return `<div class="print-att-embed">${headHtml}<div class="print-att-fallback">Allegato PDF presente in locale ma non rasterizzabile in questo momento (se sei offline al primo avvio, collegati una volta a Internet per memorizzare il motore PDF.js nella cache PWA, oppure apri il PDF dalla sezione Materiali).</div></div>`;
+    }
+
+    if (kind === "image") {
+      const b64 = await blobToBase64(blob);
+      const mime = att.mimeType || inferMimeFromName(att.name) || "image/png";
+      return `<div class="print-att-embed">${headHtml}<figure class="print-img-figure"><img src="data:${escapeHtml(mime)};base64,${b64}" alt="${escapeHtml(att.name)}"></figure></div>`;
+    }
+
+    if (kind === "text") {
+      const raw = await blob.text();
+      const limit = 120000;
+      const truncated = raw.length > limit;
+      const shown = truncated ? raw.slice(0, limit) : raw;
+      const truncNote = truncated ? `<div class="print-att-fallback">Testo troncato ai primi 120 KB per stampa PDF.</div>` : "";
+      return `<div class="print-att-embed">${headHtml}<pre class="print-att-text">${escapeHtml(shown)}</pre>${truncNote}</div>`;
+    }
+
+    if (kind === "zip") {
+      const buf = await blob.arrayBuffer();
+      const entries = parseZipDirectory(buf);
+      if (entries && entries.length > 0) {
+        const rows = entries
+          .slice(0, 200)
+          .map((e) => `<tr><td>${escapeHtml(e.name)}</td><td class="num">${e.isDir ? "Cartella" : escapeHtml(formatFileSize(e.size))}</td></tr>`)
+          .join("");
+        return `<div class="print-att-embed">${headHtml}<div style="padding:0.5rem 0.75rem;"><table class="clinical-table"><thead><tr><th>Contenuto archivio ZIP (${entries.length} voci)</th><th class="num">Dimensione</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      }
+    }
+
+    return `<div class="print-att-embed">${headHtml}<div class="print-att-fallback">Formato file binario non espandibile direttamente in stampa (${escapeHtml(att.mimeType || "sconosciuto")}).</div></div>`;
+  }
+
+  function waitForPrintImages(container) {
+    if (!container) return Promise.resolve();
+    const imgs = Array.from(container.querySelectorAll("img"));
+    if (imgs.length === 0) return Promise.resolve();
+    return Promise.all(
+      imgs.map((img) => {
+        if (img.complete) return Promise.resolve();
+        return new Promise((res) => {
+          img.addEventListener("load", res, { once: true });
+          img.addEventListener("error", res, { once: true });
+          setTimeout(res, 4000);
+        });
+      })
+    );
+  }
+
+  async function triggerPdfPrintFlow(triggerBtn) {
+    const chkRep = document.getElementById("chk-print-include-report");
+    const chkAtt = document.getElementById("chk-print-include-attachments");
+    const includeReport = chkRep ? chkRep.checked : true;
+    const includeAttachments = chkAtt ? chkAtt.checked : true;
+
+    const prevText = triggerBtn ? triggerBtn.textContent : "";
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = "Preparazione PDF e allegati...";
+    }
+    try {
+      await buildPrintReport({ includeReport, includeAttachments });
+      await waitForPrintImages(document.getElementById("view-report-print"));
+      window.print();
+    } catch (err) {
+      console.error("Errore preparazione stampa PDF:", err);
+      showNotice("Errore durante la preparazione del documento di stampa.");
+    } finally {
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.textContent = prevText || "Stampa / Salva PDF";
+      }
+    }
+  }
+
   /* -------------------- Esportazione (Markdown & Print PDF) -------------------- */
   function renderExportSummary() {
     const s = getActiveSessions();
@@ -7136,7 +8394,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const activeMaterials = getActiveMaterials();
     const lines = [];
 
-    lines.push("# DeCOSPT v2.5.1 — Dossier di Valutazione Strutturato");
+    lines.push("# DeCOSPT v2.6.0 — Dossier di Valutazione Strutturato");
     lines.push("");
     lines.push(`- **Soggetto:** ${state.activeSubject}`);
     lines.push(`- **Norme Big Five attive:** ${(IPIP120_NORMS[getActiveIpipNormKey()] || IPIP120_NORMS.ADULT_ALL).label}`);
@@ -7166,6 +8424,12 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const distress = detectStateDistressAlert(activeSessions);
     if (distress) {
       lines.push(`> **Avviso contaminazione stato/tratto:** ${distress.message}`);
+      lines.push("");
+    }
+
+    const autoRep = buildAutomaticSubjectReport();
+    if (autoRep.hasData) {
+      lines.push(autoRep.markdown);
       lines.push("");
     }
 
@@ -7325,11 +8589,14 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     lines.push("");
     lines.push("---");
-    lines.push("_Documento generato localmente con DeCOSPT v2.5.1. Non costituisce diagnosi clinica né sostituisce la valutazione di uno psicologo abilitato o medico psichiatra._");
+    lines.push("_Documento generato localmente con DeCOSPT v2.6.0. Non costituisce diagnosi clinica né sostituisce la valutazione di uno psicologo abilitato o medico psichiatra._");
     return lines.join("\n");
   }
 
-  function buildPrintReport() {
+  async function buildPrintReport(options) {
+    const opts = options || {};
+    const includeReport = opts.includeReport !== undefined ? Boolean(opts.includeReport) : true;
+    const includeAttachments = opts.includeAttachments !== undefined ? Boolean(opts.includeAttachments) : true;
     const target = document.getElementById("view-report-print");
     const activeSessions = getActiveSessions();
     const activeMaterials = getActiveMaterials();
@@ -7338,6 +8605,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const distress = detectStateDistressAlert(activeSessions);
     const rciRows = computeLongitudinalRCI(activeSessions, state.rciMode);
     const buckets = buildTieredComparisonRows(false);
+    const autoRep = includeReport ? buildAutomaticSubjectReport() : { hasData: false, html: "", subtitle: "" };
 
     const renderTierTable = (title, rows) => {
       if (!rows.length) return "";
@@ -7430,6 +8698,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         (s) => `
           <h3>${escapeHtml(s.instrumentCode)} — ${escapeHtml(s.instrumentName)} (${escapeHtml(s.date)})</h3>
           <p class="meta-caption">${escapeHtml(s.layerLabel)} · Contesto: ${escapeHtml(s.context)} · Completezza: ${s.validity.completionPct}% · Mediana: ${s.validity.medianLatencySec ?? "—"} s (IQR ${s.validity.iqrLatencySec ?? "—"} s)</p>
+          ${renderItalianNormsBoxHtml(s)}
           <div class="chart-box">${renderProfileSVG(s)}</div>
           <table class="clinical-table">
             <thead>
@@ -7495,44 +8764,80 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       )
       .join("");
 
-    const materialsHtml = activeMaterials.length
-      ? `
-        <h3>Materiali Clinici e Note</h3>
+    let materialsHtml = "";
+    if (activeMaterials.length > 0) {
+      const sortedMats = [...activeMaterials].sort((a, b) => a.date.localeCompare(b.date));
+      const hasAnyPdf =
+        includeAttachments &&
+        sortedMats.some((m) =>
+          (m.attachments || []).some((a) => classifyFile(a.name, a.mimeType).kind === "pdf")
+        );
+      const pdfLib = hasAnyPdf ? await ensurePdfJsLoaded() : null;
+
+      const renderedMatItems = [];
+      for (let i = 0; i < sortedMats.length; i += 1) {
+        const m = sortedMats[i];
+        const atts = Array.isArray(m.attachments) ? m.attachments : [];
+        const chipsHtml = atts.length > 0
+          ? `<ul class="print-att-list">${atts
+              .map(
+                (a) =>
+                  `<li class="print-att-chip">[${escapeHtml(a.badge || classifyFile(a.name, a.mimeType).badge)}] ${escapeHtml(a.name)} (${escapeHtml(formatFileSize(a.size))})</li>`
+              )
+              .join("")}</ul>`
+          : "";
+
+        let embedsHtml = "";
+        if (includeAttachments && atts.length > 0) {
+          const blocks = [];
+          for (let j = 0; j < atts.length; j += 1) {
+            blocks.push(await renderSingleAttachmentForPrint(atts[j], pdfLib));
+          }
+          embedsHtml = `<div class="print-att-section">${blocks.join("")}</div>`;
+        }
+
+        renderedMatItems.push(`
+          <div class="entry-item">
+            <div class="entry-head"><span>${escapeHtml(m.date)} · ${escapeHtml(m.type)}</span></div>
+            <div class="entry-title">${escapeHtml(m.title)}</div>
+            ${m.content ? `<p class="entry-text">${escapeHtml(m.content)}</p>` : ""}
+            ${chipsHtml}
+            ${embedsHtml}
+          </div>
+        `);
+      }
+
+      materialsHtml = `
+        <h3>Materiali Clinici, Note e Allegati Incorporati</h3>
         <div class="entry-list">
-          ${[...activeMaterials]
-            .sort((a, b) => a.date.localeCompare(b.date))
-            .map(
-              (m) => `
-              <div class="entry-item">
-                <div class="entry-head"><span>${escapeHtml(m.date)} · ${escapeHtml(m.type)}</span></div>
-                <div class="entry-title">${escapeHtml(m.title)}</div>
-                ${m.content ? `<p class="entry-text">${escapeHtml(m.content)}</p>` : ""}
-                ${
-                  Array.isArray(m.attachments) && m.attachments.length > 0
-                    ? `<ul class="print-att-list">${m.attachments
-                        .map(
-                          (a) =>
-                            `<li class="print-att-chip">[${escapeHtml(a.badge || classifyFile(a.name, a.mimeType).badge)}] ${escapeHtml(a.name)} (${escapeHtml(formatFileSize(a.size))})</li>`
-                        )
-                        .join("")}</ul>`
-                    : ""
-                }
-              </div>
-            `
-            )
-            .join("")}
+          ${renderedMatItems.join("")}
+        </div>
+      `;
+    }
+
+    const autoRepPrintHtml = autoRep.hasData
+      ? `
+        <div class="auto-report-panel">
+          <div class="auto-report-toolbar">
+            <div>
+              <h3>Relazione Automatica Integrata (Giorno per Giorno · Deterministica)</h3>
+              <span class="meta-caption">${escapeHtml(autoRep.subtitle)} · Regole psicometriche locali, nessuna AI</span>
+            </div>
+          </div>
+          <div class="auto-report-body">${autoRep.html}</div>
         </div>
       `
       : "";
 
     target.innerHTML = `
       <div class="section-header">
-        <h2>Rapporto Psicometrico — DeCOSPT v2.5.1</h2>
+        <h2>Rapporto Psicometrico — DeCOSPT v2.6.0</h2>
         <span class="meta-caption">Soggetto: ${escapeHtml(state.activeSubject)} · Generato il ${todayISO()} · Uso documentale non diagnostico</span>
       </div>
       ${emSession ? renderEmergencyBannerHtml(`${emSession.date} · ${emSession.clinicalSummary}`, getSessionEmergencyLevel(emSession)) : ""}
       ${renderResolvedHistoryHtml(emEval.resolvedHistory)}
       ${distress ? `<div class="method-alert"><strong>Avviso contaminazione stato/tratto:</strong> ${escapeHtml(distress.message)}</div>` : ""}
+      ${autoRepPrintHtml}
       ${rciHtml}
       ${renderTierTable("A. Stato Acuto e Sintomi Recenti (7–28 giorni)", buckets.state)}
       ${renderTierTable("B. Struttura e Tratti di Personalità (HiTOP · AMPD · Big Five · Esterni)", buckets.trait)}
@@ -7750,6 +9055,19 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       refreshAllViews();
       showNotice(`Chiavi PID-5 salvate: ORS (${orsItems.length} item), INC (${incPairs.length} coppie).`);
     });
+
+    const loadAcademicKeysBtn = document.getElementById("btn-load-academic-pid5-keys");
+    if (loadAcademicKeysBtn) {
+      loadAcademicKeysBtn.addEventListener("click", () => {
+        state.pid5CustomKeys = {
+          orsItems: [...VERIFIED_ACADEMIC_PID5_KEYS.orsItems],
+          incPairs: VERIFIED_ACADEMIC_PID5_KEYS.incPairs.map((p) => ({ a: p.a, b: p.b }))
+        };
+        saveArchive();
+        refreshAllViews();
+        showNotice("Caricate chiavi accademiche verificate: PID-5-ORS (Sellbom 2018 · 10 item) e PID-5-INC (Keeley 2016 · 20 coppie).");
+      });
+    }
 
     document.getElementById("btn-clear-pid5-keys").addEventListener("click", () => {
       state.pid5CustomKeys = { orsItems: [], incPairs: [] };
@@ -8433,9 +9751,8 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       downloadFile(`DeCOSPT_${slugSubject()}_dossier_${todayISO()}.md`, buildMarkdownDossier(), "text/markdown;charset=utf-8");
     });
 
-    document.getElementById("btn-print-pdf").addEventListener("click", () => {
-      buildPrintReport();
-      window.print();
+    document.getElementById("btn-print-pdf").addEventListener("click", (e) => {
+      triggerPdfPrintFlow(e.currentTarget);
     });
 
     document.getElementById("input-import-archive").addEventListener("change", (e) => {
@@ -8515,7 +9832,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           saveArchive();
           refreshAllViews();
           const filesMsg = restoredFiles > 0 ? `, ${restoredFiles} allegati ripristinati` : "";
-          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x, v2.0, v2.1, v2.2, v2.3, v2.4, v2.5 e v2.5.1).`);
+          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x–v2.6.0).`);
         } catch (err) {
           showNotice("File archivio non valido.");
         }
