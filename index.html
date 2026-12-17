@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>DeCOSPT v2.3 — Protocollo di Valutazione Locale</title>
+  <title>DeCOSPT v2.4 — Protocollo di Valutazione Locale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -2401,7 +2401,7 @@ details.clean-details.tracker-details > summary strong {
         <div class="export-card">
           <div>
             <h4>Ripristino archivio (JSON)</h4>
-            <p>Importa archivi JSON (compatibile con v1.x, v2.0, v2.1, v2.2 e v2.3) o svuota i dati del soggetto attivo.</p>
+            <p>Importa archivi JSON (compatibile con v1.x, v2.0, v2.1, v2.2, v2.3 e v2.4) o svuota i dati del soggetto attivo.</p>
           </div>
           <div class="btn-group">
             <label class="btn btn-quiet" for="input-import-archive">Importa JSON</label>
@@ -2503,7 +2503,13 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   </script>
   <script>
 /**
- * DeCOSPT v2.3 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * DeCOSPT v2.4 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * Novità v2.4:
+ *  - Scoring fedele ai manuali: PCL-5 cluster DSM-5 (item ≥ 2), ASRS-v1.1 caselle ombreggiate OMS, C-SSRS triage gerarchico con ramificazione e doppia finestra temporale (lifetime / 3 mesi), PQ-16 con scala Distress 0–48, PHQ-9 Item 10 + flag Item 9, DAST-10 skip logic da Item 1, DES-II soglie normative
+ *  - Standardizzazione normativa in punti T / percentili: IPIP-NEO-120 (norme Johnson 2014 per sesso/età) e PID-5 (norme rappr. Krueger 2012 / Miller 2022, T ≥ 65), eliminazione soglie arbitrarie sulle sottoscale di LPFS-BF 2.0, OCI-R e AQ-50
+ *  - Regole politetiche ufficiali DSM-5 Sez. III per convergenza AMPD con congelamento automatico in presenza di stato acuto moderato/grave
+ *  - Tassonomia HiTOP corretta (OCI-R Internalizzante, MDQ Mania, polarità inverse dichiarate e doppi domini PID-5)
+ *  - Validità di risposta rigorosa: latenza normalizzata sulla lunghezza testuale, longstring selettivo su inventari multi-costrutto a polarità alternata, coerenza polarità intra-scala e Even-Odd r_EO, distinzione trasparente licenze open vs copyright
  * Novità v2.3:
  *  - Somministrazione semplificata unificata (default, stile MMPI / MCMI) senza dettagli dei singoli test, con pausa/riprendi automatico e checkbox per ripristinare la vista dettagliata per singolo test
  *  - Rivalidazione cache HTTP nel Service Worker per aggiornamenti immediati su GitHub Pages / PWA
@@ -7776,7 +7782,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const attachmentsData = await collectAttachmentsData(mats);
       const payload = {
         application: "DeCOSPT",
-        version: "2.3",
+        version: "2.4",
         subject: state.activeSubject,
         exportedAt: new Date().toISOString(),
         sessions: getActiveSessions(),
@@ -7794,7 +7800,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       const attachmentsData = await collectAttachmentsData(state.materials);
       const payload = {
         application: "DeCOSPT",
-        version: "2.3",
+        version: "2.4",
         subjects: state.subjects,
         pid5CustomKeys: state.pid5CustomKeys,
         exportedAt: new Date().toISOString(),
@@ -7953,7 +7959,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           saveArchive();
           refreshAllViews();
           const filesMsg = restoredFiles > 0 ? `, ${restoredFiles} allegati ripristinati` : "";
-          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x, v2.0, v2.1, v2.2 e v2.3).`);
+          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x, v2.0, v2.1, v2.2, v2.3 e v2.4).`);
         } catch (err) {
           showNotice("File archivio non valido.");
         }
