@@ -1,4 +1,4 @@
-const CACHE_NAME = "decospt-v2.5.1-cache-1";
+const CACHE_NAME = "decospt-v2.6.0-cache-1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -32,6 +32,22 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+  // Allow caching the optional PDF.js library used to embed Material PDF attachments into printable reports
+  if (url.origin === "https://cdn.jsdelivr.net" && url.pathname.startsWith("/npm/pdfjs-dist@3.11.174/")) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        });
+      })
+    );
+    return;
+  }
   if (url.origin !== self.location.origin) return;
 
   // Network-first with HTTP cache revalidation for HTML/documents so GitHub Pages
