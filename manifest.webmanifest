@@ -1,7 +1,7 @@
 {
   "name": "DeCOSPT — Protocollo di Valutazione Locale",
   "short_name": "DeCOSPT",
-  "description": "Derivated and Complete Open Source Personality Test — applicazione locale nel browser.",
+  "description": "Derived and Complete Open Source Personality Test — applicazione locale nel browser.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
