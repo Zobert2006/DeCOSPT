@@ -36,21 +36,21 @@ Descrivono le caratteristiche più stabili nel tempo e verificano che le rispost
 ### 2. Qui e Ora · Stato *(come stai nelle ultime settimane)*
 Fotografano il momento presente e sono pensati per essere ripetuti a distanza di settimane o mesi per osservare miglioramenti o fasi di maggiore difficoltà.
 - **DASS-21** *(21 domande)* — Depressione, ansia e stress negli ultimi 7 giorni.
-- **PHQ-9** *(9 domande)* — Sintomi depressivi nelle ultime 2 settimane.
+- **PHQ-9** *(9 domande + item 10 di compromissione funzionale)* — Sintomi depressivi nelle ultime 2 settimane, con flag di sicurezza dedicato sull'Item 9.
 - **GAD-7** *(7 domande)* — Ansia generalizzata nelle ultime 2 settimane.
 - **PHQ-15** *(15 domande)* — Carico di sintomi fisici e somatici nelle ultime 4 settimane.
 
 ### 3. Screening Mirati *(aree specifiche, facoltativi)*
 Questionari brevi ad alta sensibilità utili per raccogliere segnali preliminari su temi specifici da approfondire eventualmente in sede clinica.
 - **MDQ** *(15 domande)* — Episodi di umore elevato / spettro bipolare.
-- **PQ-16** *(16 domande)* — Esperienze percettive o convinzioni insolite.
-- **PCL-5** *(20 domande)* — Sintomi legati a eventi traumatici (PTSD).
-- **DES-II** *(28 domande)* — Frequenza di esperienze dissociative.
-- **OCI-R** *(18 domande)* — Pensieri ossessivi e comportamenti compulsivi.
-- **ASRS-v1.1** *(18 domande)* — Difficoltà attentive e impulsività nell'adulto (ADHD).
+- **PQ-16** *(16 domande + scala di Distress 0–3 condizionale per ogni item «Vero»)* — Esperienze percettive o convinzioni insolite con valutazione del disagio associato (Ising et al., 2012).
+- **PCL-5** *(20 domande)* — Sintomi legati a eventi traumatici (PTSD), con regola di positività di cluster DSM-5 (conteggio item ≥ 2) e ancoraggio al Criterio A.
+- **DES-II** *(28 domande)* — Frequenza di esperienze dissociative (con fascia normativa < 15 e nota metodologica sul Taxon DES-T).
+- **OCI-R** *(18 domande)* — Pensieri ossessivi e comportamenti compulsivi (spettro Internalizzante · Paura/DOC).
+- **ASRS-v1.1** *(18 domande)* — Difficoltà attentive e impulsività nell'adulto (ADHD), con scoring ufficiale OMS a caselle ombreggiate asimmetriche sulla Parte A.
 - **AQ-50** *(50 domande)* — Tratti legati allo spettro autistico.
-- **AUDIT** *(10 domande)* e **DAST-10** *(10 domande)* — Rapporto con alcol e sostanze.
-- **C-SSRS** *(6 domande)* — Screening strutturato del rischio suicidario (facoltativo, di supporto al colloquio clinico).
+- **AUDIT** *(10 domande)* e **DAST-10** *(10 domande con salto automatico da Item 1 = No)* — Rapporto con alcol e sostanze.
+- **C-SSRS** *(triage gerarchico con ramificazione da Item 2 e doppia finestra temporale lifetime / ultimi 3 mesi su Item 6)* — Screening strutturato del rischio suicidario (facoltativo, di supporto al colloquio clinico).
 
 ---
 
@@ -100,7 +100,11 @@ In caso di forte sofferenza emotiva o emergenza, rivolgiti subito a un professio
 
 ---
 
-## Fonti e attribuzioni
+## Fonti, attribuzioni e distinzione delle licenze
 
-Tutti i questionari inclusi, i costrutti e i relativi diritti restano di proprietà dei rispettivi autori ed editori scientifici (tra cui Weekers et al. per LPFS-BF 2.0; Krueger et al. / APA per PID-5; Johnson / IPIP per IPIP-NEO-120; Paulhus e Hart et al. per BIDR-16; Lovibond & Lovibond per DASS-21; Kroenke, Spitzer & Williams per PHQ-9, GAD-7 e PHQ-15; Hirschfeld et al. per MDQ; Ising et al. per PQ-16; Weathers et al. per PCL-5; Bernstein & Putnam per DES-II; Foa et al. per OCI-R; OMS / Kessler et al. per ASRS-v1.1; Baron-Cohen et al. per AQ-50; OMS / Babor et al. per AUDIT; Skinner per DAST-10; Posner et al. / Columbia Lighthouse Project per C-SSRS Screener).  
+Non tutti gli strumenti gratuiti sono di pubblico dominio. Per trasparenza giuridica e scientifica, i moduli sono distinti in due categorie:
+
+- **Pubblico dominio / libera riproduzione (open):** IPIP-NEO-120 (Johnson, 2014 / IPIP), DASS-21 (Lovibond & Lovibond, 1995; it. Bottesi et al., 2015), PHQ-9, GAD-7 e PHQ-15 (Kroenke, Spitzer & Williams; distribuzione libera Pfizer), PCL-5 (Weathers et al., 2013; US Dept. of Veterans Affairs / NCPTSD), AUDIT (OMS / Babor et al., 2001), CTRL-INF (item di controllo aperti locali).
+- **Gratuiti per uso clinico o ricerca individuale ma soggetti a copyright (ridistribuzione software soggetta a permesso degli editori/autori):** PID-5 (Krueger et al. / APA; it. Fossati et al.), LPFS-BF 2.0 (Weekers et al. / De Viersprong; it. Gritti et al., 2025), BIDR-16 (Paulhus; Hart et al., 2015), MDQ (Hirschfeld et al., 2000), PQ-16 (Ising et al., 2012; it. Pelizza, Azzali, Raballo), DES-II (Carlson & Putnam, 1993), OCI-R (Foa et al., 2002; it. Sica et al., 2009), ASRS-v1.1 (OMS / Kessler et al., 2005; Harvard/NYU), AQ-50 (Baron-Cohen et al. / Autism Research Centre; it. Ruta et al., 2012), DAST-10 (Skinner, 1982 / CAMH), C-SSRS Screener (Posner et al. / Columbia Lighthouse Project).
+
 I riferimenti a MMPI-2 e MCMI-III/IV riguardano esclusivamente l'inserimento manuale di punteggi provenienti da referti clinici esterni già in possesso dell'utente: nessun item, chiave o algoritmo proprietario è presente in questo progetto.
