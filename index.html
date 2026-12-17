@@ -4628,12 +4628,16 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       };
       const subMap = {
         excluded: "sostanze/farmaci esclusi",
+        no: "sostanze/farmaci esclusi",
         possible: "possibile influenza sostanze/farmaci",
         unset: "sostanze/farmaci non valutati"
       };
       const warn = a.duration === "hours" || a.duration === "continuous" || a.duration === "unset" || a.substances === "possible";
+      const durTxt = durMap[a.duration || "unset"] || String(a.duration);
+      const baseTxt = baseMap[a.baselineShift || "unset"] || String(a.baselineShift);
+      const subTxt = subMap[a.substances || "unset"] || String(a.substances);
       return {
-        text: `Criteri temporali MDQ: ${durMap[a.duration || "unset"]} · ${baseMap[a.baselineShift || "unset"]} · ${subMap[a.substances || "unset"]}.`,
+        text: `Criteri temporali MDQ: ${durTxt} · ${baseTxt} · ${subTxt}.`,
         warning: warn
       };
     }
@@ -7781,7 +7785,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       if (v.completionPct < 85) hasOmissions = true;
       if (v.rapidFlagged) hasFast = true;
       if (v.longstringApplicable && v.longstringFlagged) hasRepetitive = true;
-      if ((v.coherence && v.coherence.flagged) || (v.evenOdd && v.evenOdd.flagged)) hasInconsistent = true;
+      if (v.coherence && (v.coherence.polarityFlagged || v.coherence.evenOddFlagged)) hasInconsistent = true;
       if (s.instrumentCode === "CTRL-INF" && getDomain(s, "ERR") && getDomain(s, "ERR").indexValue > 0) hasCtrlErr = true;
       if (s.instrumentCode === "BIDR-16") {
         if (getDomain(s, "IM") && getDomain(s, "IM").elevated) hasImHigh = true;
@@ -8479,8 +8483,8 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       if (v.completionPct < 85) valIssues.push(`${s.instrumentCode} (${s.date}): completezza ridotta (${v.completionPct}%, ${v.omissions} omissioni).`);
       if (v.rapidFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): quota elevata di risposte rapide normalizzate (${v.rapidPct}%, mediana ${v.medianLatencySec ?? "—"} s).`);
       if (v.longstringApplicable && v.longstringFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): sequenza ripetitiva (longstring = ${v.maxStraightRun}).`);
-      if (v.coherence && v.coherence.flagged) valIssues.push(`${s.instrumentCode} (${s.date}): incoerenza di polarità intra-scala (${v.coherence.summary || "flag attivo"}).`);
-      if (v.evenOdd && v.evenOdd.flagged) valIssues.push(`${s.instrumentCode} (${s.date}): bassa coerenza Even-Odd (r_EO = ${v.evenOdd.r}).`);
+      if (v.coherence && v.coherence.polarityFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): incoerenza di polarità intra-scala (${v.coherence.polarityDetail || "flag attivo"}, Δ=${v.coherence.polarityMeanNormDiff}).`);
+      if (v.coherence && v.coherence.evenOddFlagged) valIssues.push(`${s.instrumentCode} (${s.date}): bassa coerenza Even-Odd (r_EO = ${v.coherence.evenOddR}).`);
       if (s.instrumentCode === "CTRL-INF") {
         const err = getDomain(s, "ERR");
         if (err && err.indexValue > 0) ctrlErrors = { date: s.date, score: err.indexValue, status: err.status };
@@ -8689,7 +8693,9 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
             const pos = Boolean(sym && sym.elevated);
             if (pos) dayMdqPositive = true;
             const anc = formatAnchorSummary(s);
-            scLines.push(`MDQ (Spettro bipolare): ${s.clinicalSummary || `sintomi ${fmtVal(sym && sym.indexValue)}/13`}${anc ? ` · ${anc.text}` : ""}.`);
+            const sumClean = String(s.clinicalSummary || `sintomi ${fmtVal(sym && sym.indexValue)}/13`).replace(/\.+$/, "");
+            const ancClean = anc ? String(anc.text).replace(/\.+$/, "") : "";
+            scLines.push(`MDQ (Spettro bipolare): ${sumClean}${ancClean ? ` · ${ancClean}` : ""}.`);
           } else if (s.instrumentCode === "PQ-16") {
             const pq = getDomain(s, "PQ16");
             const dist = getDomain(s, "DISTRESS");
@@ -8835,17 +8841,27 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       }
     }
 
-    // 3.2 Convergenza HiTOP multi-livello (Stato vs Tratto vs Screening vs Esterni)
-    const buckets = buildTieredComparisonRows(false);
+    // 3.2 Convergenza HiTOP multi-livello (Stato vs Tratto/Faccette elevate vs Screening vs Esterni)
+    const buckets = buildTieredComparisonRows(true);
+    const normalizeSpectrumKey = (sp) =>
+      String(sp || "Altri")
+        .replace(/\s*\(polarità inversa:[^)]+\)\s*/gi, "")
+        .replace(/\s*\(Paura \/ DOC\)\s*/gi, "")
+        .trim() || "Altri";
     const byHitop = new Map();
     const pushHitop = (r, tier) => {
-      const k = r.hitopDomain || "Altri";
+      const k = normalizeSpectrumKey(r.hitopDomain);
       if (!byHitop.has(k)) byHitop.set(k, { state: [], trait: [], screen: [], ext: [] });
       byHitop.get(k)[tier].push(r);
     };
     buckets.state.forEach((r) => pushHitop(r, "state"));
-    buckets.trait.forEach((r) => pushHitop(r, r.instrumentCode === "MMPI-2" || r.instrumentCode === "MCMI-III/IV" ? "ext" : "trait"));
-    buckets.screen.forEach((r) => pushHitop(r, "screen"));
+    buckets.trait.forEach((r) => {
+      const isExt = r.instrumentCode === "MMPI-2" || r.instrumentCode === "MCMI-III/IV";
+      if (isExt || r.level === "Dominio" || r.elevated) pushHitop(r, isExt ? "ext" : "trait");
+    });
+    buckets.screen.forEach((r) => {
+      if (r.level === "Dominio" || r.elevated) pushHitop(r, "screen");
+    });
 
     byHitop.forEach((grp, spectrum) => {
       const elevState = grp.state.filter((r) => r.elevated);
