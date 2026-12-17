@@ -1,6 +1,6 @@
 # DeCOSPT
 
-**Derivated and Complete Open Source Personality Test** — *Protocollo di auto-valutazione della personalità e monitoraggio nel tempo*
+**Derived and Complete Open Source Personality Test** — *Protocollo di auto-valutazione della personalità e monitoraggio nel tempo*
 
 > **[Apri DeCOSPT nel browser](https://zobert2006.github.io/DeCOSPT/)**  
 > Funziona su computer, smartphone e tablet, senza registrazione e con salvataggio esclusivamente sul proprio dispositivo.
