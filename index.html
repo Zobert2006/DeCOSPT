@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>DeCOSPT v2.6.0 — Protocollo di Valutazione Locale</title>
+  <title>DeCOSPT v2.6.1 — Protocollo di Valutazione Locale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -1030,6 +1030,46 @@ table.clinical-table .code {
   padding: 0.75rem 0.95rem;
   margin: 0.65rem 0 0.9rem;
   font-size: 0.9rem;
+}
+
+.report-style-switch {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.report-style-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  padding: 0.28rem 0.65rem;
+  cursor: pointer;
+}
+
+.report-style-btn + .report-style-btn {
+  border-left: 1px solid var(--rule);
+}
+
+.report-style-btn.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 500;
+}
+
+.auto-report-prose p {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  margin: 0 0 0.72rem;
+  max-width: 78ch;
+}
+
+.auto-report-strengths {
+  border-left: 2.5px solid var(--ink-muted);
+  background: var(--surface-subtle);
+  padding: 0.6rem 0.85rem;
+  margin: 0.55rem 0 0.75rem;
 }
 
 /* Allegati incorporati nel Report PDF stampabile */
@@ -2194,7 +2234,7 @@ details.clean-details.tracker-details > summary strong {
     <div class="header-inner">
       <div class="brand">
         <h1 class="brand-title">DeCOSPT</h1>
-        <p class="brand-subtitle">Derivated and Complete Open Source Personality Test · v2.6.0</p>
+        <p class="brand-subtitle">Derivated and Complete Open Source Personality Test · v2.6.1</p>
       </div>
       <nav class="primary-nav" aria-label="Sezioni">
         <button class="nav-btn is-active" data-view="somministrazione">Somministrazione</button>
@@ -2821,6 +2861,14 @@ details.clean-details.tracker-details > summary strong {
               <input id="chk-print-include-report" type="checkbox" checked>
               <span>Includi Relazione Automatica (giorno per giorno)</span>
             </label>
+            <div class="field" style="margin: 0.35rem 0 0.45rem;">
+              <label for="select-print-report-style" style="font-size: 0.78rem;">Stile della relazione nel PDF</label>
+              <select id="select-print-report-style" style="font-size: 0.85rem; padding: 0.28rem 0.45rem;">
+                <option value="plain" selected>Spiegazione semplice (comprensibile a tutti)</option>
+                <option value="both">Entrambe (Spiegazione semplice + Versione tecnica)</option>
+                <option value="technical">Solo versione tecnica (per specialisti)</option>
+              </select>
+            </div>
             <label class="inline-check export-inline-opt">
               <input id="chk-print-include-attachments" type="checkbox" checked>
               <span>Incorpora allegati Materiali (PDF, Markdown, JSON, immagini)</span>
@@ -2832,7 +2880,7 @@ details.clean-details.tracker-details > summary strong {
         <div class="export-card">
           <div>
             <h4>Ripristino archivio (JSON)</h4>
-            <p>Importa archivi JSON (compatibile con v1.x, v2.0–v2.6.0) o svuota i dati del soggetto attivo.</p>
+            <p>Importa archivi JSON (compatibile con v1.x, v2.0–v2.6.1) o svuota i dati del soggetto attivo.</p>
           </div>
           <div class="btn-group">
             <label class="btn btn-quiet" for="input-import-archive">Importa JSON</label>
@@ -2870,7 +2918,7 @@ details.clean-details.tracker-details > summary strong {
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-head">
-        <span class="footer-brand">DeCOSPT · v2.6.0</span>
+        <span class="footer-brand">DeCOSPT · v2.6.1</span>
         <span>Protocollo locale di somministrazione fedele, documentazione psicometrica e monitoraggio longitudinale</span>
       </div>
       <div class="footer-grid">
@@ -2934,7 +2982,9 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
   </script>
   <script>
 /**
- * DeCOSPT v2.6.0 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * DeCOSPT v2.6.1 — Motore Psicometrico Locale (vanilla JS, zero dipendenze)
+ * Novità v2.6.1:
+ *   - Relazione Narrativa Semplice (predefinita, comprensibile a tutti, senza sigle o gergo clinico, con punti di forza e date in italiano) affiancata alla Versione Tecnica commutabile con 1 click in Comparazione e selezionabile in Stampa PDF / Markdown
  * Novità v2.6.0:
  *   - Relazione Automatica Integrata per soggetto (giorno per giorno + intersezioni trasversali HiTOP/AMPD/Big Five/Esterni/RCI), 100% deterministica rule-based senza intelligenza artificiale
  *   - Incorporamento nel Report PDF stampabile dei documenti allegati in Materiali (PDF pagina per pagina via PDF.js, Markdown renderizzato, JSON formattato, immagini, archivi ZIP e testo)
@@ -3273,6 +3323,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     includeFacetsInComparison: false,
     rciMode: "first_last",
     compFilter: "all",
+    reportStyle: "plain",
     trackerOpen: true,
     detailedView: false,
     simplified: {
@@ -6912,31 +6963,48 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     const autoRepBlock = document.getElementById("comparison-autoreport-block");
     if (autoRepBlock) {
-      const autoRep = buildAutomaticSubjectReport();
+      const styleMode = state.reportStyle === "technical" ? "technical" : "plain";
+      const autoRep = styleMode === "technical" ? buildAutomaticSubjectReport() : buildPlainLanguageSubjectReport();
       autoRepBlock.dataset.hasData = autoRep.hasData ? "true" : "false";
       if (autoRep.hasData) {
+        const titleTxt = styleMode === "plain"
+          ? "Relazione Narrativa Semplice (Giorno per Giorno · Per tutti)"
+          : "Relazione Tecnica Integrata (Giorno per Giorno · Per clinici)";
+        const subCaption = styleMode === "plain"
+          ? `${autoRep.subtitle} · Racconto chiaro senza termini tecnici né AI`
+          : `${autoRep.subtitle} · Regole psicometriche locali, nessuna AI`;
         autoRepBlock.innerHTML = `
           <div class="auto-report-panel">
             <div class="auto-report-toolbar">
               <div>
-                <h3>Relazione Automatica Integrata (Giorno per Giorno · Deterministica)</h3>
-                <span class="meta-caption">${escapeHtml(autoRep.subtitle)} · Regole psicometriche locali, nessuna intelligenza artificiale</span>
+                <h3>${escapeHtml(titleTxt)}</h3>
+                <span class="meta-caption">${escapeHtml(subCaption)}</span>
               </div>
-              <div class="btn-group no-print">
+              <div class="btn-group no-print" style="align-items: center;">
+                <div class="report-style-switch" role="group" aria-label="Stile relazione">
+                  <button type="button" class="report-style-btn ${styleMode === "plain" ? "is-active" : ""}" data-report-style="plain">Spiegazione semplice</button>
+                  <button type="button" class="report-style-btn ${styleMode === "technical" ? "is-active" : ""}" data-report-style="technical">Versione tecnica</button>
+                </div>
                 <button id="btn-copy-autoreport-md" class="btn btn-quiet btn-xs" type="button">Copia testo</button>
                 <button id="btn-print-from-autoreport" class="btn btn-primary btn-xs" type="button">Stampa / PDF</button>
               </div>
             </div>
-            <div class="auto-report-body">${autoRep.html}</div>
+            <div class="auto-report-body ${styleMode === "plain" ? "auto-report-prose" : ""}">${autoRep.html}</div>
           </div>
         `;
+        autoRepBlock.querySelectorAll("[data-report-style]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.reportStyle = btn.dataset.reportStyle === "technical" ? "technical" : "plain";
+            renderComparisonView();
+          });
+        });
         const cpBtn = document.getElementById("btn-copy-autoreport-md");
         if (cpBtn) {
           cpBtn.addEventListener("click", async () => {
             try {
               if (navigator.clipboard && navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(autoRep.markdown);
-                showNotice("Relazione automatica copiata negli appunti (formato Markdown).");
+                showNotice("Relazione automatica copiata negli appunti.");
               } else {
                 downloadFile(`DeCOSPT_${slugSubject()}_relazione_${todayISO()}.md`, autoRep.markdown, "text/markdown;charset=utf-8");
               }
@@ -6947,7 +7015,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
         }
         const prBtn = document.getElementById("btn-print-from-autoreport");
         if (prBtn) {
-          prBtn.addEventListener("click", () => triggerPdfPrintFlow(prBtn));
+          prBtn.addEventListener("click", () => triggerPdfPrintFlow(prBtn, { reportStyle: styleMode }));
         }
       } else {
         autoRepBlock.innerHTML = "";
@@ -7548,7 +7616,761 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     hydrateMaterialThumbnails();
   }
 
-  /* -------------------- Relazione Automatica Integrata (Deterministica · Zero AI) -------------------- */
+  /* -------------------- Relazione Narrativa Semplice (Per Tutti · Deterministica · Zero AI) -------------------- */
+  const ITALIAN_MONTHS = [
+    "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+    "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"
+  ];
+
+  function formatHumanDateIT(isoDate) {
+    const m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return String(isoDate || "data non indicata");
+    const year = Number(m[1]);
+    const month = Number(m[2]) - 1;
+    const day = Number(m[3]);
+    if (month < 0 || month > 11 || day < 1 || day > 31) return String(isoDate);
+    const dayStr = day === 1 ? "1°" : String(day);
+    return `${dayStr} ${ITALIAN_MONTHS[month]} ${year}`;
+  }
+
+  function joinItalianList(items) {
+    const clean = (items || []).filter(Boolean);
+    if (clean.length === 0) return "";
+    if (clean.length === 1) return clean[0];
+    if (clean.length === 2) return `${clean[0]} e ${clean[1]}`;
+    return `${clean.slice(0, -1).join(", ")} e ${clean[clean.length - 1]}`;
+  }
+
+  const PID5_PLAIN_FACETS = {
+    ANH: "fatica a provare piacere o gioia nelle cose di tutti i giorni",
+    ANX: "tendenza a preoccuparsi spesso e a temere che possa succedere qualcosa di brutto",
+    ATT: "bisogno marcato di sentirsi notati, considerati o al centro dell'attenzione",
+    CAL: "distacco emotivo di fronte alla sofferenza o ai sentimenti degli altri",
+    DEC: "tendenza a non dire sempre tutto apertamente o ad adattare i fatti a proprio favore",
+    DEP: "tendenza allo scoraggiamento, al pessimismo o a sentirsi poco validi come persona",
+    DST: "facilità a distrarsi e fatica a mantenere la concentrazione a lungo",
+    ECC: "modi di pensare, parlare o comportarsi che gli altri percepiscono come insoliti o fuori dagli schemi",
+    EML: "emozioni molto intense che cambiano velocemente anche per motivi piccoli",
+    GRD: "sensazione di avere qualità superiori agli altri o di meritare un trattamento speciale",
+    HOS: "facilità a irritarsi, arrabbiarsi o reagire in modo brusco quando ci si sente provocati",
+    IMP: "tendenza ad agire sull'onda del momento senza fermarsi prima a pesare le conseguenze",
+    INT: "tendenza a tenere a distanza i legami affettivi stretti e le relazioni intime",
+    IRR: "fatica a mantenere gli impegni presi, le scadenze o le responsabilità quotidiane",
+    MAN: "propensione a usare fascino o persuasione per orientare gli altri verso ciò che si vuole",
+    PDY: "momenti in cui sé stessi o la realtà intorno sembrano strani, distanti o poco reali",
+    PER: "fatica a cambiare strada o abitudine anche quando ci si accorge che non sta funzionando",
+    RAF: "tendenza a mostrare poche emozioni all'esterno o a reagire in modo freddo e contenuto",
+    RPF: "bisogno molto rigido che ogni cosa sia perfetta, in ordine e fatta esattamente in un certo modo",
+    RSK: "propensione a cercare il rischio o ad affrontare situazioni pericolose senza fermarsi troppo",
+    SEP: "paura intensa di restare soli o di essere abbandonati dalle persone care",
+    SUB: "tendenza ad adeguarsi facilmente al volere altrui mettendo da parte i propri bisogni",
+    SUS: "diffidenza verso le intenzioni degli altri e sensazione di doversi sempre guardare le spalle",
+    UBE: "convinzioni o esperienze mentali insolite, difficili da spiegare secondo il senso comune",
+    WTH: "preferenza marcata per la solitudine e tendenza a tenersi lontani dalla vita sociale"
+  };
+
+  const SCREENER_PLAIN_LABELS = {
+    "C-SSRS": "approfondimento sulla sicurezza personale e sui pensieri di sofferenza estrema",
+    "PCL-5": "questionario sulle tracce emotive di eventi molto stressanti o traumatici",
+    "OCI-R": "questionario sui pensieri ripetitivi e sul bisogno di controllare o mettere ordine",
+    "MDQ": "questionario sui periodi di energia insolitamente alta o umore molto su di giri",
+    "PQ-16": "questionario sulle esperienze percettive o sui pensieri insoliti",
+    "DES-II": "questionario sui momenti di distacco, assorbimento o estraneità",
+    "ASRS-v1.1": "questionario su attenzione, organizzazione e irrequietezza",
+    "AQ-50": "questionario sulle preferenze sociali, la sensibilità ai dettagli e le abitudini",
+    "AUDIT": "questionario sul consumo di alcol",
+    "DAST-10": "questionario sull'uso di sostanze"
+  };
+
+  function buildPlainLanguageSubjectReport(customInput) {
+    const subjectName = (customInput && customInput.subject) || state.activeSubject || DEFAULT_SUBJECT;
+    const activeSessions = (customInput && customInput.sessions) || getActiveSessions();
+    const activeExternal = (customInput && customInput.externalProfiles) || getActiveExternalProfiles();
+    const activeMaterials = (customInput && customInput.materials) || getActiveMaterials();
+
+    if (activeSessions.length + activeExternal.length + activeMaterials.length === 0) {
+      return { hasData: false, subtitle: "", dayCount: 0, sessionCount: 0, html: "", markdown: "" };
+    }
+
+    const sortedSessionsAsc = [...activeSessions].sort((a, b) => {
+      const cmp = String(a.date || "").localeCompare(String(b.date || ""));
+      if (cmp !== 0) return cmp;
+      return String(a.createdAt || a.id || "").localeCompare(String(b.createdAt || b.id || ""));
+    });
+    const sortedExternalAsc = [...activeExternal].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+    const sortedMaterialsAsc = [...activeMaterials].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+
+    const dayMap = new Map();
+    const ensureDay = (dateStr) => {
+      const key = dateStr || "Data non indicata";
+      if (!dayMap.has(key)) dayMap.set(key, { date: key, sessions: [], externals: [], materials: [] });
+      return dayMap.get(key);
+    };
+    sortedSessionsAsc.forEach((s) => ensureDay(s.date).sessions.push(s));
+    sortedExternalAsc.forEach((e) => ensureDay(e.date).externals.push(e));
+    sortedMaterialsAsc.forEach((m) => ensureDay(m.date).materials.push(m));
+    const days = Array.from(dayMap.values()).sort((a, b) => a.date.localeCompare(b.date));
+
+    const firstHuman = formatHumanDateIT(days[0].date);
+    const lastHuman = formatHumanDateIT(days[days.length - 1].date);
+    const periodHuman = days.length === 1 ? `giornata del ${firstHuman}` : `dal ${firstHuman} al ${lastHuman} (${days.length} giornate)`;
+    const subtitle = `${subjectName} · ${periodHuman}`;
+
+    const emEval = evaluateLongitudinalEmergency(activeSessions);
+    const distress = detectStateDistressAlert(activeSessions);
+    const rciRows = computeLongitudinalRCI(activeSessions, state.rciMode);
+    const getDomain = (session, code) => (session && session.domains || []).find((d) => d.code === code) || null;
+    const latestByCode = new Map();
+    [...activeSessions].sort(compareSessionsNewestFirst).forEach((s) => {
+      if (!latestByCode.has(s.instrumentCode)) latestByCode.set(s.instrumentCode, s);
+    });
+
+    const htmlParts = [];
+    const mdParts = [];
+    const addChapter = (title, bodyHtmlArr, bodyMdArr) => {
+      htmlParts.push(`<div class="auto-report-chapter"><h4>${escapeHtml(title)}</h4>${bodyHtmlArr.join("")}</div>`);
+      mdParts.push(`### ${title}`);
+      mdParts.push("");
+      bodyMdArr.forEach((p) => { mdParts.push(p); mdParts.push(""); });
+    };
+
+    mdParts.push("## Relazione Narrativa Semplice (Spiegazione Chiara Giorno per Giorno)");
+    mdParts.push("");
+    mdParts.push(`_${subtitle}. Racconto generato automaticamente dal programma con regole fisse, senza intelligenza artificiale, pensato per essere letto facilmente da chiunque._`);
+    mdParts.push("");
+
+    /* ----- 1. UNO SGUARDO D'INSIEME ----- */
+    const c1Html = [];
+    const c1Md = [];
+    const introP = days.length === 1
+      ? `Questo resoconto raccoglie e spiega con parole semplici tutto ciò che è stato compilato per ${subjectName} nella giornata del ${firstHuman} (${activeSessions.length} ${activeSessions.length === 1 ? "questionario" : "questionari"}${activeExternal.length ? `, più ${activeExternal.length} ${activeExternal.length === 1 ? "referto esterno" : "referti esterni"}` : ""}${activeMaterials.length ? ` e ${activeMaterials.length} ${activeMaterials.length === 1 ? "documento o appunto personale" : "documenti o appunti personali"}` : ""}). Invece di elencare numeri e sigle difficili, mette insieme i vari pezzi per capire come sta andando e come si collegano tra loro le risposte.`
+      : `Questo resoconto raccoglie e racconta con parole semplici tutto il percorso di ${subjectName} dal ${firstHuman} al ${lastHuman}, coprendo ${days.length} giornate di osservazione (${activeSessions.length} ${activeSessions.length === 1 ? "questionario compilato" : "questionari compilati"}${activeExternal.length ? `, ${activeExternal.length} ${activeExternal.length === 1 ? "referto specialistico esterno" : "referti specialistici esterni"}` : ""}${activeMaterials.length ? ` e ${activeMaterials.length} ${activeMaterials.length === 1 ? "documento o appunto personale" : "documenti o appunti personali"}` : ""}). Tutte le informazioni sono lette insieme, giorno dopo giorno, per mostrare sia il quadro di fondo sia i cambiamenti nel tempo.`;
+    c1Html.push(`<p>${escapeHtml(introP)}</p>`);
+    c1Md.push(introP);
+
+    // Sicurezza in linguaggio umano
+    if (emEval.active) {
+      const lv = getSessionEmergencyLevel(emEval.active);
+      const emDate = formatHumanDateIT(emEval.active.date);
+      let emP = "";
+      if (lv >= 3) {
+        emP = `Prima di ogni altra cosa, va segnalato un aspetto molto delicato emerso il ${emDate}: nelle risposte compaiono pensieri concreti o segnali seri legati al farsi del male o al non voler più vivere. Quando emerge un segnale di questo tipo è fondamentale non restare soli e parlarne subito con un medico, uno psicologo, una persona fidata o rivolgersi ai servizi di supporto (in Italia 112 per emergenze, Telefono Amico 02 2327 2327).`;
+      } else if (lv === 2) {
+        emP = `Un punto che merita attenzione prioritaria riguarda quanto emerso il ${emDate}: sono stati indicati pensieri legati al desiderio di sparire o al suicidio. Anche se non emergono intenzioni immediate, è molto importante condividere questo vissuto al più presto con un medico o uno psicologo.`;
+      } else {
+        emP = `Nella giornata del ${emDate} è emerso un segnale di stanchezza emotiva profonda (pensieri passeggeri sul non voler esserci o sul farsi del male, senza un piano né un'intenzione concreta). Non indica un'emergenza immediata, ma merita di essere raccontato con calma a un professionista o a una persona vicina.`;
+      }
+      c1Html.push(`<div class="auto-report-callout"><strong>Attenzione al benessere e alla sicurezza:</strong> ${escapeHtml(emP)}</div>`);
+      c1Md.push(`> **Attenzione al benessere e alla sicurezza:** ${emP}`);
+    } else if (emEval.resolvedHistory.length > 0) {
+      const h = emEval.resolvedHistory[0];
+      const resP = `Sul piano della sicurezza oggi il quadro è rassicurante: sebbene il ${formatHumanDateIT(h.priorDate)} fosse emerso un momento di forte sofferenza con pensieri delicati, nel controllo più recente del ${formatHumanDateIT(h.latestDate)} questi segnali sono rientrati del tutto (o si sono nettamente attenuati). Rimane utile tenerne memoria come tappa del percorso, sapendo che non rappresentano più un'emergenza in corso.`;
+      c1Html.push(`<p>${escapeHtml(resP)}</p>`);
+      c1Md.push(resP);
+    } else {
+      const safeP = "Sul piano della sicurezza personale, nelle risposte più recenti non compaiono segnali di pensieri suicidari o di desiderio di farsi del male.";
+      c1Html.push(`<p>${escapeHtml(safeP)}</p>`);
+      c1Md.push(safeP);
+    }
+
+    // Affidabilità delle risposte in linguaggio umano
+    const reliabilityNotes = [];
+    let hasFast = false, hasRepetitive = false, hasInconsistent = false, hasOmissions = false, hasCtrlErr = false, hasImHigh = false, hasSdeHigh = false, hasOrsHigh = false;
+    sortedSessionsAsc.forEach((s) => {
+      const v = s.validity || {};
+      if (v.completionPct < 85) hasOmissions = true;
+      if (v.rapidFlagged) hasFast = true;
+      if (v.longstringApplicable && v.longstringFlagged) hasRepetitive = true;
+      if ((v.coherence && v.coherence.flagged) || (v.evenOdd && v.evenOdd.flagged)) hasInconsistent = true;
+      if (s.instrumentCode === "CTRL-INF" && getDomain(s, "ERR") && getDomain(s, "ERR").indexValue > 0) hasCtrlErr = true;
+      if (s.instrumentCode === "BIDR-16") {
+        if (getDomain(s, "IM") && getDomain(s, "IM").elevated) hasImHigh = true;
+        if (getDomain(s, "SDE") && getDomain(s, "SDE").elevated) hasSdeHigh = true;
+      }
+      if (s.instrumentCode === "PID-5") {
+        const ex = computePid5ValidityExtras(s);
+        if (ex && ex.officialORS && ex.officialORS.flagged) hasOrsHigh = true;
+        if (ex && ex.officialINC && ex.officialINC.flagged) hasInconsistent = true;
+      }
+    });
+    if (hasOmissions) reliabilityNotes.push("alcune domande sono state saltate");
+    if (hasFast) reliabilityNotes.push("parte delle risposte è stata selezionata molto velocemente, forse con un po' di fretta o stanchezza");
+    if (hasRepetitive) reliabilityNotes.push("ci sono state lunghe serie di risposte identiche una dietro l'altra");
+    if (hasInconsistent) reliabilityNotes.push("alcune domande molto simili tra loro hanno ricevuto risposte un po' in contrasto");
+    if (hasCtrlErr) reliabilityNotes.push("qualche domanda di controllo dell'attenzione è sfuggita");
+    if (hasOrsHigh) reliabilityNotes.push("sono state scelte molte affermazioni molto rare ed estreme, un segnale che può nascere sia da una sofferenza fortissima sia dalla tendenza ad accentuare i propri sintomi per farsi ascoltare");
+    if (hasImHigh) reliabilityNotes.push("emerge la tendenza a presentarsi sotto una luce molto ordinata e socialmente approvata, che a volte porta a minimizzare un po' le proprie difficoltà");
+    if (hasSdeHigh && !hasImHigh) reliabilityNotes.push("traspare un modo spontaneamente molto ottimista di guardare a sé stessi, che può far sembrare alcune fatiche più lievi");
+
+    const relP = reliabilityNotes.length === 0
+      ? "Quanto al modo in cui i questionari sono stati compilati, il quadro è molto solido: le risposte risultano date con calma, attenzione e buona coerenza dall'inizio alla fine. Questo significa che ciò che emerge rispecchia in modo credibile come la persona si sente e si vede."
+      : `Sul modo in cui i questionari sono stati compilati conviene tenere presente una piccola cautela: ${joinItalianList(reliabilityNotes)}. Questo non invalida automaticamente il racconto né significa che ci sia malafede, ma suggerisce di leggere i risultati come una traccia aperta da verificare a voce con calma.`;
+    c1Html.push(`<p>${escapeHtml(relP)}</p>`);
+    c1Md.push(relP);
+    addChapter("1. Uno sguardo d'insieme: come sta andando e quanto sono affidabili le risposte", c1Html, c1Md);
+
+    /* ----- 2. IL RACCONTO GIORNO PER GIORNO ----- */
+    const c2Html = [];
+    const c2Md = [];
+    const prevSeen = new Map();
+
+    days.forEach((day, dIdx) => {
+      const humanDate = formatHumanDateIT(day.date);
+      const stateSess = day.sessions.filter((s) => s.category === "qui_e_ora");
+      const traitSess = day.sessions.filter((s) => (s.category || "strutturali") === "strutturali");
+      const screenSess = day.sessions.filter((s) => s.category === "screening");
+
+      const dayParasHtml = [];
+      const dayParasMd = [];
+      const addDayP = (text, isCallout) => {
+        if (!text) return;
+        if (isCallout) {
+          dayParasHtml.push(`<div class="auto-report-callout">${escapeHtml(text)}</div>`);
+          dayParasMd.push(`> ${text}`);
+        } else {
+          dayParasHtml.push(`<p>${escapeHtml(text)}</p>`);
+          dayParasMd.push(text);
+        }
+      };
+
+      const contexts = Array.from(new Set(day.sessions.map((s) => (s.context || "").trim()).filter((c) => c && c !== "Non specificato")));
+      if (contexts.length > 0) {
+        addDayP(`Contesto annotato per questa giornata: «${contexts.join(" · ")}».`);
+      }
+
+      // 2A. Stato emotivo e fisico del giorno (in prosa fluida!)
+      let dayAcuteHeavy = false;
+      let dayMoodHeavy = false;
+      let dayAnxietyHeavy = false;
+      let dayBodyHeavy = false;
+
+      if (stateSess.length > 0) {
+        const moodFrags = [];
+        const changeFrags = [];
+        let impactText = "";
+
+        stateSess.forEach((s) => {
+          const prev = prevSeen.get(s.instrumentCode);
+          if (s.instrumentCode === "PHQ-9") {
+            const d = getDomain(s, "PHQ9");
+            const v = d && d.indexValue != null ? d.indexValue : 0;
+            const item10 = (s.rawItems || []).find((r) => Number(r.itemId) === 10);
+            if (v >= 15) { dayAcuteHeavy = true; dayMoodHeavy = true; moodFrags.push("un umore molto giù di tono, con un peso depressivo importante (stanchezza, perdita di slancio o tristezza profonda)"); }
+            else if (v >= 10) { dayAcuteHeavy = true; dayMoodHeavy = true; moodFrags.push("un calo dell'umore di intensità moderata che si fa chiaramente sentire nelle giornate"); }
+            else if (v >= 5) { moodFrags.push("un po' di stanchezza o malinconia lieve, nel complesso gestibile"); }
+            else { moodFrags.push("un umore sostanzialmente sereno e senza segnali significativi di depressione"); }
+
+            if (item10 && item10.rawValue === 3) impactText = "La persona riferisce che queste difficoltà stanno rendendo estremamente faticoso gestire il lavoro, la casa o i rapporti quotidiani.";
+            else if (item10 && item10.rawValue === 2) impactText = "Queste difficoltà stanno pesando parecchio sulla vita quotidiana, rendendo molto più faticose le attività abituali.";
+            else if (item10 && item10.rawValue === 1) impactText = "Nel complesso questi vissuti creano qualche ostacolo nella vita di tutti i giorni, ma senza bloccarla.";
+
+            if (prev) {
+              const pv = getDomain(prev, "PHQ9") && getDomain(prev, "PHQ9").indexValue;
+              if (pv != null) {
+                const diff = v - pv;
+                if (diff <= -5) changeFrags.push({ date: prev.date, text: "l'umore è migliorato in modo netto e reale" });
+                else if (diff >= 5) changeFrags.push({ date: prev.date, text: "il peso sull'umore è aumentato sensibilmente" });
+                else changeFrags.push({ date: prev.date, text: "l'umore è rimasto su livelli simili" });
+              }
+            }
+          } else if (s.instrumentCode === "GAD-7") {
+            const d = getDomain(s, "GAD7");
+            const v = d && d.indexValue != null ? d.indexValue : 0;
+            if (v >= 15) { dayAcuteHeavy = true; dayAnxietyHeavy = true; moodFrags.push("una forte ansia quasi costante, con preoccupazioni difficili da mettere a tacere"); }
+            else if (v >= 10) { dayAcuteHeavy = true; dayAnxietyHeavy = true; moodFrags.push("un livello moderato di ansia e tensione mentale"); }
+            else if (v >= 5) { moodFrags.push("una lieve quota di nervosismo o preoccupazione"); }
+            else { moodFrags.push("un livello di ansia molto basso e tranquillo"); }
+
+            if (prev) {
+              const pv = getDomain(prev, "GAD7") && getDomain(prev, "GAD7").indexValue;
+              if (pv != null) {
+                const diff = v - pv;
+                if (diff <= -4) changeFrags.push({ date: prev.date, text: "l'ansia si è ridotta chiaramente" });
+                else if (diff >= 4) changeFrags.push({ date: prev.date, text: "l'ansia è cresciuta in modo evidente" });
+              }
+            }
+          } else if (s.instrumentCode === "DASS-21") {
+            const dep = getDomain(s, "DEP") ? getDomain(s, "DEP").indexValue : 0;
+            const ans = getDomain(s, "ANS") ? getDomain(s, "ANS").indexValue : 0;
+            const str = getDomain(s, "STR") ? getDomain(s, "STR").indexValue : 0;
+            if (dep >= 14 || ans >= 10 || str >= 19) dayAcuteHeavy = true;
+            if (dep >= 14) dayMoodHeavy = true;
+            if (ans >= 10) dayAnxietyHeavy = true;
+            const dassUp = [];
+            if (dep >= 14) dassUp.push("abbattimento morale");
+            if (ans >= 10) dassUp.push("agitazione ansiosa");
+            if (str >= 19) dassUp.push("forte tensione e stress accumulato");
+            if (dassUp.length > 0) {
+              moodFrags.push(`nell'ultima settimana si nota un carico marcato di ${joinItalianList(dassUp)} (al di sopra di quanto si osserva di solito nella popolazione italiana)`);
+            } else {
+              moodFrags.push("nell'ultima settimana umore, ansia e stress risultano complessivamente contenuti e nella norma");
+            }
+          } else if (s.instrumentCode === "PHQ-15") {
+            const d = getDomain(s, "PHQ15");
+            const v = d && d.indexValue != null ? d.indexValue : 0;
+            if (v >= 15) { dayBodyHeavy = true; moodFrags.push("diversi disturbi fisici piuttosto fastidiosi (come stanchezza, tensioni, mal di testa, dolori o disturbi del sonno e dello stomaco)"); }
+            else if (v >= 10) { dayBodyHeavy = true; moodFrags.push("un discreto peso di disturbi fisici e stanchezza corporea nell'ultimo mese"); }
+            else if (v >= 5) { moodFrags.push("qualche lieve fastidio fisico passeggero"); }
+            else { moodFrags.push("un buon benessere fisico, senza particolari somatizzazioni"); }
+          }
+        });
+
+        let stateParagraph = `Come si sentiva in questo periodo: le risposte di oggi descrivono ${joinItalianList(moodFrags)}.`;
+        if (impactText) stateParagraph += ` ${impactText}`;
+        if (changeFrags.length > 0) {
+          const uniquePrevDates = Array.from(new Set(changeFrags.map((c) => c.date)));
+          if (uniquePrevDates.length === 1) {
+            stateParagraph += ` Guardando all'andamento nel tempo, rispetto al ${formatHumanDateIT(uniquePrevDates[0])} ${joinItalianList(changeFrags.map((c) => c.text))}.`;
+          } else {
+            stateParagraph += ` Guardando all'andamento nel tempo, ${joinItalianList(changeFrags.map((c) => `${c.text} rispetto al ${formatHumanDateIT(c.date)}`))}.`;
+          }
+        }
+        addDayP(stateParagraph);
+      }
+
+      // 2B. Carattere, immagine di sé e tratti di personalità del giorno
+      let dayHasTrait = false;
+      let dayBidrIm = false;
+      let dayPsyUp = false;
+      let dayDisUp = false;
+
+      if (traitSess.length > 0) {
+        const traitParas = [];
+        traitSess.forEach((s) => {
+          if (s.instrumentCode === "IPIP-NEO-120") {
+            dayHasTrait = true;
+            const traits = [];
+            const domBy = Object.fromEntries((s.domains || []).map((d) => [d.code, d]));
+            if (domBy.N && domBy.N.tScore >= 60) traits.push("una spiccata sensibilità emotiva (tende a sentire preoccupazioni e tensioni più intensamente della media)");
+            else if (domBy.N && domBy.N.tScore <= 40) traits.push("una grande calma interiore e stabilità di fronte allo stress");
+            if (domBy.E && domBy.E.tScore >= 60) traits.push("un carattere socievole, aperto ed energico");
+            else if (domBy.E && domBy.E.tScore <= 40) traits.push("un temperamento riservato e introverso che ama la tranquillità");
+            if (domBy.O && domBy.O.tScore >= 60) traits.push("una mente curiosa, creativa e ricca di immaginazione");
+            else if (domBy.O && domBy.O.tScore <= 40) traits.push("uno stile pratico, concreto e legato alle abitudini");
+            if (domBy.A && domBy.A.tScore >= 60) traits.push("una naturale disponibilità, empatia e fiducia verso gli altri");
+            else if (domBy.A && domBy.A.tScore <= 40) traits.push("uno stile diretto, indipendente e talvolta un po' diffidente o critico verso gli altri");
+            if (domBy.C && domBy.C.tScore >= 60) traits.push("un forte senso del dovere, ordine, precisione e affidabilità");
+            else if (domBy.C && domBy.C.tScore <= 40) traits.push("un approccio più spontaneo e libero, con qualche fatica nella pianificazione o nelle regole rigide");
+
+            traitParas.push(
+              traits.length > 0
+                ? `Sul piano del carattere abituale, ${subjectName} si descrive con ${joinItalianList(traits)}.`
+                : `Sul piano del carattere abituale, ${subjectName} mostra un profilo molto equilibrato, senza estremi marcati né sul versante della socievolezza, né sull'emotività o sull'organizzazione.`
+            );
+          } else if (s.instrumentCode === "LPFS-BF 2.0") {
+            dayHasTrait = true;
+            const tot = getDomain(s, "TOT");
+            const sf = getDomain(s, "SELF");
+            const ip = getDomain(s, "INT");
+            const tv = tot && tot.indexValue != null ? tot.indexValue : 12;
+            const sv = sf && sf.indexValue != null ? sf.indexValue : 6;
+            const iv = ip && ip.indexValue != null ? ip.indexValue : 6;
+            let lpfsSentence = "";
+            if (tv >= 32) {
+              lpfsSentence = "Nel modo di vivere sé stessi e i rapporti con gli altri emerge oggi una fatica importante (nettamente superiore rispetto a ciò che riferisce la maggior parte degli adulti italiani)";
+            } else if (tv >= 26) {
+              lpfsSentence = "Nel rapporto con sé stessi e con le altre persone si nota una certa vulnerabilità, leggermente più marcata rispetto alla media degli adulti italiani";
+            } else {
+              lpfsSentence = "Il senso di identità personale e la capacità di stare in relazione con gli altri appaiono nel complesso solidi e in linea con la media degli adulti italiani";
+            }
+            if (Math.abs(sv - iv) >= 4) {
+              lpfsSentence += sv > iv
+                ? ": in particolare la fatica riguarda più il rapporto con sé stessi (capire le proprie emozioni, l'autostima o la direzione della propria vita) che non la capacità di comprendere e collaborare con gli altri."
+                : ": in particolare la fatica si concentra più nei legami e nella vicinanza emotiva con gli altri che non nell'immagine di sé.";
+            } else {
+              lpfsSentence += ".";
+            }
+            traitParas.push(lpfsSentence);
+          } else if (s.instrumentCode === "PID-5") {
+            dayHasTrait = true;
+            if ((s.domains || []).some((d) => d.code === "PSY" && d.elevated)) dayPsyUp = true;
+            if ((s.domains || []).some((d) => d.code === "DIS" && d.elevated)) dayDisUp = true;
+            const elevFacets = (s.facets || [])
+              .filter((f) => f.elevated)
+              .sort((a, b) => (b.tScore || 0) - (a.tScore || 0))
+              .slice(0, 6);
+            if (elevFacets.length > 0) {
+              const plainList = elevFacets.map((f) => PID5_PLAIN_FACETS[f.code] || f.name.toLowerCase());
+              traitParas.push(`Entrando più in profondità nei tratti di personalità più delicati, oggi emergono in modo più evidente: ${joinItalianList(plainList)}.`);
+            } else {
+              traitParas.push("Nell'esplorazione approfondita dei tratti di personalità non emergono irrigidimenti o aree di particolare fragilità rispetto ai valori di riferimento.");
+            }
+          } else if (s.instrumentCode === "BIDR-16") {
+            const im = getDomain(s, "IM");
+            if (im && im.elevated) dayBidrIm = true;
+          }
+        });
+        if (traitParas.length > 0) addDayP(traitParas.join(" "));
+      }
+
+      // 2C. Approfondimenti mirati del giorno (positivi E rassicuranti negativi!)
+      let dayOciOrPclUp = false;
+      let dayPqUp = false;
+      let dayDesUp = false;
+      let dayMdqUp = false;
+      let dayAsrsUp = false;
+
+      if (screenSess.length > 0) {
+        const posFrags = [];
+        const negFrags = [];
+        screenSess.forEach((s) => {
+          if (s.instrumentCode === "PCL-5") {
+            const pos = (s.domains || []).some((d) => d.elevated);
+            if (pos) {
+              dayOciOrPclUp = true;
+              const hasEvent = s.anchor && s.anchor.criterionA === "specific_event";
+              posFrags.push(
+                hasEvent
+                  ? "sono molto presenti ricordi intrusivi, tensione o bisogno di evitare ciò che richiama un evento molto stressante o traumatico vissuto"
+                  : "compaiono molti segnali tipici dello stress post-traumatico (ricordi disturbanti, stato d'allerta o evitamento), ma andrà chiarito a voce se si legano a un episodio preciso o a un disagio prolungato nel tempo"
+              );
+            } else {
+              negFrags.push("non emergono segnali rilevanti di stress post-traumatico");
+            }
+          } else if (s.instrumentCode === "OCI-R") {
+            const d = getDomain(s, "OCI-R");
+            if (d && d.elevated) {
+              dayOciOrPclUp = true;
+              const subMap = { ACC: "fatica a liberarsi degli oggetti", CON: "bisogno di ricontrollare più volte", ORD: "bisogno di ordine e simmetria", NEU: "rituali mentali per scacciare pensieri sgraditi", LAV: "timori di contaminazione o lavaggi frequenti", OSS: "pensieri intrusivi e ripetitivi" };
+              const topSubs = (s.facets || []).filter((f) => f.indexValue >= 6).sort((a, b) => b.indexValue - a.indexValue).slice(0, 2).map((f) => subMap[f.code] || f.name.toLowerCase());
+              posFrags.push(`emerge un disagio legato a pensieri ripetitivi o abitudini rigide${topSubs.length ? ` (soprattutto ${joinItalianList(topSubs)})` : ""}`);
+            } else {
+              negFrags.push("non risultano particolari difficoltà ossessive o compulsive");
+            }
+          } else if (s.instrumentCode === "MDQ") {
+            const sym = getDomain(s, "SYM");
+            if (sym && sym.elevated) {
+              dayMdqUp = true;
+              posFrags.push("vengono raccontati periodi passati in cui l'energia, i pensieri o l'umore erano insolitamente molto su di giri rispetto al solito, con un impatto concreto sulla vita (un segnale che lo specialista dovrà valutare verificando durata e contesto di quei momenti)");
+            } else {
+              negFrags.push("non emergono segnali tipici di fasi maniacali o di euforia anomala");
+            }
+          } else if (s.instrumentCode === "PQ-16") {
+            const pq = getDomain(s, "PQ16");
+            const dist = getDomain(s, "DISTRESS");
+            if ((pq && pq.elevated) || (dist && dist.elevated)) {
+              dayPqUp = true;
+              const distTxt = dist && dist.elevated
+                ? "accompagnate da un disagio emotivo significativo"
+                : "ma con un livello di turbamento contenuto";
+              posFrags.push(`sono state riportate diverse esperienze percettive o pensieri insoliti (${distTxt}), che meritano un confronto tranquillo con uno specialista senza saltare a conclusioni affrettate`);
+            } else {
+              negFrags.push("non compaiono esperienze percettive o pensieri insoliti di rilievo");
+            }
+          } else if (s.instrumentCode === "DES-II") {
+            const d = getDomain(s, "DES-II");
+            if (d && d.indexValue >= 30) {
+              dayDesUp = true;
+              posFrags.push("risultano frequenti esperienze di forte distacco mentale, «stacco dalla realtà», vuoti di memoria o sensazione di osservarsi dall'esterno");
+            } else if (d && d.indexValue >= 20) {
+              dayDesUp = true;
+              posFrags.push("si presentano con una certa frequenza momenti di distacco, assorbimento mentale o estraneità (più spesso rispetto alla media della popolazione italiana)");
+            } else {
+              negFrags.push("la presenza mentale e il senso di continuità appaiono nella norma");
+            }
+          } else if (s.instrumentCode === "ASRS-v1.1") {
+            const pa = getDomain(s, "PARTE-A");
+            if (pa && pa.elevated) {
+              dayAsrsUp = true;
+              posFrags.push("si evidenziano fatiche frequenti nell'attenzione, nell'organizzazione delle attività quotidiane o nell'irrequietezza (compatibili con tratti di disattenzione/iperattività da approfondire)");
+            } else {
+              negFrags.push("non emergono segnali significativi di deficit dell'attenzione");
+            }
+          } else if (s.instrumentCode === "AQ-50") {
+            const d = getDomain(s, "AQ-50");
+            if (d && d.indexValue >= 32) {
+              posFrags.push("emergono tratti molto marcati legati alla preferenza per routine prevedibili, grande attenzione ai dettagli e fatica nelle sfumature sociali (profilo dello spettro autistico da approfondire eventualmente in sede specialistica)");
+            } else if (d && d.indexValue >= 26) {
+              posFrags.push("si nota una sensibilità sopra la media ai dettagli e una preferenza per abitudini ordinate e ambienti sociali poco caotici");
+            } else {
+              negFrags.push("lo stile comunicativo e sociale rientra ampiamente nei valori tipici");
+            }
+          } else if (s.instrumentCode === "AUDIT") {
+            const d = getDomain(s, "AUDIT");
+            if (d && d.elevated) posFrags.push("il consumo di alcol supera la soglia di attenzione e merita di essere discusso con il medico");
+            else negFrags.push("il rapporto con l'alcol non presenta criticità");
+          } else if (s.instrumentCode === "DAST-10") {
+            const d = getDomain(s, "DAST10");
+            if (d && d.elevated) posFrags.push("sono presenti segnali di attenzione legati all'uso di sostanze");
+            else negFrags.push("non emergono problematiche legate all'uso di sostanze");
+          }
+        });
+
+        const capitalizeFirst = (txt) => (txt ? txt.charAt(0).toUpperCase() + txt.slice(1) : "");
+        const scSentences = [];
+        if (posFrags.length === 1) {
+          scSentences.push(`Dagli approfondimenti specifici svolti oggi emerge che ${posFrags[0]}.`);
+        } else if (posFrags.length > 1) {
+          scSentences.push("Dagli approfondimenti specifici svolti oggi emergono alcuni elementi importanti.");
+          posFrags.forEach((frag, idx) => {
+            const lead = idx === 0 ? "In primo luogo, " : idx === posFrags.length - 1 ? "Infine, " : "Inoltre, ";
+            scSentences.push(`${lead}${frag}.`);
+          });
+        }
+        if (negFrags.length > 0) {
+          scSentences.push(`In senso rassicurante, ${joinItalianList(negFrags)}.`);
+        }
+        if (scSentences.length > 0) addDayP(scSentences.join(" "));
+      }
+
+      // 2D. Referti esterni e documenti datati della giornata
+      if (day.externals.length > 0) {
+        const extTxt = day.externals.map((ext) => {
+          const elev = (ext.scales || []).filter((sc) => sc.elevated).map((sc) => sc.name || sc.code);
+          return elev.length > 0
+            ? `un referto specialistico esterno (${ext.code}) che evidenzia punti di attenzione su ${joinItalianList(elev.slice(0, 5))}`
+            : `un referto specialistico esterno (${ext.code}) senza scale particolarmente alterate`;
+        });
+        addDayP(`In questa stessa data è stato inserito anche ${joinItalianList(extTxt)}.`);
+      }
+
+      if (day.materials.length > 0) {
+        const matNames = day.materials.map((m) => `«${m.title}»`);
+        addDayP(
+          day.materials.length === 1
+            ? `In questa giornata è stato inoltre archiviato il documento o appunto personale ${matNames[0]}. Rileggerlo insieme a questa pagina aiuta a ricordare cosa stava accadendo nella vita di tutti i giorni in quel momento.`
+            : `In questa giornata sono stati inoltre archiviati i seguenti documenti o appunti personali: ${joinItalianList(matNames)}. Rileggerli insieme a questa pagina aiuta a ricordare cosa stava accadendo nella vita di tutti i giorni in quel momento.`
+        );
+      }
+
+      // 2E. Spiegazione semplice delle intersezioni intra-giornata
+      const dayLinks = [];
+      if (dayAcuteHeavy && dayHasTrait) {
+        dayLinks.push("Quando una persona sta attraversando una fase di forte tristezza, ansia o stress, è del tutto naturale vedersi in modo più duro e fragile del solito. Per questo alcuni aspetti del carattere emersi oggi potrebbero sembrare più pesanti di come sono nei periodi tranquilli: conviene ricontrollarli quando il momento acuto sarà passato.");
+      }
+      if (dayBidrIm && day.sessions.some((s) => s.instrumentCode !== "BIDR-16" && !(s.domains || []).some((d) => d.elevated))) {
+        dayLinks.push("Oggi è emersa una certa tendenza a dare un'immagine molto composta e positiva di sé: alcuni risultati bassi potrebbero quindi attenuare leggermente fatiche reali che la persona fatica a mostrare.");
+      }
+      if (dayMoodHeavy && dayBodyHeavy) {
+        dayLinks.push("La fatica dell'umore e i disturbi fisici camminano insieme: in questa giornata il corpo sta esprimendo lo stesso peso emotivo che sente la mente.");
+      }
+      if (dayAnxietyHeavy && dayOciOrPclUp) {
+        dayLinks.push("La tensione ansiosa di oggi si intreccia con pensieri ripetitivi o ricordi stressanti: in un colloquio sarà utile capire quale di questi aspetti accende l'altro.");
+      }
+      if ((dayPqUp || dayPsyUp) && dayDesUp) {
+        dayLinks.push("Le sensazioni insolite e i momenti di distacco mentale compaiono nella stessa giornata: spesso, nei periodi di grande stanchezza o tensione, sentirsi «distaccati dalla realtà» può generare percezioni strane senza che si tratti necessariamente di un disturbo grave, ma è bene chiarirlo con uno specialista.");
+      }
+      if (dayMdqUp && (dayAsrsUp || dayDisUp)) {
+        dayLinks.push("Compaiono insieme segnali di fasi di energia molto alta e tratti di impulsività o difficoltà a concentrarsi: uno specialista potrà aiutare a distinguere se si tratta di un ritmo vivace abituale oppure di veri periodi distinti di umore troppo alto.");
+      }
+      if (dayLinks.length > 0) {
+        addDayP(`Come leggere insieme i segnali di questa giornata: ${dayLinks.join(" ")}`, true);
+      }
+
+      c2Html.push(`
+        <div class="auto-report-day">
+          <div class="auto-report-day-head">
+            <span class="auto-report-day-date">Giorno ${dIdx + 1} · ${escapeHtml(humanDate)}</span>
+            <span class="auto-report-day-tags">${day.sessions.length} ${day.sessions.length === 1 ? "questionario" : "questionari"}${day.externals.length ? ` · ${day.externals.length} referto` : ""}${day.materials.length ? ` · ${day.materials.length} allegati/note` : ""}</span>
+          </div>
+          ${dayParasHtml.join("")}
+        </div>
+      `);
+      c2Md.push(`#### Giorno ${dIdx + 1} — ${humanDate}`);
+      dayParasMd.forEach((p) => c2Md.push(p));
+
+      day.sessions.forEach((s) => prevSeen.set(s.instrumentCode, s));
+    });
+    addChapter("2. Il racconto giorno per giorno", c2Html, c2Md);
+
+    /* ----- 3. I FILI CONDUTTORI: PUNTI DI FORZA E NODI PRINCIPALI ----- */
+    const c3Html = [];
+    const c3Md = [];
+    const latestPid5 = latestByCode.get("PID-5") || null;
+    const latestIpip = latestByCode.get("IPIP-NEO-120") || null;
+    const latestLpfs = latestByCode.get("LPFS-BF 2.0") || null;
+
+    // 3A. Punti di forza e risorse (fondamentale per un report umano ed equilibrato!)
+    const strengths = [];
+    if (latestIpip) {
+      const dBy = Object.fromEntries((latestIpip.domains || []).map((d) => [d.code, d]));
+      if (dBy.N && dBy.N.tScore <= 45) strengths.push("una buona stabilità emotiva e capacità di mantenere la calma");
+      if (dBy.E && dBy.E.tScore >= 58) strengths.push("energia sociale e facilità nell'entrare in contatto con le persone");
+      if (dBy.O && dBy.O.tScore >= 58) strengths.push("curiosità mentale, sensibilità e capacità di immaginazione");
+      if (dBy.A && dBy.A.tScore >= 58) strengths.push("empatia, collaborazione e attenzione verso gli altri");
+      if (dBy.C && dBy.C.tScore >= 58) strengths.push("senso di responsabilità, organizzazione e determinazione nel portare a termine ciò che inizia");
+    }
+    if (latestLpfs) {
+      const ip = getDomain(latestLpfs, "INT");
+      const sf = getDomain(latestLpfs, "SELF");
+      if (ip && ip.indexValue <= 13) strengths.push("una buona capacità di capire gli altri e di cooperare nelle relazioni");
+      if (sf && sf.indexValue <= 13) strengths.push("un senso di identità e di direzione personale nel complesso saldo");
+    }
+    if (reliabilityNotes.length === 0) strengths.push("un modo attento, paziente e sincero di compilare i questionari");
+    const auditL = latestByCode.get("AUDIT");
+    const dastL = latestByCode.get("DAST-10");
+    if ((auditL && !(auditL.domains || []).some((d) => d.elevated)) || (dastL && !(dastL.domains || []).some((d) => d.elevated))) {
+      strengths.push("l'assenza di abitudini problematiche legate ad alcol o sostanze");
+    }
+    const reliableImpCount = rciRows.filter((r) => r.reliable && r.delta < 0 && r.instrumentCode !== "IPIP-NEO-120").length;
+    if (reliableImpCount > 0) strengths.push("una concreta capacità di recupero, dimostrata dai miglioramenti reali registrati tra una giornata e l'altra");
+
+    if (strengths.length > 0) {
+      const strP = `Punti di forza e risorse su cui appoggiarsi: guardando il quadro completo non ci sono solo fatiche, ma anche risorse preziose — in particolare ${joinItalianList(strengths)}.`;
+      c3Html.push(`<div class="auto-report-strengths"><p style="margin:0;"><strong>Punti di forza:</strong> ${escapeHtml(strP.replace(/^Punti di forza e risorse su cui appoggiarsi: /, ""))}</p></div>`);
+      c3Md.push(strP);
+    }
+
+    // 3B. Fili conduttori e intersezioni tradotte in italiano quotidiano
+    const themes = [];
+    if (latestIpip && latestPid5) {
+      const dN = getDomain(latestIpip, "N");
+      const dNA = getDomain(latestPid5, "NA");
+      if (dN && dN.tScore >= 60 && dNA && dNA.tScore >= 65) {
+        themes.push("Sia il questionario generale sul carattere sia quello più approfondito confermano una stessa caratteristica centrale: una sensibilità emotiva molto alta, che porta a vivere preoccupazioni, tristezza o sbalzi d'umore con grande intensità.");
+      }
+      const dE = getDomain(latestIpip, "E");
+      const dDET = getDomain(latestPid5, "DET");
+      if (dE && dE.tScore <= 40 && dDET && dDET.tScore >= 65) {
+        themes.push("Entrambi i questionari sulla personalità concordano su una forte tendenza alla chiusura, alla riservatezza e al tenersi a distanza dalle situazioni sociali o dai legami troppo stretti.");
+      }
+      const dC = getDomain(latestIpip, "C");
+      const fRpf = (latestPid5.facets || []).find((f) => f.code === "RPF");
+      if (dC && dC.tScore >= 60 && fRpf && fRpf.elevated) {
+        themes.push("Un tratto molto chiaro che attraversa più questionari è lo stile estremamente esigente e perfezionista: da un lato significa grande affidabilità e senso del dovere, dall'altro può diventare una fonte di rigidità, autocritica severa e stanchezza mentale quando le cose non vanno esattamente come previsto.");
+      }
+      const dDIS = getDomain(latestPid5, "DIS");
+      if (dC && dC.tScore <= 40 && dDIS && dDIS.tScore >= 65) {
+        themes.push("I diversi questionari mostrano una certa fatica nel tenere un ritmo regolare e pianificato, con tendenza a distrarsi o ad agire d'impulso.");
+      }
+    }
+
+    // Stato affettivo/ansioso più recente vs Tratto nel quadro complessivo (valuta l'ULTIMA rilevazione di PHQ-9 / GAD-7 / DASS-21)
+    const affectiveStateCodes = new Set(["PHQ-9", "GAD-7", "DASS-21"]);
+    const latestAffState = Array.from(latestByCode.values()).filter((s) => affectiveStateCodes.has(s.instrumentCode));
+    const latestStateSessions = Array.from(latestByCode.values()).filter((s) => s.category === "qui_e_ora");
+    const latestTraitSessions = Array.from(latestByCode.values()).filter((s) => (s.category || "strutturali") === "strutturali");
+    const stateToCheck = latestAffState.length > 0 ? latestAffState : latestStateSessions;
+    const hasStateUpNow = stateToCheck.some((s) => (s.domains || []).some((d) => d.elevated));
+    const hadStateUpBefore = activeSessions.some((s) => affectiveStateCodes.has(s.instrumentCode) && (s.domains || []).some((d) => d.elevated));
+    const hasTraitUpNow = latestTraitSessions.some((s) => (s.domains || []).some((d) => d.elevated));
+    if (hasStateUpNow && hasTraitUpNow) {
+      themes.push("Nel quadro attuale si intrecciano due livelli: da una parte un momento recente emotivamente faticoso, dall'altra alcune sensibilità più profonde del carattere. Quando il momento di stress si attenuerà, sarà molto utile ripetere una breve verifica per capire quanto appartiene stabilmente alla persona e quanto era dovuto al periodo pesante.");
+    } else if (hasStateUpNow && !hasTraitUpNow && latestTraitSessions.length > 0) {
+      themes.push("Un dato molto incoraggiante è che le difficoltà emerse sembrano legate soprattutto a una fase circoscritta e recente, mentre la struttura di fondo del carattere appare nel complesso solida ed equilibrata.");
+    } else if (!hasStateUpNow && hadStateUpBefore && hasTraitUpNow) {
+      themes.push("Un segnale molto positivo è che la fase acuta iniziale di tristezza o ansia risulta oggi nettamente rientrata; restano tuttavia alcune sensibilità di fondo del carattere emerse in precedenza, che sarà utile rileggere ora a mente più serena per verificare quanto siano stabili.");
+    } else if (!hasStateUpNow && hasTraitUpNow && latestStateSessions.length > 0) {
+      themes.push("Oggi l'umore e l'ansia del momento risultano sostanzialmente tranquilli: questo rende ancora più chiara e affidabile la lettura dei tratti stabili del carattere, perché non è alterata da una crisi acuta in corso.");
+    }
+
+    // Quadro personalità profondo (traduzione umana dell'AMPD, rispettando il freeze!)
+    const ampd = computeAMPDConvergence(latestPid5, latestLpfs);
+    if (ampd) {
+      if (distress && distress.freezeAMPD) {
+        themes.push("Per correttezza e prudenza, il programma ha scelto di non trarre conclusioni su schemi stabili di personalità finché è presente un forte carico emotivo acuto: valutare il carattere «a caldo» durante un momento di grande sofferenza porta facilmente fuori strada.");
+      } else {
+        const met = ampd.rows.filter((r) => r.elevated);
+        if (met.length > 0) {
+          const namesMap = {
+            Evitante: "una sensibilità marcata al giudizio e la tendenza a proteggersi tenendosi a distanza",
+            Borderline: "una grande intensità emotiva unita al timore della solitudine e a reazioni rapide sotto stress",
+            "Ossessivo-Compulsivo": "uno stile molto controllato, rigido e perfezionista",
+            Narcisistico: "un forte bisogno di riconoscimento e sensibilità al proprio valore personale",
+            Schizotipico: "un mondo interiore molto particolare, riservato e ricco di percezioni o idee fuori dal comune",
+            Antisociale: "uno stile molto impulsivo, indipendente dalle regole e poco frenato dal rischio"
+          };
+          const descs = met.map((r) => namesMap[r.name] || r.name.toLowerCase());
+          themes.push(`Incrociando il modo di vivere sé stessi con i tratti più stabili, si intravede una configurazione ricorrente caratterizzata da ${joinItalianList(descs)}. Non è un'etichetta né una diagnosi: è semplicemente una mappa utile per orientare un eventuale percorso con uno psicologo.`);
+        } else {
+          themes.push("Incrociando il funzionamento quotidiano con i tratti di carattere non emergono schemi rigidi o problematici di personalità di rilievo.");
+        }
+      }
+    }
+
+    if (activeExternal.length > 0) {
+      themes.push(`Nel fascicolo sono presenti anche ${activeExternal.length} ${activeExternal.length === 1 ? "referto esterno" : "referti esterni"} di test specialistici precedenti: metterli accanto a questi risultati permette allo psicologo o al medico di avere una visione continua nel tempo senza ripartire da zero.`);
+    }
+
+    if (themes.length === 0) {
+      const calmTheme = "Mettendo insieme tutti i questionari compilati, emerge un quadro nel complesso armonioso, senza segnali convergenti di sofferenza importante.";
+      c3Html.push(`<p>${escapeHtml(calmTheme)}</p>`);
+      c3Md.push(calmTheme);
+    } else {
+      themes.forEach((t) => {
+        c3Html.push(`<p>${escapeHtml(t)}</p>`);
+        c3Md.push(t);
+      });
+    }
+    addChapter("3. I fili conduttori: punti di forza e nodi da tenere d'occhio", c3Html, c3Md);
+
+    /* ----- 4. COME STA CAMBIANDO LA SITUAZIONE NEL TEMPO ----- */
+    const c4Html = [];
+    const c4Md = [];
+    if (rciRows.length === 0) {
+      const firstOnlyP = "Al momento questi risultati rappresentano una fotografia iniziale. Per capire davvero se le cose migliorano, peggiorano o restano uguali nel tempo, basterà ripetere i brevi questionari sull'umore e sull'ansia fra qualche settimana: il programma confronterà automaticamente le date e racconterà l'evoluzione.";
+      c4Html.push(`<p>${escapeHtml(firstOnlyP)}</p>`);
+      c4Md.push(firstOnlyP);
+    } else {
+      const imp = rciRows.filter((r) => r.reliable && r.delta < 0 && r.instrumentCode !== "IPIP-NEO-120");
+      const wor = rciRows.filter((r) => r.reliable && r.delta > 0 && r.instrumentCode !== "IPIP-NEO-120");
+      const stab = rciRows.filter((r) => !r.reliable);
+      const scaleFriendly = (r) => {
+        if (r.instrumentCode === "PHQ-9") return "sull'umore depressivo";
+        if (r.instrumentCode === "GAD-7") return "sull'ansia";
+        if (r.instrumentCode === "PHQ-15") return "sui disturbi fisici";
+        if (r.instrumentCode === "DASS-21") return `sul carico di ${(r.scaleLabel || "").toLowerCase()}`;
+        if (r.instrumentCode === "PCL-5") return "sui sintomi legati allo stress traumatico";
+        if (r.instrumentCode === "OCI-R") return "sui pensieri ripetitivi e compulsivi";
+        if (r.instrumentCode === "LPFS-BF 2.0") return "sulla fatica nel rapporto con sé stessi e gli altri";
+        return `su ${r.scaleLabel || r.instrumentCode}`;
+      };
+      const parts = [];
+      if (imp.length > 0) parts.push(`si osserva un miglioramento reale e concreto (non dovuto al caso) ${joinItalianList(Array.from(new Set(imp.map(scaleFriendly))))}`);
+      if (wor.length > 0) parts.push(`si nota invece un aumento sensibile del peso ${joinItalianList(Array.from(new Set(wor.map(scaleFriendly))))}`);
+      if (stab.length > 0 && imp.length === 0 && wor.length === 0) parts.push("i risultati sono rimasti sostanzialmente stabili rispetto alle rilevazioni precedenti, con sole piccole oscillazioni normali");
+      else if (stab.length > 0) parts.push("mentre gli altri aspetti misurati sono rimasti stabili");
+
+      const evolP = `Confrontando le diverse giornate di valutazione, ${parts.join(", ")}.`;
+      c4Html.push(`<p>${escapeHtml(evolP)}</p>`);
+      c4Md.push(evolP);
+    }
+    addChapter("4. Come sta cambiando la situazione nel tempo", c4Html, c4Md);
+
+    /* ----- 5. COSA PUÒ ESSERE UTILE FARE ADESSO ----- */
+    const tips = [];
+    if (emEval.active) {
+      tips.push("Condividere al più presto con un medico, uno psicologo o una persona fidata i pensieri difficili emersi nella valutazione più recente: chiedere aiuto in questi momenti è il passo più importante.");
+    }
+    if (distress && distress.freezeAMPD) {
+      tips.push("Dare priorità al benessere del momento presente (sonno, riposo, supporto emotivo) e rimandare a un periodo più sereno la rilettura dei tratti profondi del carattere.");
+    }
+    if (reliabilityNotes.length > 0) {
+      tips.push("Rileggere insieme a un professionista i punti principali di questo resoconto per chiarire a voce eventuali risposte date di fretta o con il timore di esporsi troppo.");
+    }
+    const suggestedScreeners = suggestScreenersFromSessions(activeSessions);
+    const missingSugg = suggestedScreeners.filter((c) => !latestByCode.has(c));
+    if (missingSugg.length > 0) {
+      const plainMiss = missingSugg.slice(0, 4).map((c) => SCREENER_PLAIN_LABELS[c] || c);
+      tips.push(`Se si desidera completare il quadro prima di un colloquio, potrebbero essere utili alcuni brevi approfondimenti mirati: ${joinItalianList(plainMiss)}.`);
+    }
+    if (activeMaterials.length > 0) {
+      tips.push("Portare al colloquio anche gli appunti, i diari o i referti allegati: raccontano i fatti concreti che i questionari da soli non possono cogliere.");
+    }
+    if (tips.length === 0) {
+      tips.push("Non emergono urgenze particolari: se lo si desidera, si può conservare questo resoconto come punto di riferimento e ripetere un breve controllo fra qualche settimana.");
+    }
+    const c5Html = [`<ul class="auto-report-list">${tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`];
+    const c5Md = tips.map((t) => `- ${t}`);
+    addChapter("5. Spunti pratici per i prossimi passi", c5Html, c5Md);
+
+    /* ----- 6. UN PROMEMORIA IMPORTANTE ----- */
+    const memoP =
+      "Questo racconto è stato scritto automaticamente sul tuo dispositivo seguendo regole matematiche fisse basate sulle risposte date, senza usare intelligenza artificiale e senza inviare alcun dato su Internet. Serve ad aiutarti a capire meglio come stai e a spiegarlo con più chiarezza a un medico, a uno psicologo o alle persone care, ma non è una diagnosi medica e non sostituisce mai l'ascolto diretto di uno specialista.";
+    addChapter("6. Un promemoria importante", [`<p class="meta-caption">${escapeHtml(memoP)}</p>`], [`_${memoP}_`]);
+
+    return {
+      hasData: true,
+      subtitle,
+      dayCount: days.length,
+      sessionCount: activeSessions.length,
+      days,
+      html: htmlParts.join(""),
+      markdown: mdParts.join("\n")
+    };
+  }
+
+  /* -------------------- Relazione Automatica Integrata (Tecnica · Deterministica · Zero AI) -------------------- */
   function buildAutomaticSubjectReport(customInput) {
     const subjectName = (customInput && customInput.subject) || state.activeSubject || DEFAULT_SUBJECT;
     const activeSessions = (customInput && customInput.sessions) || getActiveSessions();
@@ -8351,11 +9173,14 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     );
   }
 
-  async function triggerPdfPrintFlow(triggerBtn) {
+  async function triggerPdfPrintFlow(triggerBtn, overrides) {
+    const ov = overrides || {};
     const chkRep = document.getElementById("chk-print-include-report");
     const chkAtt = document.getElementById("chk-print-include-attachments");
-    const includeReport = chkRep ? chkRep.checked : true;
-    const includeAttachments = chkAtt ? chkAtt.checked : true;
+    const selStyle = document.getElementById("select-print-report-style");
+    const includeReport = ov.includeReport !== undefined ? Boolean(ov.includeReport) : (chkRep ? chkRep.checked : true);
+    const includeAttachments = ov.includeAttachments !== undefined ? Boolean(ov.includeAttachments) : (chkAtt ? chkAtt.checked : true);
+    const reportStyle = ov.reportStyle || (selStyle ? selStyle.value : "plain");
 
     const prevText = triggerBtn ? triggerBtn.textContent : "";
     if (triggerBtn) {
@@ -8363,7 +9188,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       triggerBtn.textContent = "Preparazione PDF e allegati...";
     }
     try {
-      await buildPrintReport({ includeReport, includeAttachments });
+      await buildPrintReport({ includeReport, includeAttachments, reportStyle });
       await waitForPrintImages(document.getElementById("view-report-print"));
       window.print();
     } catch (err) {
@@ -8394,7 +9219,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const activeMaterials = getActiveMaterials();
     const lines = [];
 
-    lines.push("# DeCOSPT v2.6.0 — Dossier di Valutazione Strutturato");
+    lines.push("# DeCOSPT v2.6.1 — Dossier di Valutazione Strutturato");
     lines.push("");
     lines.push(`- **Soggetto:** ${state.activeSubject}`);
     lines.push(`- **Norme Big Five attive:** ${(IPIP120_NORMS[getActiveIpipNormKey()] || IPIP120_NORMS.ADULT_ALL).label}`);
@@ -8424,6 +9249,12 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const distress = detectStateDistressAlert(activeSessions);
     if (distress) {
       lines.push(`> **Avviso contaminazione stato/tratto:** ${distress.message}`);
+      lines.push("");
+    }
+
+    const plainRep = buildPlainLanguageSubjectReport();
+    if (plainRep.hasData) {
+      lines.push(plainRep.markdown);
       lines.push("");
     }
 
@@ -8589,7 +9420,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
 
     lines.push("");
     lines.push("---");
-    lines.push("_Documento generato localmente con DeCOSPT v2.6.0. Non costituisce diagnosi clinica né sostituisce la valutazione di uno psicologo abilitato o medico psichiatra._");
+    lines.push("_Documento generato localmente con DeCOSPT v2.6.1. Non costituisce diagnosi clinica né sostituisce la valutazione di uno psicologo abilitato o medico psichiatra._");
     return lines.join("\n");
   }
 
@@ -8597,6 +9428,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const opts = options || {};
     const includeReport = opts.includeReport !== undefined ? Boolean(opts.includeReport) : true;
     const includeAttachments = opts.includeAttachments !== undefined ? Boolean(opts.includeAttachments) : true;
+    const reportStyle = opts.reportStyle || "plain";
     const target = document.getElementById("view-report-print");
     const activeSessions = getActiveSessions();
     const activeMaterials = getActiveMaterials();
@@ -8605,7 +9437,8 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const distress = detectStateDistressAlert(activeSessions);
     const rciRows = computeLongitudinalRCI(activeSessions, state.rciMode);
     const buckets = buildTieredComparisonRows(false);
-    const autoRep = includeReport ? buildAutomaticSubjectReport() : { hasData: false, html: "", subtitle: "" };
+    const plainRep = includeReport && (reportStyle === "plain" || reportStyle === "both") ? buildPlainLanguageSubjectReport() : { hasData: false, html: "", subtitle: "" };
+    const techRep = includeReport && (reportStyle === "technical" || reportStyle === "both") ? buildAutomaticSubjectReport() : { hasData: false, html: "", subtitle: "" };
 
     const renderTierTable = (title, rows) => {
       if (!rows.length) return "";
@@ -8815,23 +9648,38 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
       `;
     }
 
-    const autoRepPrintHtml = autoRep.hasData
-      ? `
+    const autoRepBlocks = [];
+    if (plainRep.hasData) {
+      autoRepBlocks.push(`
         <div class="auto-report-panel">
           <div class="auto-report-toolbar">
             <div>
-              <h3>Relazione Automatica Integrata (Giorno per Giorno · Deterministica)</h3>
-              <span class="meta-caption">${escapeHtml(autoRep.subtitle)} · Regole psicometriche locali, nessuna AI</span>
+              <h3>Relazione Narrativa Semplice (Spiegazione Chiara Giorno per Giorno)</h3>
+              <span class="meta-caption">${escapeHtml(plainRep.subtitle)} · Linguaggio discorsivo comprensibile a tutti, senza AI</span>
             </div>
           </div>
-          <div class="auto-report-body">${autoRep.html}</div>
+          <div class="auto-report-body auto-report-prose">${plainRep.html}</div>
         </div>
-      `
-      : "";
+      `);
+    }
+    if (techRep.hasData) {
+      autoRepBlocks.push(`
+        <div class="auto-report-panel">
+          <div class="auto-report-toolbar">
+            <div>
+              <h3>Relazione Tecnica Integrata (Giorno per Giorno · Per clinici)</h3>
+              <span class="meta-caption">${escapeHtml(techRep.subtitle)} · Regole psicometriche locali, nessuna AI</span>
+            </div>
+          </div>
+          <div class="auto-report-body">${techRep.html}</div>
+        </div>
+      `);
+    }
+    const autoRepPrintHtml = autoRepBlocks.join("");
 
     target.innerHTML = `
       <div class="section-header">
-        <h2>Rapporto Psicometrico — DeCOSPT v2.6.0</h2>
+        <h2>Rapporto Psicometrico — DeCOSPT v2.6.1</h2>
         <span class="meta-caption">Soggetto: ${escapeHtml(state.activeSubject)} · Generato il ${todayISO()} · Uso documentale non diagnostico</span>
       </div>
       ${emSession ? renderEmergencyBannerHtml(`${emSession.date} · ${emSession.clinicalSummary}`, getSessionEmergencyLevel(emSession)) : ""}
@@ -9832,7 +10680,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
           saveArchive();
           refreshAllViews();
           const filesMsg = restoredFiles > 0 ? `, ${restoredFiles} allegati ripristinati` : "";
-          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x–v2.6.0).`);
+          showNotice(`Archivio unito (${added} elementi importati${filesMsg}; compatibile v1.x–v2.6.1).`);
         } catch (err) {
           showNotice("File archivio non valido.");
         }
