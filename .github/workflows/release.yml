@@ -1,0 +1,50 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag esistente da pubblicare come Release (es. v2.4.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create GitHub Release from tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${INPUT_TAG:-${GITHUB_REF_NAME}}"
+          if [ -z "$TAG" ]; then
+            echo "Nessun tag specificato."
+            exit 1
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "La release per il tag $TAG esiste già."
+            exit 0
+          fi
+
+          EXTRA_FLAGS="--latest"
+          if [[ "$TAG" == *-* ]]; then
+            EXTRA_FLAGS="--prerelease"
+          fi
+
+          gh release create "$TAG" \
+            --title "DeCOSPT $TAG" \
+            --generate-notes \
+            $EXTRA_FLAGS
