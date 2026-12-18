@@ -10754,6 +10754,7 @@ window.DECOSPT_INSTRUMENTS = [{"id":"lpfs_bf_2_0","code":"LPFS-BF 2.0","name":"L
     const reportStyle = opts.reportStyle || "plain";
     const target = document.getElementById("view-report-print");
     const activeSessions = getActiveSessions();
+    const activeExternal = getActiveExternalProfiles();
     const activeMaterials = getActiveMaterials();
     const emEval = evaluateLongitudinalEmergency(activeSessions);
     const emSession = emEval.active;
